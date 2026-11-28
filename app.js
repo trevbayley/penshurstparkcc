@@ -41,11 +41,13 @@ const CFG={w3w:'https://what3words.com/crisp.dates.daily',
  /* Team photos: set currentSeason once each year. Home shows that season, or the latest available season as a fallback. */
  currentSeason:2026,
  teamPhotos:[
-  {image:'media/teams/ladies-softball-team-2026.webp',caption:'Ladies softball team 2026',season:2026},
-  {image:'media/teams/ladies-1st-xi-2026.webp',caption:'Ladies 1st XI 2026',season:2026},
-  {image:'media/teams/sunday-1st-xi-2026.webp',caption:'Sunday 1st XI 2026',season:2026},
-  {image:'media/teams/sunday-2nd-xi-2026.webp',caption:'Sunday 2nd XI 2026',season:2026},
-  {image:'media/teams/u13-girls-kent-champions.webp',caption:'2024 U13 Girls Kent Champions',season:2024},
+    {image:'media/teams/2021-saturday-2nd-xi.webp',caption:'2021 Saturday 2nd XI finish 2nd and are promoted to Division 5',season:2021},  
+    {image:'media/teams/2026-saturday-1st-xi.webp',caption:'Saturday 1st XI 2026',season:2026},  
+  {image:'media/teams/2026-ladies-softball-team.webp',caption:'Ladies softball team 2026',season:2026},
+  {image:'media/teams/2026-ladies-1st-xi.webp',caption:'Ladies 1st XI 2026',season:2026},
+  {image:'media/teams/2026-sunday-1st-xi.webp',caption:'Sunday 1st XI 2026',season:2026},
+  {image:'media/teams/2026-sunday-2nd-xi.webp',caption:'Sunday 2nd XI 2026',season:2026},
+  {image:'media/teams/2024-u13-girls-kent-champions.webp',caption:'2024 U13 Girls Kent Champions',season:2024},
   {image:'media/teams/2024-ladies-softball-team-lords.webp',caption:"2024 Ladies Softball team go to Lord's",season:2024},
   {image:'media/teams/2023-touring-side-boys-go-dutch.webp',caption:'2023 Touring side - Boys go Dutch',season:2023},
   {image:'media/teams/2023-ladies-softball-three-time-winners.webp',caption:'Ladies Softball three-time winners - 2021, 2022 and 2023',season:2023},
@@ -131,14 +133,14 @@ const COACHING_TEAM=[
 ];
 const TEAM_DIRECTORY=[
  {group:'Senior men hardball',teams:[
-  {name:'Saturday 1st XI',league:'Kent County Village League Division 1'},
+  {name:'Saturday 1st XI',league:'Kent County Village League Division 1',photo:'media/teams/2026-saturday-1st-xi.webp'},
   {name:'Saturday 2nd XI',league:'Kent County Village League Division 6'},
-  {name:'Sunday 1st XI',league:'To be confirmed',photo:'media/teams/sunday-1st-xi-2026.webp'},
-  {name:'Sunday 2nd XI',league:'To be confirmed',photo:'media/teams/sunday-2nd-xi-2026.webp'},
+  {name:'Sunday 1st XI',league:'To be confirmed',photo:'media/teams/2026-sunday-1st-xi.webp'},
+  {name:'Sunday 2nd XI',league:'To be confirmed',photo:'media/teams/2026-sunday-2nd-xi.webp'},
   {name:'Midweek Friendly XI',league:'Not applicable'}
  ]},
  {group:'Senior women hardball',teams:[
-  {name:'Women’s 1st XI',league:'Kent Women’s Premiership',photo:'media/teams/ladies-1st-xi-2026.webp'},
+  {name:'Women’s 1st XI',league:'Kent Women’s Premiership',photo:'media/teams/2026-ladies-1st-xi.webp'},
   {name:'Women’s 2nd XI',league:'Kent Women’s Championship'}
  ]},
  {group:'Junior hardball',teams:[
@@ -147,14 +149,14 @@ const TEAM_DIRECTORY=[
   {name:'U13 Boys A',league:'To be confirmed'},
   {name:'U13 Boys B',league:'To be confirmed'},
   {name:'U13 Boys C',league:'To be confirmed'},
-  {name:'U13 Girls A',league:'To be confirmed',photo:'media/teams/u13-girls-kent-champions.webp'},
+  {name:'U13 Girls A',league:'To be confirmed',photo:'media/teams/2024-u13-girls-kent-champions.webp'},
   {name:'U11 Boys A',league:'To be confirmed'},
   {name:'U11 Girls A',league:'To be confirmed'},
   {name:'U9 Boys A',league:'To be confirmed'},
   {name:'U9 Girls A',league:'To be confirmed'}
  ]},
  {group:'Senior women softball',teams:[
-  {name:'Women’s Softball 1st Team',league:'To be confirmed',photo:'media/teams/ladies-softball-team-2026.webp'}
+  {name:'Women’s Softball 1st Team',league:'To be confirmed',photo:'media/teams/2026-ladies-softball-team.webp'}
  ]},
  {group:'Junior softball',teams:[
   {name:'Mixed U10',league:'To be confirmed'},

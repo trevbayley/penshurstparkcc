@@ -1536,7 +1536,7 @@ html.christmas-mode body{
   --season-page-bg:#0d3a20;
   background-color:var(--season-page-bg)!important;
   background-image:linear-gradient(rgba(8,42,22,.08),rgba(8,42,22,.08)),
-    url('media/seasonal/green-christmas-wrapping-paper.webp')!important;
+    url('media/seasonal/christmas-wrapping-paper.webp')!important;
   background-size:auto,450px 450px!important;background-repeat:repeat!important;background-attachment:fixed!important
 }
 
@@ -1559,7 +1559,7 @@ html.christmas-mode .christmas-snow{display:block;position:absolute;z-index:7;po
 /* Decorative lower-right cricket/toy detail. */
 html.christmas-mode .home-grid::after{
   content:"";position:fixed;pointer-events:none;z-index:1;right:0;bottom:0;width:260px;height:215px;
-  background:url('media/seasonal/victorian-christmas-decorations.webp') 100% 100%/850px auto no-repeat;
+  background:none;
   filter:drop-shadow(0 3px 5px rgba(55,35,12,.18))
 }
 html.christmas-mode .home-grid>*{position:relative;z-index:2}
@@ -1572,7 +1572,7 @@ html.christmas-mode .follow{
 }
 html.christmas-mode .follow::before{
   content:"";position:absolute;z-index:-2;inset:0;
-  background:#071c3d url('media/seasonal/victorian-social-panel.webp') center/cover no-repeat
+  background:#071c3d
 }
 html.christmas-mode .follow::after{
   content:"";position:absolute;z-index:-1;right:0;top:0;bottom:0;width:23%;pointer-events:none;
@@ -1602,7 +1602,7 @@ html.christmas-mode .follow>#soc .social-btn{position:relative!important;flex:0 
 @media(max-width:760px){
   html.christmas-mode body{background-size:auto,330px 330px!important}
   .christmas-flake:nth-child(2n){display:none}
-  html.christmas-mode .home-grid::after{width:118px;height:110px;background-size:520px auto;opacity:.82}
+  html.christmas-mode .home-grid::after{display:none}
   html.christmas-mode .follow{min-height:190px!important;padding:18px 18px 78px!important}
   html.christmas-mode .follow::before{background-position:41% center}
   html.christmas-mode .follow::after{left:0;right:0;top:auto;bottom:0;width:auto;height:72px;
@@ -1633,7 +1633,7 @@ html.easter-mode .follow{
 }
 html.easter-mode .follow::before{
   content:"";position:absolute;z-index:-2;inset:0;
-  background:#d9f2ff url('media/seasonal/easter-social-panel.webp') center/cover no-repeat
+  background:#d9f2ff
 }
 html.easter-mode .follow::after{content:none!important}
 html.easter-mode .follow>h3,
@@ -1656,7 +1656,7 @@ html.easter-mode .follow>#soc .social-btn{position:relative!important;flex:0 0 a
 /* Light extra spring detail in empty lower-right gutter, deliberately subtle. */
 html.easter-mode .home-grid::after{
   content:"";position:fixed;pointer-events:none;z-index:1;right:10px;bottom:5px;width:170px;height:120px;
-  background:url('media/seasonal/easter-social-panel.webp') 100% 100%/760px auto no-repeat;opacity:.72
+  background:none;opacity:0
 }
 html.easter-mode .home-grid>*{position:relative;z-index:2}
 
@@ -1871,3 +1871,122 @@ html:is(.christmas-mode,.easter-mode,.halloween-mode) .history-step{
 .history-dialog-viewport{width:100%;max-height:calc(94vh - 60px);overflow:auto;overscroll-behavior:contain;touch-action:pan-x pan-y;background:#eef1f4}
 .history-scorebook-dialog .history-dialog-viewport img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;transform-origin:top left}
 @media(max-width:520px){.history-dialog-tools{right:62px}.history-dialog-tools button{min-width:34px;padding:5px 7px}.history-zoom-level{min-width:50px}.history-zoom-reset{font-size:.82rem}}
+
+/* ==========================================================
+   Consolidated seasonal presentation
+   Keep seasonal animations and Welcome-banner objects, while
+   using only the page wallpaper behind the standard content.
+   ========================================================== */
+html.christmas-mode body{
+  background-color:#0d3a20!important;
+  background-image:url('media/seasonal/christmas-wrapping-paper.webp')!important;
+  background-repeat:repeat!important;
+  background-position:left top!important;
+  background-size:450px 450px!important;
+  background-attachment:fixed!important;
+}
+html.easter-mode body{
+  background-color:#cfeeff!important;
+  background-image:url('media/seasonal/easter-wrapping-paper.webp')!important;
+  background-repeat:repeat!important;
+  background-position:left top!important;
+  background-size:450px 450px!important;
+  background-attachment:fixed!important;
+}
+html.halloween-mode,
+html.halloween-mode body{
+  min-height:100%;
+  background-color:#101820!important;
+}
+html.halloween-mode body{
+  background-image:url('media/seasonal/halloween-page-background.webp')!important;
+  background-repeat:no-repeat!important;
+  background-position:center top!important;
+  background-size:100% auto!important;
+  background-attachment:scroll!important;
+}
+
+/* Remove additional corner artwork and glows; the wallpaper now fills the page. */
+html:is(.christmas-mode,.easter-mode) .home-grid::after,
+html.halloween-mode .home-grid::before,
+html.halloween-mode body::after{
+  content:none!important;
+  display:none!important;
+  background:none!important;
+}
+
+/* One transparent Follow us treatment for every seasonal mode. */
+html:is(.christmas-mode,.easter-mode,.halloween-mode) .follow{
+  position:relative!important;
+  isolation:auto!important;
+  overflow:visible!important;
+  min-height:0!important;
+  padding:24px!important;
+  background:transparent!important;
+  background-image:none!important;
+  border:1mm solid #f5c518!important;
+  border-radius:20px!important;
+  box-shadow:none!important;
+  color:#fff!important;
+}
+html:is(.christmas-mode,.easter-mode,.halloween-mode) .follow::before,
+html:is(.christmas-mode,.easter-mode,.halloween-mode) .follow::after{
+  content:none!important;
+  display:none!important;
+  background:none!important;
+}
+html:is(.christmas-mode,.easter-mode,.halloween-mode) .follow>h3,
+html:is(.christmas-mode,.easter-mode,.halloween-mode) .follow>#soc{
+  position:static!important;
+  inset:auto!important;
+  display:block!important;
+  width:auto!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:0!important;
+  transform:none!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  text-align:center!important;
+}
+html:is(.christmas-mode,.easter-mode,.halloween-mode) .follow>h3{
+  margin-bottom:10px!important;
+  color:#fff!important;
+  white-space:normal!important;
+  text-shadow:0 2px 4px rgba(0,0,0,.8)!important;
+}
+html:is(.christmas-mode,.easter-mode,.halloween-mode) .follow>#soc{
+  display:flex!important;
+  flex-flow:row wrap!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:8px!important;
+}
+html:is(.christmas-mode,.easter-mode,.halloween-mode) .follow>#soc .social-btn{
+  position:relative!important;
+  flex:0 0 auto!important;
+  margin:0!important;
+}
+
+@media(max-width:760px){
+  html.christmas-mode body,
+  html.easter-mode body{
+    background-size:330px 330px!important;
+    background-attachment:scroll!important;
+  }
+  html.halloween-mode body{
+    background-size:100% auto!important;
+    background-attachment:scroll!important;
+  }
+  html:is(.christmas-mode,.easter-mode,.halloween-mode) .follow{
+    min-height:0!important;
+    padding:20px 18px!important;
+  }
+}
+
+/* Easter uses a dark heading against its pale wallpaper. */
+html.easter-mode .follow>h3{
+  color:var(--navy)!important;
+  text-shadow:0 1px 2px rgba(255,255,255,.9)!important;
+}

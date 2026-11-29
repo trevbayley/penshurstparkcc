@@ -1394,9 +1394,6 @@ footer {
 
 /* Home page: small usability improvements */
 .home-team-action{margin:12px 0 0;text-align:center}
-.home-upcoming h2{display:flex;align-items:center;gap:8px}
-.home-upcoming-mark{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--yel);box-shadow:0 0 0 4px rgba(255,210,41,.18);flex:0 0 auto}
-@media(prefers-reduced-motion:reduce){.home-upcoming-mark{box-shadow:none}}
 
 /* History page: toolbar, tabs, rebuilt timelines and team archive */
 .history-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:-8px 0 12px;padding:0 0 2px;border-bottom:2px solid color-mix(in srgb,var(--navy) 22%,transparent)}
@@ -1457,9 +1454,11 @@ footer {
   .social-btn[title*="YouTube"] { background:transparent; }
 }
 
-/* Mobile Home ordering and compact spacing */
+/* Mobile Home ordering: About/Teams first, then Recent and Upcoming events. */
 @media (max-width: 760px) {
-  .home-upcoming { order: -1; }
+  .home-about { order: 1; }
+  .home-recent { order: 2; }
+  .home-upcoming { order: 3; }
 }
 @media (max-width: 430px) {
   main { padding-left: 12px; padding-right: 12px; }
@@ -1976,17 +1975,104 @@ html:is(.christmas-mode,.easter-mode,.halloween-mode) .follow>#soc .social-btn{
     background-attachment:scroll!important;
   }
   html.halloween-mode body{
+    /* Keep the complete portrait Halloween artwork visible on narrow screens. */
+    background-position:center top!important;
     background-size:100% auto!important;
+    background-repeat:no-repeat!important;
     background-attachment:scroll!important;
-  }
-  html:is(.christmas-mode,.easter-mode,.halloween-mode) .follow{
-    min-height:0!important;
-    padding:20px 18px!important;
+    min-height:100%!important;
   }
 }
 
-/* Easter uses a dark heading against its pale wallpaper. */
-html.easter-mode .follow>h3{
-  color:var(--navy)!important;
-  text-shadow:0 1px 2px rgba(255,255,255,.9)!important;
+/* Follow us: compact right-aligned treatment in normal and all seasonal modes. */
+.follow,
+html:is(.christmas-mode,.easter-mode,.halloween-mode) .follow{
+  display:grid!important;
+  grid-template-columns:auto auto!important;
+  align-items:center!important;
+  justify-content:end!important;
+  gap:10px!important;
+  min-height:0!important;
+  padding:14px 18px!important;
+  text-align:right!important;
+}
+.follow>h3,
+html:is(.christmas-mode,.easter-mode,.halloween-mode) .follow>h3{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  position:static!important;inset:auto!important;width:auto!important;margin:0!important;padding:7px 12px!important;
+  transform:none!important;border:0!important;border-radius:12px!important;background:var(--yel)!important;
+  color:var(--navy)!important;box-shadow:0 2px 8px rgba(20,34,52,.18)!important;text-shadow:none!important;white-space:nowrap!important
+}
+.follow>#soc,
+html:is(.christmas-mode,.easter-mode,.halloween-mode) .follow>#soc{
+  position:static!important;inset:auto!important;display:flex!important;flex-flow:row nowrap!important;
+  align-items:center!important;justify-content:flex-end!important;gap:8px!important;width:auto!important;
+  margin:0!important;padding:0!important;transform:none!important;text-align:right!important
+}
+@media(max-width:430px){
+  .follow,html:is(.christmas-mode,.easter-mode,.halloween-mode) .follow{padding:12px!important;gap:7px!important}
+  .follow>h3,html:is(.christmas-mode,.easter-mode,.halloween-mode) .follow>h3{padding:6px 9px!important;font-size:.9rem!important}
+  .follow>#soc,html:is(.christmas-mode,.easter-mode,.halloween-mode) .follow>#soc{gap:5px!important}
+  .follow .social-btn{width:42px!important;height:42px!important;padding:0!important}
+  .follow .social-btn svg{width:38px!important;height:38px!important}
+}
+
+/* Home event panels: full-width headings attached directly to their cards. */
+.home-recent>h2,
+.home-upcoming>h2,
+html[class$="-mode"] .home-panel.home-recent>h2,
+html[class$="-mode"] .home-panel.home-upcoming>h2{
+  display:block!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:9px 14px!important;
+  background:var(--navy)!important;
+  color:#fff!important;
+  border:0!important;
+  border-radius:16px 16px 0 0!important;
+  box-shadow:none!important;
+  text-shadow:none!important;
+}
+#recentEventCycle,
+#upcomingEventCycle,
+html[class$="-mode"] #recentEventCycle,
+html[class$="-mode"] #upcomingEventCycle{
+  margin-top:0!important;
+}
+#recentEventCycle .event-cycle-content>.card,
+#upcomingEventCycle .event-cycle-content>.card,
+html[class$="-mode"] #recentEventCycle .event-cycle-content>.card,
+html[class$="-mode"] #upcomingEventCycle .event-cycle-content>.card{
+  margin-top:0!important;
+  border-radius:0 0 18px 18px!important;
+}
+
+/* Recent events: let landscape media and its card determine the panel height. */
+.home-recent,
+html[class$="-mode"] .home-panel.home-recent{
+  align-self:start!important;
+  height:auto!important;
+  min-height:0!important;
+}
+#recentEventCycle,
+#recentEventCycle .event-cycle-content,
+#recentEventCycle .event-cycle-content>.card{
+  height:auto!important;
+  min-height:0!important;
+}
+#recentEventCycle .event-media{
+  aspect-ratio:auto!important;
+  height:auto!important;
+  min-height:0!important;
+  overflow:visible!important;
+  background:transparent!important;
+}
+#recentEventCycle .event-media img{
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  max-height:none!important;
+  object-fit:contain!important;
 }

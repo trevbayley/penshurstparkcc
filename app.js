@@ -65,6 +65,7 @@ const iso=d=>{const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),d
 // ===== CLUB DATA: edit these entries in this file, then republish =====
 const CLUB_DATA={
  ev:[
+  {id:'event-batting-demonstration-episode-1-2026',type:'event',date:'2026-12-03',time:'',title:'Batting demonstration Episode 1. Missing the straight ball.',detail:'',photo:'media/events/2026-12-03-batting-demonstration-episode-1-missing-the-straight-ball.webp'},
   {id:'event-winter-training-2026',type:'event',date:'2026-11-14',time:'',title:'Winter training',detail:'',photo:'media/events/winter-training-2026.webp'},
   {id:'event-1',type:'event',date:'2026-10-03',time:'18:00',title:'2026 Club dinner and awards',detail:'Venue: Penshurst Place',photo:'media/events/club-dinner-awards-2026.webp'},
   {id:'event-2',type:'event',date:'2026-12-13',time:'17:00',title:'2026 Christmas Raffle',detail:'Prizes in abundance from bats to fine dining',url:'https://www.zeffy.com/en-GB/ticketing/penshurst-park-cricket-clubs-christmas-raffle--2026',photo:'media/events/christmas-raffle-2026.webp'},

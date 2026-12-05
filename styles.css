@@ -1740,14 +1740,7 @@ html.halloween-mode .seasonal-right{background-image:url('media/seasonal/hallowe
 @keyframes pinkPumpkinFlicker{0%{filter:drop-shadow(0 4px 4px rgba(0,0,0,.22)) brightness(.97)}35%{filter:drop-shadow(0 0 9px rgba(255,38,157,.44)) brightness(1.07)}100%{filter:drop-shadow(0 0 14px rgba(255,38,157,.3)) brightness(1.01)}}
 @keyframes redPumpkinFlicker{0%{filter:drop-shadow(0 4px 4px rgba(0,0,0,.22)) brightness(.96)}48%{filter:drop-shadow(0 0 10px rgba(230,35,22,.48)) brightness(1.09)}100%{filter:drop-shadow(0 0 15px rgba(230,35,22,.28)) brightness(1.02)}}
 
-/* Halloween: one full-page image, no stale wallpaper overrides */
-html.halloween-mode,html.halloween-mode body{background-color:#101820!important}
-html.halloween-mode body{
-  background-image:url('media/seasonal/halloween-page-background.webp')!important;
-  background-repeat:no-repeat!important;background-position:center top!important;
-  background-size:100% auto!important;background-attachment:scroll!important
-}
-html.halloween-mode body::before{content:none!important;display:none!important;background:none!important}
+/* Halloween page background: see "Consolidated seasonal presentation" below (single authoritative rule). */
 html.halloween-mode .home-grid::before{
   content:"";position:fixed;inset:0;z-index:1;pointer-events:none;
   background:linear-gradient(135deg,rgba(210,210,210,.13),transparent 10%) top left/190px 190px no-repeat,
@@ -1793,7 +1786,6 @@ html.halloween-mode .halloween-spiders{position:absolute;inset:0;z-index:8;displ
 }
 @media(max-width:760px){
   .seasonal-object{width:76px;height:66px}.seasonal-left{left:5px}.seasonal-right{right:5px}
-  html.halloween-mode body{background-position:center top!important;background-size:100% auto!important;background-attachment:scroll!important}
   html.halloween-mode .follow{min-height:190px;padding:18px 18px 78px}
   html.halloween-mode .follow>h3,html.halloween-mode .follow>#soc{position:relative;top:auto;right:auto;left:auto;width:auto;max-width:none;transform:none}
   .halloween-spider-drop:nth-child(even){display:none}
@@ -1892,17 +1884,17 @@ html.easter-mode body{
   background-size:450px 450px!important;
   background-attachment:fixed!important;
 }
-html.halloween-mode,
-html.halloween-mode body{
-  min-height:100%;
-  background-color:#101820!important;
-}
-html.halloween-mode body{
-  background-image:url('media/seasonal/halloween-page-background.webp')!important;
-  background-repeat:no-repeat!important;
-  background-position:center top!important;
-  background-size:100% auto!important;
-  background-attachment:scroll!important;
+/* Halloween: ONE full-bleed image that always covers the viewport (mobile, tablet, desktop).
+   It sits on a fixed layer behind the page, so it never tiles, never scales with page height
+   and never leaves filler colour showing. Fixed pseudo-elements also work on iOS Safari,
+   where background-attachment:fixed does not. --halloween-focus chooses which part of the
+   image stays in view when it is cropped to a different shape (x y). */
+html.halloween-mode{--halloween-focus:50% 40%;min-height:100%;background-color:#101820!important}
+html.halloween-mode body{min-height:100%;background:transparent!important}
+html.halloween-mode body::before{
+  content:""!important;display:block!important;position:fixed;top:0;left:0;width:100%;
+  height:100vh;height:100lvh;z-index:-1;pointer-events:none;
+  background:url('media/seasonal/halloween-page-background.webp') var(--halloween-focus)/cover no-repeat!important
 }
 
 /* Remove additional corner artwork and glows; the wallpaper now fills the page. */
@@ -1973,14 +1965,6 @@ html:is(.christmas-mode,.easter-mode,.halloween-mode) .follow>#soc .social-btn{
   html.easter-mode body{
     background-size:330px 330px!important;
     background-attachment:scroll!important;
-  }
-  html.halloween-mode body{
-    /* Keep the complete portrait Halloween artwork visible on narrow screens. */
-    background-position:center top!important;
-    background-size:100% auto!important;
-    background-repeat:no-repeat!important;
-    background-attachment:scroll!important;
-    min-height:100%!important;
   }
 }
 

@@ -122,6 +122,25 @@ links:[
    ['Fielding','https://www.youtube.com/results?search_query=cricket+fielding+drills+coaching','Catching, ground fielding and throwing']]}
  ]
 };
+const HONOURS_BOARD=[
+ {title:'President',entries:[
+  {from:'1723',to:'1737',name:'John Sidney, 6th Earl of Leicester'},
+  {from:'1682',to:'1743',name:'Jocelyn Sidney, 7th Earl of Leicester'},
+  {from:'1771',to:'1849',name:'Sir John Shelley-Sidney, 1st Baronet'},
+  {from:'1800',to:'1851',name:'Sir Philip Charles Sidney, 2nd Baronet'},
+  {from:'1800',to:'1851',name:"Philip Charles Sidney, 1st Baron De L'Isle and Dudley"},
+  {from:'1828',to:'1898',name:"Philip Sidney, 2nd Baron De L'Isle and Dudley"},
+  {from:'1853',to:'1922',name:"Philip Sidney, 3rd Baron De L'Isle and Dudley"},
+  {from:'1854',to:'1945',name:"Algernon Sidney, 4th Baron De L'Isle and Dudley"},
+  {from:'1859',to:'1945',name:"William Sidney, 5th Baron De L'Isle and Dudley"},
+  {from:'1909',to:'1991',name:"William Philip Sidney, 1st Viscount De L'Isle"},
+  {from:'1992',to:'',name:"Philip John Algernon Sidney, 2nd Viscount De L'Isle"}
+ ]},
+ {title:'Chair',entries:[{from:'2002',to:'2022',name:'George Hammond'},{from:'2022',to:'',name:'Graham Nicholls'}]},
+ {title:'Club Captain',entries:[{from:'2024',to:'',name:'Nicholas Scott'}]},
+ {title:'Batting Honours',kind:'performance',entries:[]},
+ {title:'Bowling Honours',kind:'performance',entries:[{year:'1850',achievement:'7 for ?',name:'J. Duke'},{year:'1933',achievement:'10 for 21',name:'W. Towner'}]}
+];
 const COACHING_TEAM=[
  {name:'Jake Cheesman',quals:'ECB Foundation coach',roles:['Head Coach']},
  {name:'Adam Ranson',quals:'CA Level 1',roles:['Senior men','Junior hardball']},
@@ -305,8 +324,8 @@ function renderHistoryImageViewer(imageFrame,{src,alt,openLabel,onOpen}){
  dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
 }
 function history(){
- $('#app').innerHTML=`<h1 class="page-title">History</h1><div class="history-toolbar"><div class="history-tabs" role="tablist" aria-label="History sections"><button type="button" role="tab" id="clubHistoryTab" aria-controls="clubHistoryPanel" aria-selected="true">Club history</button><button type="button" role="tab" id="teamHistoryTab" aria-controls="teamHistoryPanel" aria-selected="false" tabindex="-1">Team history</button><button type="button" role="tab" id="eventsHistoryTab" aria-controls="eventsHistoryPanel" aria-selected="false" tabindex="-1">Events history</button></div><div class="history-toolbar-controls" aria-label="History entry controls"><button class="history-step history-toolbar-autoplay" type="button" aria-pressed="true">Pause</button><button class="history-step history-toolbar-prev" type="button">&#8593;<span>Previous</span></button><output class="history-position history-toolbar-position" aria-live="polite">1 of 1</output><button class="history-step history-toolbar-next" type="button"><span>Next</span>&#8595;</button></div></div><section id="clubHistoryPanel" role="tabpanel" aria-labelledby="clubHistoryTab"></section><section id="teamHistoryPanel" role="tabpanel" aria-labelledby="teamHistoryTab" hidden></section><section id="eventsHistoryPanel" role="tabpanel" aria-labelledby="eventsHistoryTab" hidden></section>`;
- const tabs=[...document.querySelectorAll('.history-tabs [role="tab"]')],clubPanel=$('#clubHistoryPanel'),teamPanel=$('#teamHistoryPanel'),eventsPanel=$('#eventsHistoryPanel');
+ $('#app').innerHTML=`<h1 class="page-title">History</h1><div class="history-toolbar"><div class="history-tabs" role="tablist" aria-label="History sections"><button type="button" role="tab" id="clubHistoryTab" aria-controls="clubHistoryPanel" aria-selected="true">Club history</button><button type="button" role="tab" id="teamHistoryTab" aria-controls="teamHistoryPanel" aria-selected="false" tabindex="-1">Team history</button><button type="button" role="tab" id="eventsHistoryTab" aria-controls="eventsHistoryPanel" aria-selected="false" tabindex="-1">Events history</button><button type="button" role="tab" id="honoursHistoryTab" aria-controls="honoursHistoryPanel" aria-selected="false" tabindex="-1">Honours Board</button></div><div class="history-toolbar-controls" aria-label="History entry controls"><button class="history-step history-toolbar-autoplay" type="button" aria-pressed="true">Pause</button><button class="history-step history-toolbar-prev" type="button">&#8593;<span>Previous</span></button><output class="history-position history-toolbar-position" aria-live="polite">1 of 1</output><button class="history-step history-toolbar-next" type="button"><span>Next</span>&#8595;</button></div></div><section id="clubHistoryPanel" role="tabpanel" aria-labelledby="clubHistoryTab"></section><section id="teamHistoryPanel" role="tabpanel" aria-labelledby="teamHistoryTab" hidden></section><section id="eventsHistoryPanel" role="tabpanel" aria-labelledby="eventsHistoryTab" hidden></section><section id="honoursHistoryPanel" role="tabpanel" aria-labelledby="honoursHistoryTab" hidden></section>`;
+ const tabs=[...document.querySelectorAll('.history-tabs [role="tab"]')],clubPanel=$('#clubHistoryPanel'),teamPanel=$('#teamHistoryPanel'),eventsPanel=$('#eventsHistoryPanel'),honoursPanel=$('#honoursHistoryPanel');
   const toolbarAuto=$('.history-toolbar-autoplay'),toolbarPrevious=$('.history-toolbar-prev'),toolbarNext=$('.history-toolbar-next'),toolbarPosition=$('.history-toolbar-position');
   let activeHistoryControls=null;
   const historyControls=new Map();
@@ -316,10 +335,11 @@ function history(){
   toolbarNext.addEventListener('click',()=>{if(activeHistoryControls){activeHistoryControls.stopAuto?.();activeHistoryControls.select(activeHistoryControls.current+1,{focus:true})}});
  function selectTab(tab,focus=true){
   tabs.forEach(button=>{const active=button===tab;button.setAttribute('aria-selected',String(active));button.tabIndex=active?0:-1});
-  const panel=tab.id==='clubHistoryTab'?clubPanel:tab.id==='teamHistoryTab'?teamPanel:eventsPanel;
-  [clubPanel,teamPanel,eventsPanel].forEach(item=>item.hidden=item!==panel);
+  const panel=tab.id==='clubHistoryTab'?clubPanel:tab.id==='teamHistoryTab'?teamPanel:tab.id==='eventsHistoryTab'?eventsPanel:honoursPanel;
+  [clubPanel,teamPanel,eventsPanel,honoursPanel].forEach(item=>item.hidden=item!==panel);
   if(focus)tab.focus();
-  if(panel===clubPanel)renderClubHistory();else if(panel===teamPanel)renderTeamHistory();else renderEventsHistory();
+  if(panel===clubPanel)renderClubHistory();else if(panel===teamPanel)renderTeamHistory();else if(panel===eventsPanel)renderEventsHistory();else renderHonoursBoard();
+  document.querySelector('.history-toolbar-controls').hidden=panel===honoursPanel;
   const controls=historyControls.get(panel);
   if(controls){setHistoryToolbar(controls);requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!panel.hidden)controls.revealCurrent?.()}))}
  }
@@ -339,6 +359,18 @@ function history(){
   registerRouteCleanup(()=>clearTimeout(timer));select(0,{scroll:false});restart();const controls={select,stopAuto,startAuto,isAutoPlaying,revealCurrent,autoAvailable:!reduceMotion,get current(){return current},length:items.length};historyControls.set(panel,controls);return controls;
  }
 
+ function renderHonoursBoard(){
+  if(honoursPanel.dataset.ready)return;honoursPanel.dataset.ready='true';
+  const boardMarkup=board=>{const performance=board.kind==='performance';return `<article class="honours-board${performance?' honours-performance':''}"><h2>${esc(board.title)}</h2><div class="honours-board-rule" aria-hidden="true"></div><div class="honours-board-head" aria-hidden="true">${performance?'<span>Year</span><span>Performance</span><span>Name</span>':'<span>From</span><span>To</span><span>Name</span>'}</div>${board.entries.length?`<ol>${board.entries.map(entry=>performance?`<li><span>${esc(entry.year)}</span><span>${esc(entry.achievement)}</span><strong>${esc(entry.name)}</strong></li>`:`<li><span>${esc(entry.from)}</span><span>${esc(entry.to)}</span><strong>${esc(entry.name)}</strong></li>`).join('')}</ol>`:`<p class="honours-empty">Entries to be added</p>`}</article>`};
+  honoursPanel.innerHTML=`<section class="honours-carousel" aria-label="Club honours boards"><div class="honours-carousel-bar"><button type="button" class="honours-nav honours-prev" aria-label="Show previous honours boards">&#8592; Previous</button><output class="honours-position" aria-live="polite"></output><button type="button" class="honours-nav honours-next" aria-label="Show next honours boards">Next &#8594;</button></div><div class="honours-board-window"><div class="honours-board-pair"></div></div></section>`;
+  const pair=honoursPanel.querySelector('.honours-board-pair'),prev=honoursPanel.querySelector('.honours-prev'),next=honoursPanel.querySelector('.honours-next'),position=honoursPanel.querySelector('.honours-position');
+  let first=0;
+  const visibleCount=()=>window.matchMedia('(max-width:760px)').matches?1:Math.min(2,HONOURS_BOARD.length);
+  function show(index){const count=visibleCount(),max=Math.max(0,HONOURS_BOARD.length-count);first=Math.max(0,Math.min(max,index));pair.innerHTML=HONOURS_BOARD.slice(first,first+count).map(boardMarkup).join('');prev.disabled=first===0;next.disabled=first===max;position.value=HONOURS_BOARD.length?`${first+1}-${Math.min(first+count,HONOURS_BOARD.length)} of ${HONOURS_BOARD.length}`:'0 of 0';position.textContent=position.value}
+  prev.addEventListener('click',()=>show(first-1));next.addEventListener('click',()=>show(first+1));
+  const mq=window.matchMedia('(max-width:760px)'),onChange=()=>show(first);if(mq.addEventListener)mq.addEventListener('change',onChange);else mq.addListener(onChange);registerRouteCleanup(()=>{if(mq.removeEventListener)mq.removeEventListener('change',onChange);else mq.removeListener(onChange)});show(0);
+  historyControls.set(honoursPanel,{length:0,autoAvailable:false,get current(){return 0},select(){},stopAuto(){},startAuto(){},isAutoPlaying(){return false}});
+ }
  function renderTeamHistory(){
   if(teamPanel.dataset.ready)return;
   teamPanel.dataset.ready='true';

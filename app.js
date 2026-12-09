@@ -127,7 +127,6 @@ const HONOURS_BOARD=[
   {from:'1723',to:'1737',name:'John Sidney, 6th Earl of Leicester'},
   {from:'1682',to:'1743',name:'Jocelyn Sidney, 7th Earl of Leicester'},
   {from:'1771',to:'1849',name:'Sir John Shelley-Sidney, 1st Baronet'},
-  {from:'1800',to:'1851',name:'Sir Philip Charles Sidney, 2nd Baronet'},
   {from:'1800',to:'1851',name:"Philip Charles Sidney, 1st Baron De L'Isle and Dudley"},
   {from:'1828',to:'1898',name:"Philip Sidney, 2nd Baron De L'Isle and Dudley"},
   {from:'1853',to:'1922',name:"Philip Sidney, 3rd Baron De L'Isle and Dudley"},

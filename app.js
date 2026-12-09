@@ -82,7 +82,7 @@ history:[
   ['1823',"A later Timothy Duke, born at Penshurst in 1799, played for Kent between 1823 and 1828. His recorded career comprised five matches and eleven wickets. Contemporary cricket records also associate him with club cricket both for Penshurst and for a local team, Leigh."],
   ['1850–1855 | Cricket at Penshurst Park','This 1850 scorecard records a drawn match between Penshurst Park and Town Malling, despite J. Duke taking eight wickets for Penshurst Park. It forms part of a series of surviving records from the 1850s showing Penshurst playing regularly at Penshurst Park, including matches against Town Malling, Wateringbury and Beverley.',['media/history/1850-town-malling-v-penshurst-park-1.webp','media/history/1850-town-malling-v-penshurst-park-2.webp'],'https://cricketarchive.com/Archive/Scorecards/342/342917.html','View scorecard on CricketArchive'],
   ['1876','Penshurst Park team photograph, 1876.','media/history/1876-penshurst-park-team.webp'],
-  ['1901','Penshurst Park CC 1st XI team photos',['media/history/1901-penshurst-park-1st-xi-team-photo-1.webp','media/history/1901-penshurst-park-1st-xi-team-photo-2.webp']],
+  ['1901','Penshurst Park CC 1st XI team photo','media/history/1901-penshurst-park-1st-xi-team-photo-1.webp'],
   ['Early 1900s | Date unverified','Penshurst Park Cricket Club team photograph, early 20th century','media/history/early-1900s-penshurst-park-cricket-club.webp'],
   ['1911',"1911 Penshurst Park CC Senior Men's 1st XI",'media/history/1911-penshurst-park-senior-mens-1st-xi.webp'],
   ['1933','1933 Penshurst Park v Tonbridge Trade scorecard - Penshurst won by 3 wickets','media/history/1933-penshurst-park-v-tonbridge-trade-scorecard.webp'],
@@ -324,13 +324,16 @@ function renderHistoryImageViewer(imageFrame,{src,alt,openLabel,onOpen}){
  dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
 }
 function history(){
- $('#app').innerHTML=`<h1 class="page-title">History</h1><div class="history-toolbar"><div class="history-tabs" role="tablist" aria-label="History sections"><button type="button" role="tab" id="clubHistoryTab" aria-controls="clubHistoryPanel" aria-selected="true">Club history</button><button type="button" role="tab" id="teamHistoryTab" aria-controls="teamHistoryPanel" aria-selected="false" tabindex="-1">Team history</button><button type="button" role="tab" id="eventsHistoryTab" aria-controls="eventsHistoryPanel" aria-selected="false" tabindex="-1">Events history</button><button type="button" role="tab" id="honoursHistoryTab" aria-controls="honoursHistoryPanel" aria-selected="false" tabindex="-1">Honours Board</button></div><div class="history-toolbar-controls" aria-label="History entry controls"><button class="history-step history-toolbar-autoplay" type="button" aria-pressed="true">Pause</button><button class="history-step history-toolbar-prev" type="button">&#8593;<span>Previous</span></button><output class="history-position history-toolbar-position" aria-live="polite">1 of 1</output><button class="history-step history-toolbar-next" type="button"><span>Next</span>&#8595;</button></div></div><section id="clubHistoryPanel" role="tabpanel" aria-labelledby="clubHistoryTab"></section><section id="teamHistoryPanel" role="tabpanel" aria-labelledby="teamHistoryTab" hidden></section><section id="eventsHistoryPanel" role="tabpanel" aria-labelledby="eventsHistoryTab" hidden></section><section id="honoursHistoryPanel" role="tabpanel" aria-labelledby="honoursHistoryTab" hidden></section>`;
+ $('#app').innerHTML=`<h1 class="page-title">History</h1><div class="history-toolbar"><div class="history-tabs" role="tablist" aria-label="History sections"><button type="button" role="tab" id="clubHistoryTab" aria-controls="clubHistoryPanel" aria-selected="true">Club history</button><button type="button" role="tab" id="teamHistoryTab" aria-controls="teamHistoryPanel" aria-selected="false" tabindex="-1">Team history</button><button type="button" role="tab" id="eventsHistoryTab" aria-controls="eventsHistoryPanel" aria-selected="false" tabindex="-1">Events history</button><button type="button" role="tab" id="honoursHistoryTab" aria-controls="honoursHistoryPanel" aria-selected="false" tabindex="-1">Honours Board</button></div><div class="history-toolbar-controls" aria-label="History entry controls"><span class="history-autoplay-slot"></span><button class="history-step history-toolbar-prev" type="button">&#8593;<span>Previous</span></button><output class="history-position history-toolbar-position" aria-live="polite">1 of 1</output><button class="history-step history-toolbar-next" type="button"><span>Next</span>&#8595;</button></div></div><section id="clubHistoryPanel" role="tabpanel" aria-labelledby="clubHistoryTab"></section><section id="teamHistoryPanel" role="tabpanel" aria-labelledby="teamHistoryTab" hidden></section><section id="eventsHistoryPanel" role="tabpanel" aria-labelledby="eventsHistoryTab" hidden></section><section id="honoursHistoryPanel" role="tabpanel" aria-labelledby="honoursHistoryTab" hidden></section>`;
  const tabs=[...document.querySelectorAll('.history-tabs [role="tab"]')],clubPanel=$('#clubHistoryPanel'),teamPanel=$('#teamHistoryPanel'),eventsPanel=$('#eventsHistoryPanel'),honoursPanel=$('#honoursHistoryPanel');
-  const toolbarAuto=$('.history-toolbar-autoplay'),toolbarPrevious=$('.history-toolbar-prev'),toolbarNext=$('.history-toolbar-next'),toolbarPosition=$('.history-toolbar-position');
+  const autoplaySlot=$('.history-autoplay-slot'),toolbarPrevious=$('.history-toolbar-prev'),toolbarNext=$('.history-toolbar-next'),toolbarPosition=$('.history-toolbar-position');
+  const desktopHistory=window.matchMedia('(min-width:761px)').matches;
+  let toolbarAuto=null;
+  if(desktopHistory&&autoplaySlot){autoplaySlot.outerHTML='<button class="history-step history-toolbar-autoplay" type="button" aria-pressed="true">Pause</button>';toolbarAuto=$('.history-toolbar-autoplay')}else autoplaySlot?.remove();
   let activeHistoryControls=null;
   const historyControls=new Map();
-  function setHistoryToolbar(state){activeHistoryControls=state;toolbarPrevious.disabled=state.current===0;toolbarNext.disabled=state.current===state.length-1;toolbarPosition.value=state.length?`${state.current+1} of ${state.length}`:'0 of 0';toolbarPosition.textContent=toolbarPosition.value;const playing=state.isAutoPlaying?.()??false;toolbarAuto.textContent=playing?'Pause':'Play';toolbarAuto.setAttribute('aria-pressed',String(playing));toolbarAuto.disabled=state.length<2||state.autoAvailable===false}
-  toolbarAuto.addEventListener('click',()=>{if(!activeHistoryControls)return;if(activeHistoryControls.isAutoPlaying?.())activeHistoryControls.stopAuto?.();else activeHistoryControls.startAuto?.();setHistoryToolbar(activeHistoryControls)});
+  function setHistoryToolbar(state){activeHistoryControls=state;toolbarPrevious.disabled=state.current===0;toolbarNext.disabled=state.current===state.length-1;toolbarPosition.value=state.length?`${state.current+1} of ${state.length}`:'0 of 0';toolbarPosition.textContent=toolbarPosition.value;const playing=state.isAutoPlaying?.()??false;if(toolbarAuto){toolbarAuto.textContent=playing?'Pause':'Play';toolbarAuto.setAttribute('aria-pressed',String(playing));toolbarAuto.disabled=state.length<2||state.autoAvailable===false}}
+  toolbarAuto?.addEventListener('click',()=>{if(!activeHistoryControls)return;if(activeHistoryControls.isAutoPlaying?.())activeHistoryControls.stopAuto?.();else activeHistoryControls.startAuto?.();setHistoryToolbar(activeHistoryControls)});
   toolbarPrevious.addEventListener('click',()=>{if(activeHistoryControls){activeHistoryControls.stopAuto?.();activeHistoryControls.select(activeHistoryControls.current-1,{focus:true})}});
   toolbarNext.addEventListener('click',()=>{if(activeHistoryControls){activeHistoryControls.stopAuto?.();activeHistoryControls.select(activeHistoryControls.current+1,{focus:true})}});
  function selectTab(tab,focus=true){
@@ -345,7 +348,7 @@ function history(){
  }
  tabs.forEach((tab,index)=>{tab.addEventListener('click',()=>selectTab(tab,false));tab.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();let next=e.key==='Home'?0:e.key==='End'?tabs.length-1:(index+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;selectTab(tabs[next])})});
  function bindHistoryListNavigation({items,buttons,list,panel,onSelect,ignoreClickSelector}){
-  const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;let current=0,timer=null,autoStopped=reduceMotion;
+  const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;const mobileHistory=window.matchMedia('(max-width:760px)').matches;let current=0,timer=null,autoStopped=reduceMotion||mobileHistory;
   const syncToolbar=()=>{const controls=historyControls.get(panel);if(!panel.hidden&&controls)setHistoryToolbar(controls)};
   const stopAuto=()=>{autoStopped=true;clearTimeout(timer);syncToolbar()};
   const restart=()=>{clearTimeout(timer);if(!autoStopped&&items.length>1&&!reduceMotion)timer=setTimeout(()=>{select(current<items.length-1?current+1:0);restart()},7000)};
@@ -366,7 +369,7 @@ function history(){
   const pair=honoursPanel.querySelector('.honours-board-pair'),prev=honoursPanel.querySelector('.honours-prev'),next=honoursPanel.querySelector('.honours-next'),position=honoursPanel.querySelector('.honours-position');
   let first=0;
   const visibleCount=()=>window.matchMedia('(max-width:760px)').matches?1:Math.min(2,HONOURS_BOARD.length);
-  function show(index){const count=visibleCount(),max=Math.max(0,HONOURS_BOARD.length-count);first=Math.max(0,Math.min(max,index));pair.innerHTML=HONOURS_BOARD.slice(first,first+count).map(boardMarkup).join('');prev.disabled=first===0;next.disabled=first===max;position.value=HONOURS_BOARD.length?`${first+1}-${Math.min(first+count,HONOURS_BOARD.length)} of ${HONOURS_BOARD.length}`:'0 of 0';position.textContent=position.value}
+  function show(index){const count=visibleCount(),max=Math.max(0,HONOURS_BOARD.length-count);first=Math.max(0,Math.min(max,index));pair.innerHTML=HONOURS_BOARD.slice(first,first+count).map(boardMarkup).join('');prev.disabled=first===0;next.disabled=first===max;position.value=HONOURS_BOARD.length?(count===1?`${first+1} of ${HONOURS_BOARD.length}`:`${first+1}-${Math.min(first+count,HONOURS_BOARD.length)} of ${HONOURS_BOARD.length}`):'0 of 0';position.textContent=position.value}
   prev.addEventListener('click',()=>show(first-visibleCount()));next.addEventListener('click',()=>show(first+visibleCount()));
   const mq=window.matchMedia('(max-width:760px)'),onChange=()=>show(first);if(mq.addEventListener)mq.addEventListener('change',onChange);else mq.addListener(onChange);registerRouteCleanup(()=>{if(mq.removeEventListener)mq.removeEventListener('change',onChange);else mq.removeListener(onChange)});show(0);
   historyControls.set(honoursPanel,{length:0,autoAvailable:false,get current(){return 0},select(){},stopAuto(){},startAuto(){},isAutoPlaying(){return false}});
@@ -390,7 +393,7 @@ function history(){
   const list=teamPanel.querySelector('.team-history-list');
   const buttons=[...teamPanel.querySelectorAll('.team-history-entry')];
   const image=teamPanel.querySelector('#teamHistoryImage');
-  const imageFrame=image.closest('.history-image-frame');
+  const imageFrame=image.closest('.history-image-frame'),caption=teamPanel.querySelector('.history-selected-caption');
   function renderImage(item,currentIndex,stopAuto){
    const src=safeAsset(item.image);
    imageFrame.classList.toggle('is-empty',!src);
@@ -405,8 +408,8 @@ function history(){
   const cutoff=recentEventCutoff();
   const items=S.ev.filter(event=>event.date<cutoff).sort((a,b)=>b.date.localeCompare(a.date));
   if(!items.length){eventsPanel.innerHTML='<p class="mut">Older events will appear here once they move beyond the Recent Events window.</p>';const controls={length:0,autoAvailable:false,get current(){return 0},select(){},stopAuto(){},startAuto(){},isAutoPlaying(){return false}};historyControls.set(eventsPanel,controls);setHistoryToolbar(controls);return}
-  eventsPanel.innerHTML=`<section class="history-experience history-rebuilt event-history-rebuilt"><div class="history-visual" aria-live="polite"><div class="history-image-frame"></div></div><div class="history-timeline-shell"><div class="history-timeline event-history-list" role="listbox" tabindex="0" aria-label="Events history">${items.map((event,i)=>`<button class="history-year event-history-entry" type="button" role="option" aria-selected="${i===0?'true':'false'}" data-event-history-index="${i}"><strong>${esc(fmt(event.date))}</strong><span>${esc(event.title)}</span></button>`).join('')}</div></div></section>`;
-  const list=eventsPanel.querySelector('.event-history-list'),buttons=[...eventsPanel.querySelectorAll('.event-history-entry')],imageFrame=eventsPanel.querySelector('.history-image-frame');
+  eventsPanel.innerHTML=`<section class="history-experience history-rebuilt event-history-rebuilt"><div class="history-visual" aria-live="polite"><div class="history-image-frame"></div><div class="history-selected-caption"></div></div><div class="history-timeline-shell"><div class="history-timeline event-history-list" role="listbox" tabindex="0" aria-label="Events history">${items.map((event,i)=>`<button class="history-year event-history-entry" type="button" role="option" aria-selected="${i===0?'true':'false'}" data-event-history-index="${i}"><strong>${esc(fmt(event.date))}</strong><span>${esc(event.title)}</span></button>`).join('')}</div></div></section>`;
+  const list=eventsPanel.querySelector('.event-history-list'),buttons=[...eventsPanel.querySelectorAll('.event-history-entry')],imageFrame=eventsPanel.querySelector('.history-image-frame'),caption=eventsPanel.querySelector('.history-selected-caption');
   function renderEvent(event,currentIndex,stopAuto){
    const src=safeAsset(event.photo);imageFrame.classList.toggle('is-empty',!src);
    if(src){const alt=`${event.title}, ${fmt(event.date)}`;renderHistoryImageViewer(imageFrame,{src,alt,openLabel:`Open larger view of ${event.title}`,onOpen:stopAuto})}else imageFrame.innerHTML=`<div class="card"><h2>${esc(event.title)}</h2><p class="mut">${esc(fmt(event.date))}${event.time?` ${esc(event.time)}`:''}</p>${event.detail?`<p>${esc(event.detail)}</p>`:''}${event.url?`<p><a class="btn" href="${safeHref(event.url,['https:','mailto:'])}" target="_blank" rel="noopener noreferrer">${esc(event.action||'Open event link')} ↗</a></p>`:''}</div>`;
@@ -419,19 +422,20 @@ function history(){
   clubPanel.dataset.ready='true';
   const items=S.history.map((x,i)=>({year:x[0],description:x[1],images:Array.isArray(x[2])?x[2]:(x[2]?[x[2]]:[]),url:x[3]||'',linkLabel:x[4]||'',index:i}));
   clubPanel.innerHTML=`<section class="history-experience history-rebuilt">
-   <div class="history-visual" aria-live="polite"><div class="history-image-frame" id="historyImageFrame"></div></div>
+   <div class="history-visual" aria-live="polite"><div class="history-image-frame" id="historyImageFrame"></div><div class="history-selected-caption"></div></div>
    <div class="history-timeline-shell"><div class="history-timeline" role="listbox" tabindex="0" aria-label="Club history entries">
-    ${items.map((x,i)=>`<button class="history-year" type="button" role="option" aria-selected="${i===0?'true':'false'}" data-history-index="${i}"><strong>${esc(x.year)}</strong><span>${esc(x.description)}</span>${x.url?`<a class="history-entry-link" href="${safeHref(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.linkLabel||'Open link')} ↗</a>`:''}</button>`).join('')}
+    ${items.map((x,i)=>`<button class="history-year" type="button" role="option" aria-selected="${i===0?'true':'false'}" data-history-index="${i}"><strong>${esc(x.year)}</strong><span>${esc(x.description)}</span></button>`).join('')}
    </div></div>
   </section>`;
   const timeline=clubPanel.querySelector('.history-timeline');
   const buttons=[...clubPanel.querySelectorAll('.history-year')];
-  const imageFrame=clubPanel.querySelector('#historyImageFrame');
+  const imageFrame=clubPanel.querySelector('#historyImageFrame'),caption=clubPanel.querySelector('.history-selected-caption');
   function renderClubItem(item,currentIndex,stopAuto){
    const sources=item.images.map(safeAsset).filter(Boolean);
    imageFrame.classList.toggle('is-empty',!sources.length);
    imageFrame.classList.toggle('is-scorebook',sources.length>1);
-   if(!sources.length){imageFrame.innerHTML='';return}
+   if(!sources.length){imageFrame.innerHTML='';imageFrame.hidden=true;return}
+     imageFrame.hidden=false;
    if(sources.length===1){
     const alt=`${item.year}: ${item.description}`;
     renderHistoryImageViewer(imageFrame,{src:sources[0],alt,openLabel:`Open larger view of ${item.year} image`,onOpen:stopAuto});
@@ -449,7 +453,7 @@ function history(){
    dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
    showPage(0);
   }
-  bindHistoryListNavigation({items,buttons,list:timeline,panel:clubPanel,onSelect:renderClubItem,ignoreClickSelector:'.history-entry-link'});
+  bindHistoryListNavigation({items,buttons,list:timeline,panel:clubPanel,onSelect:renderClubItem});
  }
  renderClubHistory()
  const initialControls=historyControls.get(clubPanel);

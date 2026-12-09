@@ -2072,3 +2072,17 @@ html[class$="-mode"] .home-panel.home-recent{
 /* Batting/Bowling honours use Year, Performance, Name rather than From/To/Name. */
 .honours-board-pair .honours-performance .honours-board-head,.honours-board-pair .honours-performance li{grid-template-columns:64px 118px minmax(0,1fr)}
 @media(max-width:760px){.honours-board-pair .honours-performance .honours-board-head,.honours-board-pair .honours-performance li{grid-template-columns:52px 100px minmax(0,1fr)}}
+
+/* Mobile History simplification: keep selected text with its visual and avoid nested scroll regions. */
+.history-selected-caption{display:none}
+@media(max-width:760px){
+  .history-selected-caption{display:grid;gap:4px;margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:var(--shadow);color:var(--fg)}
+  .history-selected-caption strong{color:var(--navy);font-size:1rem;line-height:1.2}
+  .history-selected-caption span{font-size:.93rem;line-height:1.4}
+  .history-selected-link{margin-top:4px;font-weight:800;color:var(--navy);text-underline-offset:3px}
+  .history-image-frame[hidden]{display:none!important}
+  .history-toolbar-controls{grid-template-columns:auto minmax(54px,1fr) auto}
+  .history-rebuilt .history-timeline{height:auto!important;min-height:0!important;max-height:none!important;overflow-y:visible!important;scrollbar-gutter:auto;padding:8px}
+  .history-rebuilt .history-timeline-shell{overflow:visible}
+}
+@media(prefers-color-scheme:dark) and (max-width:760px){.history-selected-caption strong,.history-selected-link{color:var(--yel)}}

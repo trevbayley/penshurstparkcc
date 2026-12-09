@@ -367,7 +367,7 @@ function history(){
   let first=0;
   const visibleCount=()=>window.matchMedia('(max-width:760px)').matches?1:Math.min(2,HONOURS_BOARD.length);
   function show(index){const count=visibleCount(),max=Math.max(0,HONOURS_BOARD.length-count);first=Math.max(0,Math.min(max,index));pair.innerHTML=HONOURS_BOARD.slice(first,first+count).map(boardMarkup).join('');prev.disabled=first===0;next.disabled=first===max;position.value=HONOURS_BOARD.length?`${first+1}-${Math.min(first+count,HONOURS_BOARD.length)} of ${HONOURS_BOARD.length}`:'0 of 0';position.textContent=position.value}
-  prev.addEventListener('click',()=>show(first-1));next.addEventListener('click',()=>show(first+1));
+  prev.addEventListener('click',()=>show(first-visibleCount()));next.addEventListener('click',()=>show(first+visibleCount()));
   const mq=window.matchMedia('(max-width:760px)'),onChange=()=>show(first);if(mq.addEventListener)mq.addEventListener('change',onChange);else mq.addListener(onChange);registerRouteCleanup(()=>{if(mq.removeEventListener)mq.removeEventListener('change',onChange);else mq.removeListener(onChange)});show(0);
   historyControls.set(honoursPanel,{length:0,autoAvailable:false,get current(){return 0},select(){},stopAuto(){},startAuto(){},isAutoPlaying(){return false}});
  }

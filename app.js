@@ -82,7 +82,7 @@ history:[
   ['1823',"A later Timothy Duke, born at Penshurst in 1799, played for Kent between 1823 and 1828. His recorded career comprised five matches and eleven wickets. Contemporary cricket records also associate him with club cricket both for Penshurst and for a local team, Leigh."],
   ['1850–1855 | Cricket at Penshurst Park','This 1850 scorecard records a drawn match between Penshurst Park and Town Malling, despite J. Duke taking eight wickets for Penshurst Park. It forms part of a series of surviving records from the 1850s showing Penshurst playing regularly at Penshurst Park, including matches against Town Malling, Wateringbury and Beverley.',['media/history/1850-town-malling-v-penshurst-park-1.webp','media/history/1850-town-malling-v-penshurst-park-2.webp'],'https://cricketarchive.com/Archive/Scorecards/342/342917.html','View scorecard on CricketArchive'],
   ['1876','Penshurst Park team photograph, 1876.','media/history/1876-penshurst-park-team.webp'],
-  ['1901','Penshurst Park CC 1st XI team photo','media/history/1901-penshurst-park-1st-xi-team-photo-1.webp'],
+  ['1901','Penshurst Park CC 1st XI team photos',['media/history/1901-penshurst-park-1st-xi-team-photo-1.webp','media/history/1901-penshurst-park-1st-xi-team-photo-2.webp']],
   ['Early 1900s | Date unverified','Penshurst Park Cricket Club team photograph, early 20th century','media/history/early-1900s-penshurst-park-cricket-club.webp'],
   ['1911',"1911 Penshurst Park CC Senior Men's 1st XI",'media/history/1911-penshurst-park-senior-mens-1st-xi.webp'],
   ['1933','1933 Penshurst Park v Tonbridge Trade scorecard - Penshurst won by 3 wickets','media/history/1933-penshurst-park-v-tonbridge-trade-scorecard.webp'],
@@ -137,7 +137,7 @@ const HONOURS_BOARD=[
   {from:'1992',to:'',name:"Philip John Algernon Sidney, 2nd Viscount De L'Isle"}
  ]},
  {title:'Chair',entries:[{from:'2002',to:'2022',name:'George Hammond'},{from:'2022',to:'',name:'Graham Nicholls'}]},
- {title:'Club Captain',entries:[{from:'2024',to:'',name:'Nicholas Scott'}]},
+ {title:'Club Captain',entries:[{from:'2019',to:'2022',name:'John Boyden'},{from:'2022',to:'',name:'Nicholas Scott'}]},
  {title:'Batting Honours',kind:'performance',entries:[]},
  {title:'Bowling Honours',kind:'performance',entries:[{year:'1850',achievement:'7 for ?',name:'J. Duke'},{year:'1933',achievement:'10 for 21',name:'W. Towner'}]}
 ];

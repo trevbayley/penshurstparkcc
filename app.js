@@ -124,16 +124,16 @@ links:[
 };
 const HONOURS_BOARD=[
  {title:'President',entries:[
-  {from:'1723',to:'1737',name:'John Sidney, 6th Earl of Leicester'},
-  {from:'1682',to:'1743',name:'Jocelyn Sidney, 7th Earl of Leicester'},
-  {from:'1771',to:'1849',name:'Sir John Shelley-Sidney, 1st Baronet'},
-  {from:'1800',to:'1851',name:"Philip Charles Sidney, 1st Baron De L'Isle and Dudley"},
-  {from:'1828',to:'1898',name:"Philip Sidney, 2nd Baron De L'Isle and Dudley"},
-  {from:'1853',to:'1922',name:"Philip Sidney, 3rd Baron De L'Isle and Dudley"},
-  {from:'1854',to:'1945',name:"Algernon Sidney, 4th Baron De L'Isle and Dudley"},
-  {from:'1859',to:'1945',name:"William Sidney, 5th Baron De L'Isle and Dudley"},
-  {from:'1909',to:'1991',name:"William Philip Sidney, 1st Viscount De L'Isle"},
-  {from:'1992',to:'',name:"Philip John Algernon Sidney, 2nd Viscount De L'Isle"}
+  {from:'1723',to:'1737',name:'John Sidney',title:'6th Earl of Leicester'},
+  {from:'1737',to:'1743',name:'Jocelyn Sidney',title:'7th Earl of Leicester'},
+  {from:'c1744',to:'1781',name:'Elizabeth Sidney',title:''},
+  {from:'1781',to:'1849',name:'Sir John Shelley-Sidney',title:'1st Baronet'},
+  {from:'1849',to:'1851',name:'Philip Charles Sidney',title:"1st Baron De L'Isle and Dudley"},
+  {from:'1851',to:'1898',name:'Philip Sidney',title:"2nd Baron De L'Isle and Dudley"},
+  {from:'1898',to:'1922',name:'Philip Sidney',title:"3rd Baron De L'Isle and Dudley"},
+  {from:'1922',to:'1945',name:'Algernon Sidney',title:"4th Baron De L'Isle and Dudley"},
+  {from:'1945',to:'1991',name:'William Philip Sidney',title:"1st Viscount De L'Isle"},
+  {from:'1991',to:'',name:'Philip John Algernon Sidney',title:"2nd Viscount De L'Isle"}
  ]},
  {title:'Chair',entries:[{from:'2002',to:'2022',name:'George Hammond'},{from:'2022',to:'',name:'Graham Nicholls'}]},
  {title:'Club Captain',entries:[{from:'2019',to:'2022',name:'John Boyden'},{from:'2022',to:'',name:'Nicholas Scott'}]},
@@ -363,7 +363,7 @@ function history(){
 
  function renderHonoursBoard(){
   if(honoursPanel.dataset.ready)return;honoursPanel.dataset.ready='true';
-  const boardMarkup=board=>{const performance=board.kind==='performance';return `<article class="honours-board${performance?' honours-performance':''}"><h2>${esc(board.title)}</h2><div class="honours-board-rule" aria-hidden="true"></div><div class="honours-board-head" aria-hidden="true">${performance?'<span>Year</span><span>Performance</span><span>Name</span>':'<span>From</span><span>To</span><span>Name</span>'}</div>${board.entries.length?`<ol>${board.entries.map(entry=>performance?`<li><span>${esc(entry.year)}</span><span>${esc(entry.achievement)}</span><strong>${esc(entry.name)}</strong></li>`:`<li><span>${esc(entry.from)}</span><span>${esc(entry.to)}</span><strong>${esc(entry.name)}</strong></li>`).join('')}</ol>`:`<p class="honours-empty">Entries to be added</p>`}</article>`};
+  const boardMarkup=board=>{const performance=board.kind==='performance';return `<article class="honours-board${performance?' honours-performance':''}"><h2>${esc(board.title)}</h2><div class="honours-board-rule" aria-hidden="true"></div><div class="honours-board-head" aria-hidden="true">${performance?'<span>Year</span><span>Performance</span><span>Name</span>':'<span>From</span><span>To</span><span>Name</span>'}</div>${board.entries.length?`<ol>${board.entries.map(entry=>performance?`<li><span>${esc(entry.year)}</span><span>${esc(entry.achievement)}</span><strong>${esc(entry.name)}</strong></li>`:`<li><span>${esc(entry.from)}</span><span>${esc(entry.to)}</span><strong><span class="honours-name">${esc(entry.name)}</span>${entry.title?`<small class="honours-title">${esc(entry.title)}</small>`:''}</strong></li>`).join('')}</ol>`:`<p class="honours-empty">Entries to be added</p>`}</article>`};
   honoursPanel.innerHTML=`<section class="honours-carousel" aria-label="Club honours boards"><div class="honours-carousel-bar"><button type="button" class="honours-nav honours-prev" aria-label="Show previous honours boards">&#8592; Previous</button><output class="honours-position" aria-live="polite"></output><button type="button" class="honours-nav honours-next" aria-label="Show next honours boards">Next &#8594;</button></div><div class="honours-board-window"><div class="honours-board-pair"></div></div></section>`;
   const pair=honoursPanel.querySelector('.honours-board-pair'),prev=honoursPanel.querySelector('.honours-prev'),next=honoursPanel.querySelector('.honours-next'),position=honoursPanel.querySelector('.honours-position');
   let first=0;

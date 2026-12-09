@@ -2086,3 +2086,9 @@ html[class$="-mode"] .home-panel.home-recent{
   .history-rebuilt .history-timeline-shell{overflow:visible}
 }
 @media(prefers-color-scheme:dark) and (max-width:760px){.history-selected-caption strong,.history-selected-link{color:var(--yel)}}
+
+/* Honours Board: align year values and place titles below names. */
+.honours-board-pair .honours-board li>span:first-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.honours-board-pair .honours-board .honours-name{display:block;color:inherit;text-shadow:inherit}
+.honours-board-pair .honours-board .honours-title{display:block;margin-top:2px;color:#dfbf62;font:italic .84em/1.2 Georgia,"Times New Roman",serif;text-shadow:0 1px 0 rgba(255,244,170,.25),0 2px 2px #160803}
+@media(max-width:760px){.honours-board-pair .honours-board-head,.honours-board-pair .honours-board li{grid-template-columns:62px 52px minmax(0,1fr)}}

@@ -339,7 +339,7 @@ function history(){
   [clubPanel,teamPanel,eventsPanel,honoursPanel].forEach(item=>item.hidden=item!==panel);
   if(focus)tab.focus();
   if(panel===clubPanel)renderClubHistory();else if(panel===teamPanel)renderTeamHistory();else if(panel===eventsPanel)renderEventsHistory();else renderHonoursBoard();
-  document.querySelector('.history-toolbar-controls').hidden=panel===honoursPanel;
+  document.querySelector('.history-toolbar-controls').style.display=panel===honoursPanel?'none':'';
   const controls=historyControls.get(panel);
   if(controls){setHistoryToolbar(controls);requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!panel.hidden)controls.revealCurrent?.()}))}
  }

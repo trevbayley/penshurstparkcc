@@ -122,6 +122,102 @@ links:[
    ['Fielding','https://www.youtube.com/results?search_query=cricket+fielding+drills+coaching','Catching, ground fielding and throwing']]}
  ]
 };
+// Bowling honours: one line per year, "wickets-runs Name" separated by ";". Runs of 0 mean the figure is not recorded and show as "?".
+const BOWLING_RAW=`1850: 7-0 J. Duke
+1855: 5-0 A. Arnold
+1873: 6-32 Hon H Hardinge; 6-0 Hon P Sidney; 8-10 H Draper; 6-0 W Chandler
+1874: 7-0 Hon H Hardinge; 5-0 Wickham; 5-0 C.M. Kemp
+1875: 5-0 H Draper; 7-20 W Draper; 5-31 G Crouch; 5-0 Hon H Hardinge; 9-24 C Cuicliffe; 5-0 H Taylor; 6-0 Hon A Sidney
+1876: 5-14 H Draper; 5-15 G Crouch; 5-0 Hon H Hardinge; 8-0 E H Hills
+1881: 9-28 A. Towner; 5-0 H Day; 5-0 C Draper; 5-0 W Ingram
+1882: 5-0 R Towner; 5-0 A Towner; 6-0 C Draper; 6-9 C Priestman
+1883: 7-45 H Day; 5-9 R Moore; 5-8 S Martin; 5-0 R Towner
+1884: 5-17 H Foster; 5-24 W Duke; 5-30 T Duke; 6-19 A Towner; 5-42 W Draper
+1885: 6-8 C Pocock; 6-31 T Pawley; 5-26 A Towner
+1886: 6-29 H Pocock; 8-14 C Pocock; 6-16 A Ingram
+1887: 8-7 W Towner; 7-21 J S Hall
+1891: 7-19 B Foreman; 6-0 W Draper; 6-0 C S Williams
+1892: 7-18 W Towner; 6-19 E Baker; 6-18 W Kendall; 5-27 J Atkinson
+1893: 9-14 E Baker; 7-16 A Foreman; 6-12 W Towner; 5-34 S Dawn
+1894: 8-30 E Baker; 6-35 E Warner; 6-15 G Moon; 5-11 J-M Farrington
+1895: 9-40 E Baker; 6-51 A Foreman; 5-43 E Warner; 5-13 J-D Broad
+1896: 8-32 E Baker; 7-17 A Foreman; 7-51 H Parkinson; 6-22 H Constable; 5-65 J Kersley
+1897: 9-27 E Baker; 6-7 A Page; 6-54 C Pocock; 5-39 G Moon; 5-57 F Butcher
+1898: 7-7 O Page; 7-47 R Baggellay; 6-22 E Baker; 5-12 W Towner; 5-22 L Yeoman; 5-19 J Draper
+1899: 8-23 E Baker; 7-15 F Butcher; 5-19 A Crouch; 6-34 A Page
+1900: 6-42 H Pinchney; 6-17 J Pocock; 5-41 E Baker; 6-46 G Moon; 7-32 J Kersley; 5-25 O Page
+1901: 7-35 G Moon; 6-45 H Pinchney; 5-5 E Baker; 5-4 J Pocock; 5-0 W Moon; 5-41 G Mason
+1902: 6-28 E Baker; 5-47 J Pocock; 5-22 G Moon
+1904: 7-35 G Moon; 7-47 S Burchett; 5-15 E Baker; 7-19 H Baker; 5-16 H Maddocks; 5-81 G Ringham
+1905: 7-25 G Moon; 5-5 G Ringham; 5-16 E Baker; 6-33 J Pocock; 5-26 S Burchett; 6-36 R Mausen
+1906: 9-24 H Baker; 5-14 E Baker; 9-26 G Moon; 6-16 F Eade; 7-42 A Drummond
+1907: 8-27 E Baker
+1912: 5-25 R Yeoman; 6-18 G Drummond; 7-34 A Crouch; 7-0 A Warner; 5-65 G Faircloth; 7-0 G Ringham
+1922: 6-9 W Taylor; 7-14 T Turner; 5-25 T Hartridge; 5-7 G Smith; 7-21 J Stubbings; 5-44 F Wiles; 5-27 H Herbert; 5-5 F Smith; 5-3 W Turner
+1924: 7-14 J Turner; 7-16 W Towner; 6-14 S Stacey; 5-13 L Waddington; 5-20 C Scott
+1925: 8-36 S Stacey; 5-13 J Pocock; 5-27 W Towner; 6-9 A Gregsby; 6-29 F Coulstock
+1926: 6-29 S Stacey; 6-20 L Goater; 5-23 J Pocock; 5-10 W Fenner; 5-30 R Chandler
+1928: 6-26 S Stacey; 8-17 J Pocock; 6-32 F Coulstock; 5-36 W Towner
+1929: 8-24 S Stacey; 6-21 C Dawes; 6-30 L Goater; 5-18 T Simmons; 5-14 W Towner; 6-17 C Chapman; 5-12 A Edwards
+1933: 5-38 S Stacey; 10-21 W Towner; 7-52 K Little; 6-40 L Goater; 6-38 F Coulstock; 7-28 E Meade; 5-15 H Wright
+1934: 6-16 D Goodwin; 7-16 K Little; 6-36 S Stacey; 6-15 F Coulstock; 7-39 E Meade; 6-42 W Towner; 7-36 W Ashley; 6-35 E Orpin; 5-29 E Wood; 6-28 Orpea
+1935: 6-59 D Goodwin; 8-19 E Wood; 6-28 L Goater; 6-18 F Coulstock; 6-29 C Theobald; 8-32 K Harman; 5-66 C Hake; 5-22 W Towner
+1936: 6-11 E Meade; 6-16 F Coulstock; 6-15 S Stacey; 5-3 L Goater; 5-26 C Hake; 5-22 H Pawson; 5-53 P Goates
+1937: 7-26 F Coulstock; 8-22 E Meade; 8-10 D Goodwin; 6-25 Bush
+1938: 8-60 F Coulstock; 8-25 E Meade; 5-32 D Goodwin; 6-43 L Goater; 7-48 S Stacey; 6-9 R Hawkins; 6-48 R Phillips
+1939: 5-138 P Kann
+1940: 5-47 L Goaten
+1941: 6-22 F Coulstock
+1947: 8-31 F Coulstock; 5-18 E Meade; 7-27 W Fuller; 7-10 R Fredericks; 7-16 P Du Buisson; 5-86 J Latter
+1948: 6-28 F Coulstock; 5-37 E Meade; 5-11 A Hazeldine; 5-3 J Coulstock; 5-32 V Dubison
+1950: 8-50 E Meade; 6-28 F Coulstock; 6-65 W Fuller; 5-29 R Stapley; 6-19 H Hunter; 5-53 R Fredericks; 6-24 D Tolhurst
+1952: 7-26 E Meade; 5-18 F Coulstock; 5-9 H Hunter; 7-29 J Fitzjohn; 5-26 R Dixon; 5-27 W Fuller
+1953: 5-16 E Meade
+1954: 5-21 E Meade
+1956: 7-22 E Meade; 6-20 V Du Buisson
+1957: 7-14 Eddie Meade
+1959: 6-27 H Hunter
+1960: 5-31 E Meade
+1962: 5-27 E Meade; 5-22 V Freeman; 5-34 Valentine Du Buisson
+1964: 7-35 Ken Watters; 6-69 H Hunter; 5-44 J Lambert; 5-50 S Humphrey; 5-31 L Grayland; 5-36 V Du Buisson
+1965: 5-16 J Lambert; 5-28 V Freeman; 6-15 H Hunter; 8-43 A Hill; 5-13 J Carswell; 5-24 Ken Watters
+1966: 7-45 H Hunter
+1967: 6-80 J Lambert; 5-23 Ken Watters; 7-22 A Hill; 7-12 R Marlow; 6-38 L Grayland
+1969: 6-18 Herbert Hunter
+1973: 5-24 Les Grayland
+1977: 5-49 Leonard Parker
+1981: 7-34 Geoff Ray; 7-35 N Bennett; 8-26 Matt Brown; 6-26 Peter Endean; 5-35 Michael Meade
+1983: 6-34 N Fowler; 5-17 J Butcher; 5-40 P Endean; 8-69 J Lambert; 5-27 C Salkeld; 5-39 John Darby; 6-33 R Scott; 9-44 Nick Heesom; 7-33 J Wattenbach
+1984: 5-47 Michael Meade
+1985: 7-25 Alan Robertson; 5-22 N Fowler; 5-15 Derek Miller
+1990: 6-34 Harley; 5-97 Manville
+1993: 6-53 Derek Miller
+1994: 5-44 Derek Miller
+1996: 5-35 J Fuller-Rowell; 5-41 David Meade
+1997: 6-27 Ken Watters
+2000: 5-27 Michael Meade
+2004: 6-42 Rex Dinnage
+2006: 5-38 Tim Elliott
+2007: 6-47 David Smith; 5-39 Will Holme
+2008: 6-34 John Boyden
+2009: 5-48 John Boyden; 6-3 Craig Dargie
+2010: 5-22 Michael Coster; 6-34 Tom Membrey
+2011: 5-8 John Boyden; 6-16 Sean Axtell; 5-39 William Holme
+2012: 5-29 David Smith; 5-14 Dominic Lanaway; 5-23 William Holme; 5-29 Colin Croucher
+2013: 5-36 Dominic Lanaway
+2014: 6-16 Dominic Lanaway; 5-37 William Holme
+2015: 5-32 Jake Cheesman; 5-22 Martin Semmens; 5-36 Matthew Berry; 5-41 Tom Fordyce; 5-18 Raj Mani
+2016: 5-47 Jake Cheesman; 6-17 Martin Semmens; 5-19 Muhammed Farooqui; 5-27 Colin Croucher
+2017: 5-23 Jake Cheesman; 5-19 David Smith; 5-7 Steven Alexander; 5-27 Muhammed Farooqui; 5-33 Liam Porritt
+2018: 5-48 Jake Cheesman; 5-5 Martin Semmens; 7-11 Colin Croucher; 5-28 Nicholas Scott; 5-25 Cosmo Warner
+2019: 6-23 Jake Cheesman; 5-49 James Beeny; 6-26 John Boyden; 5-25 Muhammed Farooqui; 6-9 Adnan Qureshi; 5-33 Luke McAvoy
+2020: 6-26 Jake Cheesman; 6-21 Nicholas Scott
+2021: 5-5 Jake Cheesman; 5-53 Martin Semmens; 5-18 Andrew Tanner; 5-26 Harry Scott; 5-31 John Elliott
+2022: 5-11 Jake Cheesman; 5-1 Charlie Bayley
+2024: 6-19 Jake Cheesman; 5-42 Christopher Rawlins; 6-17 Nicholas Scott; 5-21 Neil Hudson; 5-6 Isaac Pottle; 5-17 Suraj de Silva; 5-10 Ashutosh Gupta
+2025: 7-18 Jake Cheesman; 5-61 Christopher Rawlins; 5-29 Sam Martin; 5-21 Michael Houghton
+2026: 8-17 Jake Cheesman; 5-29 Martin Semmens; 5-33 Ashutosh Gupta; 5-36 Colin Croucher; 5-21 Zach Gillespie; 5-22 Tom Fordyce; 5-18 Freddie Mulder`;
+const BOWLING_ENTRIES=BOWLING_RAW.split('\n').flatMap(line=>{const i=line.indexOf(':'),year=line.slice(0,i).trim();return line.slice(i+1).split(';').map(part=>/^\s*(\d+)-(\d+)\s+(.+?)\s*$/.exec(part)).filter(Boolean).map(m=>({year,achievement:`${m[1]} for ${+m[2]?m[2]:'?'}`,name:m[3]}))});
 const HONOURS_BOARD=[
  {title:'President',entries:[
   {from:'1723',to:'1737',name:'John Sidney',title:'6th Earl of Leicester'},
@@ -138,7 +234,7 @@ const HONOURS_BOARD=[
  {title:'Chair',entries:[{from:'2002',to:'2022',name:'George Hammond'},{from:'2022',to:'',name:'Graham Nicholls'}]},
  {title:'Club Captain',entries:[{from:'2019',to:'2022',name:'John Boyden'},{from:'2022',to:'',name:'Nicholas Scott'}]},
  {title:'Batting Honours',kind:'performance',entries:[]},
- {title:'Bowling Honours',kind:'performance',entries:[{year:'1850',achievement:'7 for ?',name:'J. Duke'},{year:'1933',achievement:'10 for 21',name:'W. Towner'}]}
+ {title:'Bowling Honours',kind:'performance',grouped:true,entries:BOWLING_ENTRIES}
 ];
 const COACHING_TEAM=[
  {name:'Jake Cheesman',quals:'ECB Foundation coach',roles:['Head Coach']},
@@ -363,13 +459,29 @@ function history(){
 
  function renderHonoursBoard(){
   if(honoursPanel.dataset.ready)return;honoursPanel.dataset.ready='true';
-  const boardMarkup=board=>{const performance=board.kind==='performance';return `<article class="honours-board${performance?' honours-performance':''}"><h2>${esc(board.title)}</h2><div class="honours-board-rule" aria-hidden="true"></div><div class="honours-board-head" aria-hidden="true">${performance?'<span>Year</span><span>Performance</span><span>Name</span>':'<span>From</span><span>To</span><span>Name</span>'}</div>${board.entries.length?`<ol>${board.entries.map(entry=>performance?`<li><span>${esc(entry.year)}</span><span>${esc(entry.achievement)}</span><strong>${esc(entry.name)}</strong></li>`:`<li><span>${esc(entry.from)}</span><span>${esc(entry.to)}</span><strong><span class="honours-name">${esc(entry.name)}</span>${entry.title?`<small class="honours-title">${esc(entry.title)}</small>`:''}</strong></li>`).join('')}</ol>`:`<p class="honours-empty">Entries to be added</p>`}</article>`};
+  const bowlOpen=new Set();let newestFirst=false;
+  const figures=a=>{const m=/^(\d+) for (\d+|\?)$/.exec(a||'');return{w:m?+m[1]:0,r:m&&m[2]!=='?'?+m[2]:Infinity}};
+  const bestFirst=(a,b)=>{const x=figures(a.achievement),y=figures(b.achievement);return y.w-x.w||(x.r===y.r?0:x.r<y.r?-1:1)};
+  const moreLabel=(year,open)=>`${open?'Hide':'Show'} the other performances in ${year}`;
+  const groupedMarkup=board=>{
+   const map=new Map();board.entries.forEach(e=>{if(!map.has(e.year))map.set(e.year,[]);map.get(e.year).push(e)});
+   let years=[...map].map(([year,list])=>({year,list:list.slice().sort(bestFirst)})).sort((a,b)=>parseInt(a.year,10)-parseInt(b.year,10));if(newestFirst)years.reverse();
+   const rows=years.map(g=>{const best=g.list[0],rest=g.list.slice(1),open=bowlOpen.has(g.year);
+    const more=rest.length?`<button type="button" class="honours-more" data-year="${esc(g.year)}" aria-expanded="${open}" aria-label="${moreLabel(g.year,open)}"><span aria-hidden="true">${open?'\u2212':'+'}</span></button>`:'<span></span>';
+    return `<li class="honours-year-best"><span>${esc(g.year)}</span><span>${esc(best.achievement)}</span><strong>${esc(best.name)}</strong>${more}</li>`+rest.map(e=>`<li class="honours-extra" data-year="${esc(g.year)}"${open?'':' hidden'}><span><span class="sr-only">${esc(g.year)}</span></span><span>${esc(e.achievement)}</span><strong>${esc(e.name)}</strong><span></span></li>`).join('')}).join('');
+   return `<article class="honours-board honours-performance honours-grouped"><h2>${esc(board.title)}</h2><div class="honours-board-rule" aria-hidden="true"></div><div class="honours-tools"><button type="button" data-act="all">Expand all</button><button type="button" data-act="none">Collapse all</button><button type="button" data-act="sort" aria-pressed="${newestFirst}">Newest first</button></div><p class="honours-count">Best of each year shown. Press + for the rest. ${board.entries.length} five-wicket hauls in ${map.size} seasons.</p><div class="honours-board-head" aria-hidden="true"><span>Year</span><span>Performance</span><span>Name</span><span></span></div><div class="honours-scroll" tabindex="0" role="region" aria-label="${esc(board.title)} by year"><ol>${rows}</ol></div></article>`};
+  const boardMarkup=board=>{if(board.grouped)return groupedMarkup(board);const performance=board.kind==='performance';return `<article class="honours-board${performance?' honours-performance':''}"><h2>${esc(board.title)}</h2><div class="honours-board-rule" aria-hidden="true"></div><div class="honours-board-head" aria-hidden="true">${performance?'<span>Year</span><span>Performance</span><span>Name</span>':'<span>From</span><span>To</span><span>Name</span>'}</div>${board.entries.length?`<ol>${board.entries.map(entry=>performance?`<li><span>${esc(entry.year)}</span><span>${esc(entry.achievement)}</span><strong>${esc(entry.name)}</strong></li>`:`<li><span>${esc(entry.from)}</span><span>${esc(entry.to)}</span><strong><span class="honours-name">${esc(entry.name)}</span>${entry.title?`<small class="honours-title">${esc(entry.title)}</small>`:''}</strong></li>`).join('')}</ol>`:`<p class="honours-empty">Entries to be added</p>`}</article>`};
   honoursPanel.innerHTML=`<section class="honours-carousel" aria-label="Club honours boards"><div class="honours-carousel-bar"><button type="button" class="honours-nav honours-prev" aria-label="Show previous honours boards">&#8592; Previous</button><output class="honours-position" aria-live="polite"></output><button type="button" class="honours-nav honours-next" aria-label="Show next honours boards">Next &#8594;</button></div><div class="honours-board-window"><div class="honours-board-pair"></div></div></section>`;
   const pair=honoursPanel.querySelector('.honours-board-pair'),prev=honoursPanel.querySelector('.honours-prev'),next=honoursPanel.querySelector('.honours-next'),position=honoursPanel.querySelector('.honours-position');
   let first=0;
   const visibleCount=()=>window.matchMedia('(max-width:760px)').matches?1:Math.min(2,HONOURS_BOARD.length);
   function show(index){const count=visibleCount(),max=Math.max(0,HONOURS_BOARD.length-count);first=Math.max(0,Math.min(max,index));pair.innerHTML=HONOURS_BOARD.slice(first,first+count).map(boardMarkup).join('');prev.disabled=first===0;next.disabled=first===max;position.value=HONOURS_BOARD.length?(count===1?`${first+1} of ${HONOURS_BOARD.length}`:`${first+1}-${Math.min(first+count,HONOURS_BOARD.length)} of ${HONOURS_BOARD.length}`):'0 of 0';position.textContent=position.value}
   prev.addEventListener('click',()=>show(first-visibleCount()));next.addEventListener('click',()=>show(first+visibleCount()));
+  pair.addEventListener('click',e=>{const b=e.target.closest('button[data-year],button[data-act]');if(!b)return;
+   if(b.dataset.year){const y=b.dataset.year,open=!bowlOpen.has(y);if(open)bowlOpen.add(y);else bowlOpen.delete(y);b.setAttribute('aria-expanded',String(open));b.setAttribute('aria-label',moreLabel(y,open));b.firstElementChild.textContent=open?'\u2212':'+';pair.querySelectorAll('li.honours-extra').forEach(li=>{if(li.dataset.year===y)li.hidden=!open});return}
+   const act=b.dataset.act,box=pair.querySelector('.honours-scroll'),top=box?box.scrollTop:0;
+   if(act==='all')BOWLING_ENTRIES.forEach(en=>bowlOpen.add(en.year));else if(act==='none')bowlOpen.clear();else newestFirst=!newestFirst;
+   show(first);const nb=pair.querySelector('.honours-scroll');if(nb&&act!=='sort')nb.scrollTop=top;const again=pair.querySelector(`[data-act="${act}"]`);if(again)again.focus()});
   const mq=window.matchMedia('(max-width:760px)'),onChange=()=>show(first);if(mq.addEventListener)mq.addEventListener('change',onChange);else mq.addListener(onChange);registerRouteCleanup(()=>{if(mq.removeEventListener)mq.removeEventListener('change',onChange);else mq.removeListener(onChange)});show(0);
   historyControls.set(honoursPanel,{length:0,autoAvailable:false,get current(){return 0},select(){},stopAuto(){},startAuto(){},isAutoPlaying(){return false}});
  }

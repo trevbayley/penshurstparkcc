@@ -2106,3 +2106,20 @@ html[class$="-mode"] .home-panel.home-recent{
 .honours-board-pair .honours-board .honours-name{display:block;color:inherit;text-shadow:inherit}
 .honours-board-pair .honours-board .honours-title{display:block;margin-top:2px;color:#dfbf62;font:italic .84em/1.2 Georgia,"Times New Roman",serif;text-shadow:0 1px 0 rgba(255,244,170,.25),0 2px 2px #160803}
 @media(max-width:760px){.honours-board-pair .honours-board-head,.honours-board-pair .honours-board li{grid-template-columns:62px 52px minmax(0,1fr)}}
+
+/* Bowling honours: best of each year, with + to reveal the rest of that year. */
+.honours-board-pair .honours-grouped .honours-board-head,.honours-board-pair .honours-grouped li{grid-template-columns:64px 118px minmax(0,1fr) 34px}
+.honours-board li[hidden]{display:none}
+.honours-board-pair .honours-grouped li.honours-extra{background:rgba(0,0,0,.22);padding-top:8px;padding-bottom:8px;font-size:.95rem}
+.honours-board-pair .honours-grouped li.honours-extra strong{color:#e8cb7a;font-weight:600}
+.honours-scroll{position:relative;max-height:min(440px,60vh);overflow-y:auto;overscroll-behavior:contain;scrollbar-color:#b8903a #2a1006}
+.honours-scroll:focus-visible{outline:2px solid #ffe58a;outline-offset:2px}
+.honours-tools{position:relative;display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.honours-tools button,.honours-more{font:700 .78rem system-ui;color:#ffe58a;background:rgba(0,0,0,.35);border:1px solid rgba(246,211,106,.5);border-radius:999px;cursor:pointer}
+.honours-tools button{min-height:34px;padding:6px 12px}
+.honours-tools button[aria-pressed="true"]{background:#f4c951;color:#2a1006}
+.honours-more{width:30px;height:30px;padding:0;font-size:1.1rem;line-height:1;align-self:center}
+.honours-more:hover,.honours-tools button:hover{background:rgba(246,211,106,.22)}
+.honours-more:focus-visible,.honours-tools button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.honours-count{position:relative;margin:0 0 12px;color:#d9b955;font:italic .82rem/1.35 Georgia,"Times New Roman",serif}
+@media(max-width:760px){.honours-board-pair .honours-grouped .honours-board-head,.honours-board-pair .honours-grouped li{grid-template-columns:52px 96px minmax(0,1fr) 40px}.honours-more{width:36px;height:36px}.honours-tools button{min-height:40px}}

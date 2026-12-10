@@ -314,6 +314,7 @@ const COACHING_TEAM=[
  {name:'Charlotte Imison',quals:'ECB Foundation coach',roles:['Junior softball']},
  {name:'Michael Noding',quals:'ECB Foundation coach',roles:['Junior softball']},
  {name:'Charlie Bayley',quals:'ECB Support coach',roles:['Junior softball','Junior hardball']},
+ {name:'Will Patrick',quals:'ECB Foundation coach',roles:['Junior softball']},
  {name:'Our fabulous coaching support team',quals:'DBS Volunteers',roles:['Junior softball']}
 ];
 const TEAM_DIRECTORY=[

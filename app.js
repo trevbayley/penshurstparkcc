@@ -218,6 +218,76 @@ const BOWLING_RAW=`1850: 7-0 J. Duke
 2025: 7-18 Jake Cheesman; 5-61 Christopher Rawlins; 5-29 Sam Martin; 5-21 Michael Houghton
 2026: 8-17 Jake Cheesman; 5-29 Martin Semmens; 5-33 Ashutosh Gupta; 5-36 Colin Croucher; 5-21 Zach Gillespie; 5-22 Tom Fordyce; 5-18 Freddie Mulder`;
 const BOWLING_ENTRIES=BOWLING_RAW.split('\n').flatMap(line=>{const i=line.indexOf(':'),year=line.slice(0,i).trim();return line.slice(i+1).split(';').map(part=>/^\s*(\d+)-(\d+)\s+(.+?)\s*$/.exec(part)).filter(Boolean).map(m=>({year,achievement:`${m[1]} for ${+m[2]?m[2]:'?'}`,name:m[3]}))});
+// Batting honours: one line per year, "score Name" separated by ";" (* after the score means not out).
+const BATTING_RAW=`1873: 43 Hon C Hardinge
+1874: 60 Hon A Sidney
+1875: 73* A.F. Hills
+1876: 30 H Taylor
+1881: 31 F Crouch
+1883: 66 J Sturgess
+1884: 78* T Duke
+1885: 62 W Duke
+1887: 51 R Moore
+1892: 77 H Farrington
+1893: 97 E Baker
+1894: 78 A Foreman
+1895: 58 E Baker
+1896: 87 E Baker
+1897: 144* E Baker
+1898: 129* E Baker
+1899: 88 E Baker
+1900: 69 J Pocock
+1901: 99 G Drummond
+1902: 15 A Izzard
+1904: 83* J M Farrington
+1905: 145* E Baker; 102 G Moon
+1906: 115 A Izzard
+1907: 67 E Baker
+1912: 93 A Crouch
+1922: 33 F Wiles
+1924: 95 W-G Goodwin
+1925: 101 W-G Goodwin
+1926: 147 A Hartridge
+1928: 106* W-G Goodwin
+1929: 121* C Theobald; 112 W-G Goodwin
+1933: 167 C Harris; 117 E Wood
+1934: 114* W-G Goodwin
+1935: 92 D-R Hoblyn
+1936: 111* D-R Hoblyn
+1937: 92 F Coulstock
+1938: 110 D-R Hoblyn
+1947: 73 P Du Boisson
+1948: 43 F Coulstock
+1950: 89 H Hunter
+1952: 95* D Goodwin
+1964: 86 D Goodwin
+1965: 99 D Goodwin
+1967: 114* Ken Watters
+1981: 152* Alan Robertson; 116* Ken Watters
+1983: 122* A Robertson; 112* Richard Watters
+1985: 134 A Robertson
+2006: 160 Chris Hammond
+2007: 108 David Smith; 107 Richie Rudden
+2008: 135 Bas Simpson; 127 Michael Koster
+2009: 183 Michael Koster; 138* Jonty Van Der Meulen; 107 Richie Rudden; 104* Craig Dargie; 104* John Mowat; 101* David Smith
+2010: 171 Michael Koster; 129* David Smith; 123* Richie Rudden; 117 John Mowat; 113 Martin Semmens; 110 John Taylor; 104 Chris Young-Wootton; 101 Graham Nicholls
+2011: 157* John Taylor; 132 Ross McDonald; 124 Michael Koster; 116 Alexander McDonald; 115 Tim Elliott; 109* Charlie Hill; 101* Roy Axtell
+2012: 157 Kashka Crampton; 110* Ben Browning; 108* Graham Nicholls; 106* Roy Axtell
+2013: 205* Michael Koster; 119* Graham Nicholls; 116 Ben Browning
+2014: 157* Chris Young-Wootton; 121 Ben Browning; 109* Graham Nicholls
+2015: 145* Ben Browning; 124* Iqbal Sidhu; 105* Cameron Sturrock
+2016: 180 Alexander Harbourne; 153* Alexander McDonald; 109* Ben Browning; 109* Nicholas Scott; 106* Graham Nicholls; 103 Martin Semmens; 100 David Smith
+2017: 152* Richard Beyleveld; 117* Alexander Harbourne; 110 Mark Alexander; 104 Tim Elliott; 102* Graham Nicholls
+2018: 165* James Beeny; 155 Graham Nicholls; 126* Alex Hanwell
+2019: 125* Jake Cheesman; 124 James Beeny; 120 Adnan Qureshi; 111 Nicholas Scott; 107 Sean Alexander; 105* Graham Nicholls
+2020: 145 James Beeny; 125* Hugh Freese; 119 Alexander McDonald; 117 Graham Nicholls; 102* Ashutosh Gupta; 101* Mark Alexander
+2021: 154* Adam Ranson; 140* Hugh Freese; 139* James Beeny; 123 Adnan Qureshi; 113 Theo Rimmer; 113 David Smith; 107* Mark Alexander; 103 Alex Hanwell; 101* Ashutosh Gupta; 100* Barney Scott
+2022: 187* Adam Ranson; 177 James Beeny; 139* Theo Rimmer; 113 Martin Semmens; 107* Ashraf Chaudhry; 100* Jake Cheesman
+2023: 184* Adam Ranson; 148 James Beeny; 101* Neil Hudson; 101* Theo Rimmer
+2024: 182* Adam Ranson; 164 James Beeny; 126* Ashraf Chaudhry; 101* Neil Hudson; 100* Ashutosh Gupta
+2025: 184* Adam Ranson; 132* Theo Rimmer; 131 Joe Bradley; 102* Kyle Heins; 100* Christopher Rawlins; 100* Martin Semmens; 100 Neil Hudson
+2026: 196* Duncan Irens; 175* Adam Ranson; 170 Neil Hudson; 153* Jake Cheesman; 125* Graham Nicholls; 110 Ashutosh Gupta; 101 Jules Bass-Gaulbert; 101 Tom Fordyce; 100* Ashraf Chaudhry; 100 Theo Rimmer`;
+const BATTING_ENTRIES=BATTING_RAW.split('\n').flatMap(line=>{const i=line.indexOf(':'),year=line.slice(0,i).trim();return line.slice(i+1).split(';').map(part=>/^\s*(\d+\*?)\s+(.+?)\s*$/.exec(part)).filter(Boolean).map(m=>({year,achievement:m[1],name:m[2]}))});
 const HONOURS_BOARD=[
  {title:'President',entries:[
   {from:'1723',to:'1737',name:'John Sidney',title:'6th Earl of Leicester'},
@@ -233,8 +303,8 @@ const HONOURS_BOARD=[
  ]},
  {title:'Chair',entries:[{from:'2002',to:'2022',name:'George Hammond'},{from:'2022',to:'',name:'Graham Nicholls'}]},
  {title:'Club Captain',entries:[{from:'2019',to:'2022',name:'John Boyden'},{from:'2022',to:'',name:'Nicholas Scott'}]},
- {title:'Batting Honours',kind:'performance',entries:[]},
- {title:'Bowling Honours',kind:'performance',grouped:true,entries:BOWLING_ENTRIES}
+ {title:'Batting Honours',kind:'performance',grouped:true,metric:'score',entries:BATTING_ENTRIES},
+ {title:'Bowling Honours',kind:'performance',grouped:true,metric:'wickets',entries:BOWLING_ENTRIES}
 ];
 const COACHING_TEAM=[
  {name:'Jake Cheesman',quals:'ECB Foundation coach',roles:['Head Coach']},
@@ -459,17 +529,18 @@ function history(){
 
  function renderHonoursBoard(){
   if(honoursPanel.dataset.ready)return;honoursPanel.dataset.ready='true';
-  const bowlOpen=new Set();let newestFirst=false;
+  const boardState=new Map(),stateOf=title=>{if(!boardState.has(title))boardState.set(title,{open:new Set(),newest:false});return boardState.get(title)};
   const figures=a=>{const m=/^(\d+) for (\d+|\?)$/.exec(a||'');return{w:m?+m[1]:0,r:m&&m[2]!=='?'?+m[2]:Infinity}};
-  const bestFirst=(a,b)=>{const x=figures(a.achievement),y=figures(b.achievement);return y.w-x.w||(x.r===y.r?0:x.r<y.r?-1:1)};
+  const bestFirst=metric=>(a,b)=>{if(metric==='score')return parseInt(b.achievement,10)-parseInt(a.achievement,10);const x=figures(a.achievement),y=figures(b.achievement);return y.w-x.w||(x.r===y.r?0:x.r<y.r?-1:1)};
   const moreLabel=(year,open)=>`${open?'Hide':'Show'} the other performances in ${year}`;
   const groupedMarkup=board=>{
+   const st=stateOf(board.title),bd=esc(board.title),batting=board.metric==='score';
    const map=new Map();board.entries.forEach(e=>{if(!map.has(e.year))map.set(e.year,[]);map.get(e.year).push(e)});
-   let years=[...map].map(([year,list])=>({year,list:list.slice().sort(bestFirst)})).sort((a,b)=>parseInt(a.year,10)-parseInt(b.year,10));if(newestFirst)years.reverse();
-   const rows=years.map(g=>{const best=g.list[0],rest=g.list.slice(1),open=bowlOpen.has(g.year);
-    const more=rest.length?`<button type="button" class="honours-more" data-year="${esc(g.year)}" aria-expanded="${open}" aria-label="${moreLabel(g.year,open)}"><span aria-hidden="true">${open?'\u2212':'+'}</span></button>`:'<span></span>';
+   let years=[...map].map(([year,list])=>({year,list:list.slice().sort(bestFirst(board.metric))})).sort((a,b)=>parseInt(a.year,10)-parseInt(b.year,10));if(st.newest)years.reverse();
+   const rows=years.map(g=>{const best=g.list[0],rest=g.list.slice(1),open=st.open.has(g.year);
+    const more=rest.length?`<button type="button" class="honours-more" data-board="${bd}" data-year="${esc(g.year)}" aria-expanded="${open}" aria-label="${moreLabel(g.year,open)}"><span aria-hidden="true">${open?'\u2212':'+'}</span></button>`:'<span></span>';
     return `<li class="honours-year-best"><span>${esc(g.year)}</span><span>${esc(best.achievement)}</span><strong>${esc(best.name)}</strong>${more}</li>`+rest.map(e=>`<li class="honours-extra" data-year="${esc(g.year)}"${open?'':' hidden'}><span><span class="sr-only">${esc(g.year)}</span></span><span>${esc(e.achievement)}</span><strong>${esc(e.name)}</strong><span></span></li>`).join('')}).join('');
-   return `<article class="honours-board honours-performance honours-grouped"><h2>${esc(board.title)}</h2><div class="honours-board-rule" aria-hidden="true"></div><div class="honours-tools"><button type="button" data-act="all">Expand all</button><button type="button" data-act="none">Collapse all</button><button type="button" data-act="sort" aria-pressed="${newestFirst}">Newest first</button></div><p class="honours-count">Best of each year shown. Press + for the rest. ${board.entries.length} five-wicket hauls in ${map.size} seasons.</p><div class="honours-board-head" aria-hidden="true"><span>Year</span><span>Performance</span><span>Name</span><span></span></div><div class="honours-scroll" tabindex="0" role="region" aria-label="${esc(board.title)} by year"><ol>${rows}</ol></div></article>`};
+   return `<article class="honours-board honours-performance honours-grouped"><h2>${esc(board.title)}</h2><div class="honours-board-rule" aria-hidden="true"></div><div class="honours-tools"><button type="button" data-board="${bd}" data-act="all">Expand all</button><button type="button" data-board="${bd}" data-act="none">Collapse all</button><button type="button" data-board="${bd}" data-act="sort" aria-pressed="${st.newest}">Newest first</button></div><p class="honours-count">Best of each year shown. Press + for the rest.</p><div class="honours-board-head" aria-hidden="true"><span>Year</span><span>${batting?'Score':'Performance'}</span><span>Name</span><span></span></div><div class="honours-scroll" tabindex="0" role="region" aria-label="${esc(board.title)} by year"><ol>${rows}</ol></div></article>`};
   const boardMarkup=board=>{if(board.grouped)return groupedMarkup(board);const performance=board.kind==='performance';return `<article class="honours-board${performance?' honours-performance':''}"><h2>${esc(board.title)}</h2><div class="honours-board-rule" aria-hidden="true"></div><div class="honours-board-head" aria-hidden="true">${performance?'<span>Year</span><span>Performance</span><span>Name</span>':'<span>From</span><span>To</span><span>Name</span>'}</div>${board.entries.length?`<ol>${board.entries.map(entry=>performance?`<li><span>${esc(entry.year)}</span><span>${esc(entry.achievement)}</span><strong>${esc(entry.name)}</strong></li>`:`<li><span>${esc(entry.from)}</span><span>${esc(entry.to)}</span><strong><span class="honours-name">${esc(entry.name)}</span>${entry.title?`<small class="honours-title">${esc(entry.title)}</small>`:''}</strong></li>`).join('')}</ol>`:`<p class="honours-empty">Entries to be added</p>`}</article>`};
   honoursPanel.innerHTML=`<section class="honours-carousel" aria-label="Club honours boards"><div class="honours-carousel-bar"><button type="button" class="honours-nav honours-prev" aria-label="Show previous honours boards">&#8592; Previous</button><output class="honours-position" aria-live="polite"></output><button type="button" class="honours-nav honours-next" aria-label="Show next honours boards">Next &#8594;</button></div><div class="honours-board-window"><div class="honours-board-pair"></div></div></section>`;
   const pair=honoursPanel.querySelector('.honours-board-pair'),prev=honoursPanel.querySelector('.honours-prev'),next=honoursPanel.querySelector('.honours-next'),position=honoursPanel.querySelector('.honours-position');
@@ -478,10 +549,12 @@ function history(){
   function show(index){const count=visibleCount(),max=Math.max(0,HONOURS_BOARD.length-count);first=Math.max(0,Math.min(max,index));pair.innerHTML=HONOURS_BOARD.slice(first,first+count).map(boardMarkup).join('');prev.disabled=first===0;next.disabled=first===max;position.value=HONOURS_BOARD.length?(count===1?`${first+1} of ${HONOURS_BOARD.length}`:`${first+1}-${Math.min(first+count,HONOURS_BOARD.length)} of ${HONOURS_BOARD.length}`):'0 of 0';position.textContent=position.value}
   prev.addEventListener('click',()=>show(first-visibleCount()));next.addEventListener('click',()=>show(first+visibleCount()));
   pair.addEventListener('click',e=>{const b=e.target.closest('button[data-year],button[data-act]');if(!b)return;
-   if(b.dataset.year){const y=b.dataset.year,open=!bowlOpen.has(y);if(open)bowlOpen.add(y);else bowlOpen.delete(y);b.setAttribute('aria-expanded',String(open));b.setAttribute('aria-label',moreLabel(y,open));b.firstElementChild.textContent=open?'\u2212':'+';pair.querySelectorAll('li.honours-extra').forEach(li=>{if(li.dataset.year===y)li.hidden=!open});return}
-   const act=b.dataset.act,box=pair.querySelector('.honours-scroll'),top=box?box.scrollTop:0;
-   if(act==='all')BOWLING_ENTRIES.forEach(en=>bowlOpen.add(en.year));else if(act==='none')bowlOpen.clear();else newestFirst=!newestFirst;
-   show(first);const nb=pair.querySelector('.honours-scroll');if(nb&&act!=='sort')nb.scrollTop=top;const again=pair.querySelector(`[data-act="${act}"]`);if(again)again.focus()});
+   const board=HONOURS_BOARD.find(item=>item.title===b.dataset.board);if(!board)return;const st=stateOf(board.title);
+   if(b.dataset.year){const y=b.dataset.year,open=!st.open.has(y);if(open)st.open.add(y);else st.open.delete(y);b.setAttribute('aria-expanded',String(open));b.setAttribute('aria-label',moreLabel(y,open));b.firstElementChild.textContent=open?'\u2212':'+';b.closest('.honours-board').querySelectorAll('li.honours-extra').forEach(li=>{if(li.dataset.year===y)li.hidden=!open});return}
+   const act=b.dataset.act,tops=[...pair.querySelectorAll('.honours-scroll')].map(box=>box.scrollTop);
+   if(act==='all')board.entries.forEach(en=>st.open.add(en.year));else if(act==='none')st.open.clear();else st.newest=!st.newest;
+   show(first);if(act!=='sort')pair.querySelectorAll('.honours-scroll').forEach((box,i)=>{box.scrollTop=tops[i]||0});
+   const again=[...pair.querySelectorAll('button[data-act]')].find(x=>x.dataset.act===act&&x.dataset.board===board.title);if(again)again.focus()});
   const mq=window.matchMedia('(max-width:760px)'),onChange=()=>show(first);if(mq.addEventListener)mq.addEventListener('change',onChange);else mq.addListener(onChange);registerRouteCleanup(()=>{if(mq.removeEventListener)mq.removeEventListener('change',onChange);else mq.removeListener(onChange)});show(0);
   historyControls.set(honoursPanel,{length:0,autoAvailable:false,get current(){return 0},select(){},stopAuto(){},startAuto(){},isAutoPlaying(){return false}});
  }

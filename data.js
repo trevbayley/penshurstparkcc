@@ -1,0 +1,323 @@
+/*
+ * PENSHURST PARK CC - SITE DATA
+ * Edit club content here (events, links, sponsors, honours, teams, coaches).
+ * Page logic and seasonal effects live in app.js, so routine updates never touch them.
+ * This file is loaded before app.js (see index.html); its values are shared as globals.
+ * After editing, republish the site. Cache-busting is stamped automatically on deploy.
+ */
+// ===== CONFIG: replace these with real values =====
+const CFG={w3w:'https://what3words.com/crisp.dates.daily',
+ form:'https://forms.cloud.microsoft/r/4ELsii0BbM',
+ taster:'https://forms.cloud.microsoft/r/KKpWD1TPC1',camp:'https://forms.cloud.microsoft/r/3DTM6zih0w',
+ /* Team photos: set currentSeason once each year. Home shows that season, or the latest available season as a fallback. */
+ currentSeason:2026,
+ teamPhotos:[
+    {image:'media/teams/2021-saturday-2nd-xi.webp',caption:'2021 Saturday 2nd XI finish 2nd and are promoted to Division 5',season:2021},  
+    {image:'media/teams/2026-saturday-1st-xi.webp',caption:'Saturday 1st XI 2026',season:2026},  
+  {image:'media/teams/2026-ladies-softball-team.webp',caption:'Ladies softball team 2026',season:2026},
+  {image:'media/teams/2026-ladies-1st-xi.webp',caption:'Ladies 1st XI 2026',season:2026},
+  {image:'media/teams/2026-sunday-1st-xi.webp',caption:'Sunday 1st XI 2026',season:2026},
+  {image:'media/teams/2026-sunday-2nd-xi.webp',caption:'Sunday 2nd XI 2026',season:2026},
+  {image:'media/teams/2024-u13-girls-kent-champions.webp',caption:'2024 U13 Girls Kent Champions',season:2024},
+  {image:'media/teams/2024-ladies-softball-team-lords.webp',caption:"2024 Ladies Softball team go to Lord's",season:2024},
+  {image:'media/teams/2023-touring-side-boys-go-dutch.webp',caption:'2023 Touring side - Boys go Dutch',season:2023},
+  {image:'media/teams/2023-ladies-softball-three-time-winners.webp',caption:'Ladies Softball three-time winners - 2021, 2022 and 2023',season:2023},
+  {image:'media/teams/2022-ladies-softball-two-time-winners.webp',caption:'Ladies Softball two-time winners - 2021 and 2022',season:2022},
+  {image:'media/teams/2022-ladies-softball-team.webp',caption:'2022 Ladies Softball team',season:2022},
+  {image:'media/teams/2021-ladies-softball-kent-winners.webp',caption:'Ladies Softball Kent Winners 2021',season:2021},
+  {image:'media/teams/2021-u9-softball-kent-finals-beckenham.webp',caption:'U9 Softball - Kent Finals Day at Beckenham - 4th place',season:2021}
+ ],
+ /* sponsors = [['Sponsor name','https://sponsor-website','sponsors/logo.png'], ...] (logo optional; the Sponsors footer stays hidden until at least one is added). */
+ sponsors:[['Sevenoaks Window Cleaning Ltd','https://sevenoaks-cleaning.co.uk','media/sponsors/sevenoaks-window-cleaning.webp'],['Making Scents Dog Training','https://makingscentsdogtraining.co.uk/','media/sponsors/making-scents-dog-training.webp'],['Amherst Consultancy','https://www.amherstaccountancy.co.uk','media/sponsors/amherst-consultancy.webp'],['Holme Run Fitness','https://www.holmerunfitness.com','media/sponsors/holme-run-fitness.webp'],['NSJ Joinery','https://www.nsjjoinery.co.uk','media/sponsors/nsj-joinery.webp'],['Estate and Field','https://www.estateandfield.co.uk','media/sponsors/estate-and-field.webp'],['Kent Heritage Works','https://www.kentheritageworks.uk','media/sponsors/kent-heritage-works.webp'],['Penshurst Fuels','https://penshurstfuels.com','media/sponsors/penshurst-fuels.webp'],['Kewell Converters','https://www.kewell-converters.co.uk','media/sponsors/kewell-converters.webp'],['The Leicester Arms','https://www.theleicesterarmspenshurst.co.uk/','media/sponsors/the-leicester-arms.webp'],['JMO Garden Services','mailto:jake_cheesman@yahoo.com','media/sponsors/jmo-garden-services.webp'],['Penshurst Fine Foods','https://www.penshurstfinefoods.co.uk/','media/sponsors/penshurst-fine-foods.webp']],
+ /* booking = address of the separate booking app (blank = shows 'coming soon'). */
+ booking:'',
+ phone:'0791 7730761',social:[['Facebook','https://www.facebook.com/PenshurstPark'],['Instagram','https://www.instagram.com/penshurstparkcc/'],['YouTube','https://www.youtube.com/@PPCC-Cam']],email:'jake_cheesman@yahoo.com',mapQ:'Penshurst+Park+Cricket+Club+TN11+8DH'};
+// ===== CLUB DATA: edit these entries in this file, then republish =====
+const CLUB_DATA={
+ ev:[
+  {id:'event-batting-demonstration-episode-1-2026',type:'event',date:'2026-12-03',time:'',title:'Batting demonstration Episode 1. Missing the straight ball.',detail:'',photo:'media/events/2026-12-03-batting-demonstration-episode-1-missing-the-straight-ball.webp'},
+  {id:'event-winter-training-2026',type:'event',date:'2026-11-14',time:'',title:'Winter training',detail:'',photo:'media/events/winter-training-2026.webp'},
+  {id:'event-1',type:'event',date:'2026-10-03',time:'18:00',title:'2026 Club dinner and awards',detail:'Venue: Penshurst Place',photo:'media/events/club-dinner-awards-2026.webp'},
+  {id:'event-2',type:'event',date:'2026-12-13',time:'17:00',title:'2026 Christmas Raffle',detail:'Prizes in abundance from bats to fine dining',url:'https://www.zeffy.com/en-GB/ticketing/penshurst-park-cricket-clubs-christmas-raffle--2026',photo:'media/events/christmas-raffle-2026.webp'},
+  {id:'event-3',type:'event',date:'2027-01-07',time:'19:30',title:'2027 Club AGM',detail:'Venue: The Leicester Arms'},
+  {id:'event-4',type:'event',date:'2027-02-06',time:'18:30',title:'2027 Club quiz',detail:'Venue: Penshurst Village Hall',url:'https://wa.me/447917730761?text=I%20would%20like%20to%20book%20a%20table%20for%20a%20quiz%20team%20on%20the%206th%20Feb.%20Our%20team%20has%206%20members%20and%20our%20Team%20name%20is%3A',action:'Book a quiz table on WhatsApp',photo:'media/events/quiz-night.webp'}
+ ],
+history:[
+  ['1719','An illustration records Penshurst cricketers practising their bowling in 1719.','media/history/1719.webp'],
+  ['1723','Penshurst Park Cricket Club traces its foundation to 1723, the date carried on the club crest.','media/history/1723-club-crest.webp'],
+  ['1724','On Monday, 10 August 1724, a match described in a contemporary diary as "a great cricket match" featured the combined parishes of Penshurst, Tonbridge and Wadhurst against Dartford. This is recorded as the first known match associated with Penshurst Park.'],
+  ['1728',"In 1728, Edwin Stead's XI played two matches at Penshurst Park against Sussex-backed sides. A return match against the XI of Charles Lennox, 2nd Duke of Richmond, was followed by a match against Sir William Gage's XI, which Stead's XI won by seven runs for a stake of 50 guineas.",'media/history/1728-charles-lennox.webp'],
+  ['1729',"On 28 August 1729, Edwin Stead's XI met Sir William Gage's XI at Penshurst Park for a stake of 100 guineas. Gage's XI achieved what is believed to be the earliest known innings victory in cricket.",'media/history/1729-sir-william-gage.webp'],
+  ['1760',"The Kent Cricket Heritage Trust credits Timothy Duke of Penshurst, a farmer, with establishing the first commercial enterprise specialising in cricket-ball manufacture and with making the first ‘modern’ cricket ball in 1760. Cricket-ball manufacture became another important part of Penshurst’s early cricket history. Generations of the Duke family played for the club and made cricket balls, as a cottage industry, in a wooden house on the north side of the park.",'media/history/1760-dukes-of-penshurst.webp'],
+  ['1823',"A later Timothy Duke, born at Penshurst in 1799, played for Kent between 1823 and 1828. His recorded career comprised five matches and eleven wickets. Contemporary cricket records also associate him with club cricket both for Penshurst and for a local team, Leigh."],
+  ['1850–1855 | Cricket at Penshurst Park','This 1850 scorecard records a drawn match between Penshurst Park and Town Malling, despite J. Duke taking eight wickets for Penshurst Park. It forms part of a series of surviving records from the 1850s showing Penshurst playing regularly at Penshurst Park, including matches against Town Malling, Wateringbury and Beverley.',['media/history/1850-town-malling-v-penshurst-park-1.webp','media/history/1850-town-malling-v-penshurst-park-2.webp'],'https://cricketarchive.com/Archive/Scorecards/342/342917.html','View scorecard on CricketArchive'],
+  ['1876','Penshurst Park team photograph, 1876.','media/history/1876-penshurst-park-team.webp'],
+  ['1901','Penshurst Park CC 1st XI team photo','media/history/1901-penshurst-park-1st-xi-team-photo-1.webp'],
+  ['Early 1900s | Date unverified','Penshurst Park Cricket Club team photograph, early 20th century','media/history/early-1900s-penshurst-park-cricket-club.webp'],
+  ['1911',"1911 Penshurst Park CC Senior Men's 1st XI",'media/history/1911-penshurst-park-senior-mens-1st-xi.webp'],
+  ['1933','1933 Penshurst Park v Tonbridge Trade scorecard - Penshurst won by 3 wickets','media/history/1933-penshurst-park-v-tonbridge-trade-scorecard.webp'],
+  ['1934','On 1 August 1934, cricket at Penshurst was photographed during preparations for play at Penshurst Park in Kent.','media/history/1934-cricket-at-penshurst.webp'],
+  ['1949','An aerial photograph records Penshurst Place and the surrounding estate in 1949.','media/history/1949.webp'],
+  ['1952','1952 Cricket match clipping from the Tunbridge Wells Advertiser','media/history/1952-tunbridge-wells-advertiser.webp'],
+  ['1954',"1954 Penshurst Park v Hartfield 'Advertiser' and 'Courier' Final",'media/history/1954-penshurst-park-v-hartfield-final.webp'],
+  ['1959',"1959 Penshurst Park CC winners 'Advertiser' Shield",'media/history/1959-penshurst-park-advertiser-shield.webp'],
+  ['1960','A home match at Penshurst Park, photographed around 1960.','media/history/1960.webp'],
+  ['1961','The 1961 Australian Ashes touring party pictured alongside Penshurst Park Cricket Club players. The framed display includes two miniature signed cricket bats and an original photograph.','media/history/1961-australia-at-penshurst-park.webp'],
+  ['1969 & 1972','Toronto CC toured Penshurst Park in 1969 and 1972. Photograph from the 1969 tour.','media/history/1969-toronto-cc-penshurst-park.webp'],
+  ['1974','1974 Kent County v Whitbread Wanderers at Penshurst Park',['media/history/1974-kent-county-whitbread-wanderers-1.webp','media/history/1974-kent-county-whitbread-wanderers-2.webp']],
+  ['1984','Penshurst CC and Linton Park CC, September 1984.','media/history/1984-penshurst-linton-park.webp'],
+  ['1992',"Celebrity cricket match in aid of the Royal Marsdens Children's Cancer Fund. Batsman Roger Daltry. Bowler Bill Wyman. 16th August 1992",'media/history/1992-celebrity-cricket-royal-marsden.webp'],
+  ['1996','Club begins unbroken spell in the top division of the Kent County Village League.','media/history/1996-kent-county-village-league.webp'],
+  ['2012–2014','The Senior 1st XI won three consecutive league titles between 2012 and 2014.'],
+  ['2019','Singapore CC touring side v Penshurst Park. Ladies and junior cricket (re)introduced; junior section grows from 32 to c. 90.','media/history/2019.webp'],
+  ['2022','Jake Cheesman received the Kent Cricket Innovators Award.','media/history/2022-kent-cricket-innovators-award.webp'],
+  ['2023',"The women’s softball team won its third consecutive Kent Women’s Softball League title, with Penshurst Park hosting Finals Day.",'media/teams/2023-ladies-softball-three-time-winners.webp'],
+  ['2024 | 300th anniversary',"The club celebrated the 300th anniversary of the first known match associated with Penshurst Park with a week of events and a 25-over match between a President's XI and a Penshurst Park XI.",'media/history/2024-presidents-day.webp'],
+    ['2024 | Net 1','The club’s first permanent practice net, Net 1, was officially opened by Russell Hammond, whose father, George Hammond, was a long-standing club chairman.','media/history/2024-net-1-opening.webp'],
+  ['2025',"Great Estates from Above: a film crew visits the estate on President's Match Day.",'media/history/2025-great-estates-from-above.webp','https://www.channel4.com/programmes/great-estates-from-above/on-demand/77687-003','Watch on Channel 4'],
+  ['2026',"The Women’s 1st XI won the Kent Women’s Championship title.",'media/history/2026-ladies-1st-xi.webp']
+ ],
+links:[
+  {title:'Cricket resources',items:[
+   ['Play-Cricket','https://penshurstpark.play-cricket.com/','Our fixtures, results and teams'],
+   ['England and Wales Cricket Board','https://www.ecb.co.uk/','The national governing body'],
+   ['Kent Cricket','https://www.kentcricket.co.uk/','County news, pathways and clubs'],
+   ['The Laws of Cricket (MCC)','https://www.lords.org/mcc/the-laws-of-cricket','The official Laws of the game'],
+   ['Force Cricket Centre, Westerham','https://forcecricketcentre.com/','Indoor cricket net centre, Westerham TN16 2DN']]},
+  {title:'Training videos on YouTube',items:[
+   ['Batting','https://www.youtube.com/results?search_query=cricket+batting+technique+coaching','Grip, stance, shots and drills'],
+   ['Spin bowling','https://www.youtube.com/results?search_query=cricket+spin+bowling+coaching+tutorial','Grips, action and variations'],
+   ['Seam bowling','https://www.youtube.com/results?search_query=cricket+seam+bowling+coaching+tutorial','Action, seam position and line and length'],
+   ['Wicket keeping','https://www.youtube.com/results?search_query=cricket+wicket+keeping+drills+coaching','Stance, catching and stumping drills'],
+   ['Fielding','https://www.youtube.com/results?search_query=cricket+fielding+drills+coaching','Catching, ground fielding and throwing']]}
+ ]
+};
+// Bowling honours: one line per year, "wickets-runs Name" separated by ";". Runs of 0 mean the figure is not recorded and show as "?".
+const BOWLING_RAW=`1850: 7-0 J. Duke
+1855: 5-0 A. Arnold
+1873: 6-32 Hon H Hardinge; 6-0 Hon P Sidney; 8-10 H Draper; 6-0 W Chandler
+1874: 7-0 Hon H Hardinge; 5-0 Wickham; 5-0 C.M. Kemp
+1875: 5-0 H Draper; 7-20 W Draper; 5-31 G Crouch; 5-0 Hon H Hardinge; 9-24 C Cuicliffe; 5-0 H Taylor; 6-0 Hon A Sidney
+1876: 5-14 H Draper; 5-15 G Crouch; 5-0 Hon H Hardinge; 8-0 E H Hills
+1881: 9-28 A. Towner; 5-0 H Day; 5-0 C Draper; 5-0 W Ingram
+1882: 5-0 R Towner; 5-0 A Towner; 6-0 C Draper; 6-9 C Priestman
+1883: 7-45 H Day; 5-9 R Moore; 5-8 S Martin; 5-0 R Towner
+1884: 5-17 H Foster; 5-24 W Duke; 5-30 T Duke; 6-19 A Towner; 5-42 W Draper
+1885: 6-8 C Pocock; 6-31 T Pawley; 5-26 A Towner
+1886: 6-29 H Pocock; 8-14 C Pocock; 6-16 A Ingram
+1887: 8-7 W Towner; 7-21 J S Hall
+1891: 7-19 B Foreman; 6-0 W Draper; 6-0 C S Williams
+1892: 7-18 W Towner; 6-19 E Baker; 6-18 W Kendall; 5-27 J Atkinson
+1893: 9-14 E Baker; 7-16 A Foreman; 6-12 W Towner; 5-34 S Dawn
+1894: 8-30 E Baker; 6-35 E Warner; 6-15 G Moon; 5-11 J-M Farrington
+1895: 9-40 E Baker; 6-51 A Foreman; 5-43 E Warner; 5-13 J-D Broad
+1896: 8-32 E Baker; 7-17 A Foreman; 7-51 H Parkinson; 6-22 H Constable; 5-65 J Kersley
+1897: 9-27 E Baker; 6-7 A Page; 6-54 C Pocock; 5-39 G Moon; 5-57 F Butcher
+1898: 7-7 O Page; 7-47 R Baggellay; 6-22 E Baker; 5-12 W Towner; 5-22 L Yeoman; 5-19 J Draper
+1899: 8-23 E Baker; 7-15 F Butcher; 5-19 A Crouch; 6-34 A Page
+1900: 6-42 H Pinchney; 6-17 J Pocock; 5-41 E Baker; 6-46 G Moon; 7-32 J Kersley; 5-25 O Page
+1901: 7-35 G Moon; 6-45 H Pinchney; 5-5 E Baker; 5-4 J Pocock; 5-0 W Moon; 5-41 G Mason
+1902: 6-28 E Baker; 5-47 J Pocock; 5-22 G Moon
+1904: 7-35 G Moon; 7-47 S Burchett; 5-15 E Baker; 7-19 H Baker; 5-16 H Maddocks; 5-81 G Ringham
+1905: 7-25 G Moon; 5-5 G Ringham; 5-16 E Baker; 6-33 J Pocock; 5-26 S Burchett; 6-36 R Mausen
+1906: 9-24 H Baker; 5-14 E Baker; 9-26 G Moon; 6-16 F Eade; 7-42 A Drummond
+1907: 8-27 E Baker
+1912: 5-25 R Yeoman; 6-18 G Drummond; 7-34 A Crouch; 7-0 A Warner; 5-65 G Faircloth; 7-0 G Ringham
+1922: 6-9 W Taylor; 7-14 T Turner; 5-25 T Hartridge; 5-7 G Smith; 7-21 J Stubbings; 5-44 F Wiles; 5-27 H Herbert; 5-5 F Smith; 5-3 W Turner
+1924: 7-14 J Turner; 7-16 W Towner; 6-14 S Stacey; 5-13 L Waddington; 5-20 C Scott
+1925: 8-36 S Stacey; 5-13 J Pocock; 5-27 W Towner; 6-9 A Gregsby; 6-29 F Coulstock
+1926: 6-29 S Stacey; 6-20 L Goater; 5-23 J Pocock; 5-10 W Fenner; 5-30 R Chandler
+1928: 6-26 S Stacey; 8-17 J Pocock; 6-32 F Coulstock; 5-36 W Towner
+1929: 8-24 S Stacey; 6-21 C Dawes; 6-30 L Goater; 5-18 T Simmons; 5-14 W Towner; 6-17 C Chapman; 5-12 A Edwards
+1933: 5-38 S Stacey; 10-21 W Towner; 7-52 K Little; 6-40 L Goater; 6-38 F Coulstock; 7-28 E Meade; 5-15 H Wright
+1934: 6-16 D Goodwin; 7-16 K Little; 6-36 S Stacey; 6-15 F Coulstock; 7-39 E Meade; 6-42 W Towner; 7-36 W Ashley; 6-35 E Orpin; 5-29 E Wood; 6-28 Orpea
+1935: 6-59 D Goodwin; 8-19 E Wood; 6-28 L Goater; 6-18 F Coulstock; 6-29 C Theobald; 8-32 K Harman; 5-66 C Hake; 5-22 W Towner
+1936: 6-11 E Meade; 6-16 F Coulstock; 6-15 S Stacey; 5-3 L Goater; 5-26 C Hake; 5-22 H Pawson; 5-53 P Goates
+1937: 7-26 F Coulstock; 8-22 E Meade; 8-10 D Goodwin; 6-25 Bush
+1938: 8-60 F Coulstock; 8-25 E Meade; 5-32 D Goodwin; 6-43 L Goater; 7-48 S Stacey; 6-9 R Hawkins; 6-48 R Phillips
+1939: 5-138 P Kann
+1940: 5-47 L Goaten
+1941: 6-22 F Coulstock
+1947: 8-31 F Coulstock; 5-18 E Meade; 7-27 W Fuller; 7-10 R Fredericks; 7-16 P Du Buisson; 5-86 J Latter
+1948: 6-28 F Coulstock; 5-37 E Meade; 5-11 A Hazeldine; 5-3 J Coulstock; 5-32 V Dubison
+1950: 8-50 E Meade; 6-28 F Coulstock; 6-65 W Fuller; 5-29 R Stapley; 6-19 H Hunter; 5-53 R Fredericks; 6-24 D Tolhurst
+1952: 7-26 E Meade; 5-18 F Coulstock; 5-9 H Hunter; 7-29 J Fitzjohn; 5-26 R Dixon; 5-27 W Fuller
+1953: 5-16 E Meade
+1954: 5-21 E Meade
+1956: 7-22 E Meade; 6-20 V Du Buisson
+1957: 7-14 Eddie Meade
+1959: 6-27 H Hunter
+1960: 5-31 E Meade
+1962: 5-27 E Meade; 5-22 V Freeman; 5-34 Valentine Du Buisson
+1964: 7-35 Ken Watters; 6-69 H Hunter; 5-44 J Lambert; 5-50 S Humphrey; 5-31 L Grayland; 5-36 V Du Buisson
+1965: 5-16 J Lambert; 5-28 V Freeman; 6-15 H Hunter; 8-43 A Hill; 5-13 J Carswell; 5-24 Ken Watters
+1966: 7-45 H Hunter
+1967: 6-80 J Lambert; 5-23 Ken Watters; 7-22 A Hill; 7-12 R Marlow; 6-38 L Grayland
+1969: 6-18 Herbert Hunter
+1973: 5-24 Les Grayland
+1977: 5-49 Leonard Parker
+1981: 7-34 Geoff Ray; 7-35 N Bennett; 8-26 Matt Brown; 6-26 Peter Endean; 5-35 Michael Meade
+1983: 6-34 N Fowler; 5-17 J Butcher; 5-40 P Endean; 8-69 J Lambert; 5-27 C Salkeld; 5-39 John Darby; 6-33 R Scott; 9-44 Nick Heesom; 7-33 J Wattenbach
+1984: 5-47 Michael Meade
+1985: 7-25 Alan Robertson; 5-22 N Fowler; 5-15 Derek Miller
+1990: 6-34 Harley; 5-97 Manville
+1993: 6-53 Derek Miller
+1994: 5-44 Derek Miller
+1996: 5-35 J Fuller-Rowell; 5-41 David Meade
+1997: 6-27 Ken Watters
+2000: 5-27 Michael Meade
+2004: 6-42 Rex Dinnage
+2006: 5-38 Tim Elliott
+2007: 6-47 David Smith; 5-39 Will Holme
+2008: 6-34 John Boyden
+2009: 5-48 John Boyden; 6-3 Craig Dargie
+2010: 5-22 Michael Coster; 6-34 Tom Membrey
+2011: 5-8 John Boyden; 6-16 Sean Axtell; 5-39 William Holme
+2012: 5-29 David Smith; 5-14 Dominic Lanaway; 5-23 William Holme; 5-29 Colin Croucher
+2013: 5-36 Dominic Lanaway
+2014: 6-16 Dominic Lanaway; 5-37 William Holme
+2015: 5-32 Jake Cheesman; 5-22 Martin Semmens; 5-36 Matthew Berry; 5-41 Tom Fordyce; 5-18 Raj Mani
+2016: 5-47 Jake Cheesman; 6-17 Martin Semmens; 5-19 Muhammed Farooqui; 5-27 Colin Croucher
+2017: 5-23 Jake Cheesman; 5-19 David Smith; 5-7 Steven Alexander; 5-27 Muhammed Farooqui; 5-33 Liam Porritt
+2018: 5-48 Jake Cheesman; 5-5 Martin Semmens; 7-11 Colin Croucher; 5-28 Nicholas Scott; 5-25 Cosmo Warner
+2019: 6-23 Jake Cheesman; 5-49 James Beeny; 6-26 John Boyden; 5-25 Muhammed Farooqui; 6-9 Adnan Qureshi; 5-33 Luke McAvoy
+2020: 6-26 Jake Cheesman; 6-21 Nicholas Scott
+2021: 5-5 Jake Cheesman; 5-53 Martin Semmens; 5-18 Andrew Tanner; 5-26 Harry Scott; 5-31 John Elliott
+2022: 5-11 Jake Cheesman; 5-1 Charlie Bayley
+2024: 6-19 Jake Cheesman; 5-42 Christopher Rawlins; 6-17 Nicholas Scott; 5-21 Neil Hudson; 5-6 Isaac Pottle; 5-17 Suraj de Silva; 5-10 Ashutosh Gupta
+2025: 7-18 Jake Cheesman; 5-61 Christopher Rawlins; 5-29 Sam Martin; 5-21 Michael Houghton
+2026: 8-17 Jake Cheesman; 5-29 Martin Semmens; 5-33 Ashutosh Gupta; 5-36 Colin Croucher; 5-21 Zach Gillespie; 5-22 Tom Fordyce; 5-18 Freddie Mulder`;
+// Batting honours: one line per year, "score Name" separated by ";" (* after the score means not out).
+const BATTING_RAW=`1873: 43 Hon C Hardinge
+1874: 60 Hon A Sidney
+1875: 73* A.F. Hills
+1876: 30 H Taylor
+1881: 31 F Crouch
+1883: 66 J Sturgess
+1884: 78* T Duke
+1885: 62 W Duke
+1887: 51 R Moore
+1892: 77 H Farrington
+1893: 97 E Baker
+1894: 78 A Foreman
+1895: 58 E Baker
+1896: 87 E Baker
+1897: 144* E Baker
+1898: 129* E Baker
+1899: 88 E Baker
+1900: 69 J Pocock
+1901: 99 G Drummond
+1902: 15 A Izzard
+1904: 83* J M Farrington
+1905: 145* E Baker; 102 G Moon
+1906: 115 A Izzard
+1907: 67 E Baker
+1912: 93 A Crouch
+1922: 33 F Wiles
+1924: 95 W-G Goodwin
+1925: 101 W-G Goodwin
+1926: 147 A Hartridge
+1928: 106* W-G Goodwin
+1929: 121* C Theobald; 112 W-G Goodwin
+1933: 167 C Harris; 117 E Wood
+1934: 114* W-G Goodwin
+1935: 92 D-R Hoblyn
+1936: 111* D-R Hoblyn
+1937: 92 F Coulstock
+1938: 110 D-R Hoblyn
+1947: 73 P Du Boisson
+1948: 43 F Coulstock
+1950: 89 H Hunter
+1952: 95* D Goodwin
+1964: 86 D Goodwin
+1965: 99 D Goodwin
+1967: 114* Ken Watters
+1981: 152* Alan Robertson; 116* Ken Watters
+1983: 122* A Robertson; 112* Richard Watters
+1985: 134 A Robertson
+2006: 160 Chris Hammond
+2007: 108 David Smith; 107 Richie Rudden
+2008: 135 Bas Simpson; 127 Michael Koster
+2009: 183 Michael Koster; 138* Jonty Van Der Meulen; 107 Richie Rudden; 104* Craig Dargie; 104* John Mowat; 101* David Smith
+2010: 171 Michael Koster; 129* David Smith; 123* Richie Rudden; 117 John Mowat; 113 Martin Semmens; 110 John Taylor; 104 Chris Young-Wootton; 101 Graham Nicholls
+2011: 157* John Taylor; 132 Ross McDonald; 124 Michael Koster; 116 Alexander McDonald; 115 Tim Elliott; 109* Charlie Hill; 101* Roy Axtell
+2012: 157 Kashka Crampton; 110* Ben Browning; 108* Graham Nicholls; 106* Roy Axtell
+2013: 205* Michael Koster; 119* Graham Nicholls; 116 Ben Browning
+2014: 157* Chris Young-Wootton; 121 Ben Browning; 109* Graham Nicholls
+2015: 145* Ben Browning; 124* Iqbal Sidhu; 105* Cameron Sturrock
+2016: 180 Alexander Harbourne; 153* Alexander McDonald; 109* Ben Browning; 109* Nicholas Scott; 106* Graham Nicholls; 103 Martin Semmens; 100 David Smith
+2017: 152* Richard Beyleveld; 117* Alexander Harbourne; 110 Mark Alexander; 104 Tim Elliott; 102* Graham Nicholls
+2018: 165* James Beeny; 155 Graham Nicholls; 126* Alex Hanwell
+2019: 125* Jake Cheesman; 124 James Beeny; 120 Adnan Qureshi; 111 Nicholas Scott; 107 Sean Alexander; 105* Graham Nicholls
+2020: 145 James Beeny; 125* Hugh Freese; 119 Alexander McDonald; 117 Graham Nicholls; 102* Ashutosh Gupta; 101* Mark Alexander
+2021: 154* Adam Ranson; 140* Hugh Freese; 139* James Beeny; 123 Adnan Qureshi; 113 Theo Rimmer; 113 David Smith; 107* Mark Alexander; 103 Alex Hanwell; 101* Ashutosh Gupta; 100* Barney Scott
+2022: 187* Adam Ranson; 177 James Beeny; 139* Theo Rimmer; 113 Martin Semmens; 107* Ashraf Chaudhry; 100* Jake Cheesman
+2023: 184* Adam Ranson; 148 James Beeny; 101* Neil Hudson; 101* Theo Rimmer
+2024: 182* Adam Ranson; 164 James Beeny; 126* Ashraf Chaudhry; 101* Neil Hudson; 100* Ashutosh Gupta
+2025: 184* Adam Ranson; 132* Theo Rimmer; 131 Joe Bradley; 102* Kyle Heins; 100* Christopher Rawlins; 100* Martin Semmens; 100 Neil Hudson
+2026: 196* Duncan Irens; 175* Adam Ranson; 170 Neil Hudson; 153* Jake Cheesman; 125* Graham Nicholls; 110 Ashutosh Gupta; 101 Jules Bass-Gaulbert; 101 Tom Fordyce; 100* Ashraf Chaudhry; 100 Theo Rimmer`;
+
+// Honours board: presidents, chairs and captains. Batting and bowling honours are built in app.js from the lists above.
+const HONOURS_ROLES=[
+ {title:'President',entries:[
+  {from:'1723',to:'1737',name:'John Sidney',title:'6th Earl of Leicester'},
+  {from:'1737',to:'1743',name:'Jocelyn Sidney',title:'7th Earl of Leicester'},
+  {from:'c1744',to:'1781',name:'Elizabeth Sidney',title:''},
+  {from:'1781',to:'1849',name:'Sir John Shelley-Sidney',title:'1st Baronet'},
+  {from:'1849',to:'1851',name:'Philip Charles Sidney',title:"1st Baron De L'Isle and Dudley"},
+  {from:'1851',to:'1898',name:'Philip Sidney',title:"2nd Baron De L'Isle and Dudley"},
+  {from:'1898',to:'1922',name:'Philip Sidney',title:"3rd Baron De L'Isle and Dudley"},
+  {from:'1922',to:'1945',name:'Algernon Sidney',title:"4th Baron De L'Isle and Dudley"},
+  {from:'1945',to:'1991',name:'William Philip Sidney',title:"1st Viscount De L'Isle"},
+  {from:'1991',to:'',name:'Philip John Algernon Sidney',title:"2nd Viscount De L'Isle"}
+ ]},
+ {title:'Chair',entries:[{from:'2002',to:'2022',name:'George Hammond'},{from:'2022',to:'',name:'Graham Nicholls'}]},
+ {title:'Club Captain',entries:[{from:'2019',to:'2022',name:'John Boyden'},{from:'2022',to:'',name:'Nicholas Scott'}]}
+];
+
+const COACHING_TEAM=[
+ {name:'Jake Cheesman',quals:'ECB Foundation coach',roles:['Head Coach']},
+ {name:'Adam Ranson',quals:'CA Level 1',roles:['Senior men','Junior hardball']},
+ {name:'Trev Bayley',quals:'ECB Core coach',roles:['Senior women','Transition']},
+ {name:'Neil Hudson',quals:'ECB Foundation coach',roles:['Junior hardball']},
+ {name:'Charlotte Imison',quals:'ECB Foundation coach',roles:['Junior softball']},
+ {name:'Michael Noding',quals:'ECB Foundation coach',roles:['Junior softball']},
+ {name:'Charlie Bayley',quals:'ECB Support coach',roles:['Junior softball','Junior hardball']},
+ {name:'Will Patrick',quals:'ECB Foundation coach',roles:['Junior softball']},
+ {name:'Our fabulous coaching support team',quals:'DBS Volunteers',roles:['Junior softball']}
+];
+const TEAM_DIRECTORY=[
+ {group:'Senior men hardball',teams:[
+  {name:'Saturday 1st XI',league:'Kent County Village League Division 1',photo:'media/teams/2026-saturday-1st-xi.webp'},
+  {name:'Saturday 2nd XI',league:'Kent County Village League Division 7'},
+  {name:'Sunday 1st XI',league:'To be confirmed',photo:'media/teams/2026-sunday-1st-xi.webp'},
+  {name:'Sunday 2nd XI',league:'To be confirmed',photo:'media/teams/2026-sunday-2nd-xi.webp'},
+  {name:'Midweek Friendly XI',league:'Not applicable'}
+ ]},
+ {group:'Senior women hardball',teams:[
+  {name:'Women’s 1st XI',league:'Kent Women’s Premiership',photo:'media/teams/2026-ladies-1st-xi.webp'},
+  {name:'Women’s 2nd XI',league:'Kent Women’s Championship'}
+ ]},
+ {group:'Junior hardball',teams:[
+  {name:'U15 Girls A',league:'To be confirmed'},
+  {name:'U15 Boys A',league:'To be confirmed'},
+  {name:'U13 Boys A',league:'To be confirmed'},
+  {name:'U13 Boys B',league:'To be confirmed'},
+  {name:'U13 Boys C',league:'To be confirmed'},
+  {name:'U13 Girls A',league:'To be confirmed',photo:'media/teams/2024-u13-girls-kent-champions.webp'},
+  {name:'U11 Boys A',league:'To be confirmed'},
+  {name:'U11 Girls A',league:'To be confirmed'},
+  {name:'U9 Boys A',league:'To be confirmed'},
+  {name:'U9 Girls A',league:'To be confirmed'}
+ ]},
+ {group:'Senior women softball',teams:[
+  {name:'Women’s Softball 1st Team',league:'To be confirmed',photo:'media/teams/2026-ladies-softball-team.webp'}
+ ]},
+ {group:'Junior softball',teams:[
+  {name:'Mixed U10',league:'To be confirmed'},
+  {name:'Mixed U9',league:'To be confirmed'},
+  {name:'Mixed U8',league:'To be confirmed'},
+  {name:'Mixed U7',league:'To be confirmed'},
+  {name:'Mixed U6',league:'To be confirmed'}
+ ]}
+];

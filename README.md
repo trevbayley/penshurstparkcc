@@ -4,14 +4,16 @@ Static website for Penshurst Park Cricket Club.
 
 ## Main files
 - `index.html` - site shell and asset references.
-- `app.js` - site content and interactive behaviour.
+- `data.js` - club content: links, sponsors, events, history, honours, teams and coaches.
+- `app.js` - page logic, navigation and seasonal themes.
 - `styles.css` - site styling and responsive presentation.
+- `robots.txt`, `sitemap.xml` - search engine files.
 - `media/` - club, team, history, event, sponsor, poster and seasonal images.
 
 ## Updating the site
-Regular content is maintained in `app.js`. Key sections include `CFG`, `CLUB_DATA`, `COACHING_TEAM`, `TEAM_DIRECTORY`, `HONOURS_BOARD`, `BATTING_RAW` and `BOWLING_RAW`.
+Regular content is maintained in `data.js`. Key sections include `CFG`, `CLUB_DATA`, `COACHING_TEAM`, `TEAM_DIRECTORY`, `HONOURS_ROLES`, `BATTING_RAW` and `BOWLING_RAW`.
 
-Cache-busting is automatic. The `?v=` values on `styles.css` and `app.js` in `index.html` are stamped with a hash of each file when the site is deployed (`.github/workflows/deploy.yml`), so there is nothing to edit by hand. To stamp them locally, for example when previewing, run `node scripts/stamp-version.js`.
+Cache-busting is automatic. The `?v=` values on `styles.css`, `data.js` and `app.js` in `index.html` are stamped with a hash of each file when the site is deployed (`.github/workflows/deploy.yml`), so there is nothing to edit by hand. To stamp them locally, for example when previewing, run `node scripts/stamp-version.js`.
 
 Publishing: pushing to `main` deploys the site through GitHub Actions. This needs Settings > Pages > Source set to "GitHub Actions" (one-time).
 

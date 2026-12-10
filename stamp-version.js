@@ -2,7 +2,7 @@
 /*
  * Stamps cache-busting version strings into index.html.
  *
- * Replaces the ?v=... on styles.css and app.js with a short hash of each file's
+ * Replaces the ?v=... on styles.css, data.js and app.js with a short hash of each file's
  * contents, so a file's URL changes only when the file itself changes and
  * visitors never get a stale copy.
  *
@@ -15,7 +15,7 @@ const crypto = require('crypto');
 
 const root = path.resolve(process.argv[2] || path.join(__dirname, '..'));
 const indexPath = path.join(root, 'index.html');
-const files = ['styles.css', 'app.js'];
+const files = ['styles.css', 'data.js', 'app.js'];
 
 let html = fs.readFileSync(indexPath, 'utf8');
 let changed = false;

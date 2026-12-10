@@ -522,6 +522,10 @@ function history(){
   const isAutoPlaying=()=>!autoStopped&&!reduceMotion&&items.length>1;
   const scrollCurrentToTop=()=>{const active=buttons[current];if(!active)return;list.scrollTo({top:active.offsetTop,behavior:reduceMotion?'auto':'smooth'})};
   const revealCurrent=scrollCurrentToTop;
+    const historyViewport=window.matchMedia('(max-width:760px)');
+    const syncHistoryViewport=()=>requestAnimationFrame(()=>{if(!panel.hidden)scrollCurrentToTop()});
+    if(historyViewport.addEventListener)historyViewport.addEventListener('change',syncHistoryViewport);else historyViewport.addListener(syncHistoryViewport);
+    registerRouteCleanup(()=>{if(historyViewport.removeEventListener)historyViewport.removeEventListener('change',syncHistoryViewport);else historyViewport.removeListener(syncHistoryViewport)});
   function select(index,{focus=false,scroll=true,user=false}={}){if(user)stopAuto();current=Math.max(0,Math.min(items.length-1,index));buttons.forEach((button,i)=>{const active=i===current;button.classList.toggle('is-active',active);button.setAttribute('aria-selected',String(active));button.tabIndex=active?0:-1});if(!panel.hidden){const controls=historyControls.get(panel);if(controls)setHistoryToolbar(controls)}onSelect(items[current],current,stopAuto);const active=buttons[current];if(scroll)scrollCurrentToTop();if(focus)active.focus({preventScroll:true})}
   buttons.forEach((button,i)=>button.addEventListener('click',e=>{if(ignoreClickSelector&&e.target.closest(ignoreClickSelector))return;select(i,{user:true})}));
   list.addEventListener('keydown',e=>{const keys=['ArrowDown','ArrowUp','Home','End'];if(!keys.includes(e.key))return;e.preventDefault();const target=e.key==='Home'?0:e.key==='End'?items.length-1:current+(e.key==='ArrowDown'?1:-1);select(target,{focus:true,user:true})});

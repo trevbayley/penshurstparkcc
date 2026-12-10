@@ -2123,3 +2123,13 @@ html[class$="-mode"] .home-panel.home-recent{
 .honours-more:focus-visible,.honours-tools button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .honours-count{position:relative;margin:0 0 12px;color:#d9b955;font:italic .82rem/1.35 Georgia,"Times New Roman",serif}
 @media(max-width:760px){.honours-board-pair .honours-grouped .honours-board-head,.honours-board-pair .honours-grouped li{grid-template-columns:52px 96px minmax(0,1fr) 40px}.honours-more{width:36px;height:36px}.honours-tools button{min-height:40px}}
+
+/* Club History mobile: show only the currently selected description. */
+@media(max-width:760px){
+  #clubHistoryPanel .history-timeline{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;padding:8px}
+  #clubHistoryPanel .history-year{display:none!important;margin:0!important}
+  #clubHistoryPanel .history-year.is-active{display:block!important}
+  .history-toolbar-controls{grid-template-columns:auto minmax(54px,1fr) auto!important}
+  .history-toolbar-prev,.history-toolbar-next{width:auto!important;min-width:68px}
+  .history-toolbar-position{min-width:0}
+}

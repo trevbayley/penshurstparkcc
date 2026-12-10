@@ -431,7 +431,7 @@ function home(){const homeTeams=homeTeamSelection();const recentCutoff=recentEve
  <details class="teams-group home-teams-group"><summary><span>Our teams</span></summary><div class="home-teams-content"><p class="team-season-label">${esc(homeTeams.season)} season</p><div id="teamGallery"></div><p class="home-team-action"><a class="btn y" href="#teams">View all our teams</a></p></div></details>
  
 </section>
- <aside class="home-panel home-upcoming"><h2>Upcoming events</h2><div id="upcomingEventCycle"></div></aside></div>`;initEventCycle('#recentEventCycle',recent,true);initEventCycle('#upcomingEventCycle',upcoming,false);const homeTeamsGroup=$('.home-teams-group');let homeTeamsReady=false;homeTeamsGroup?.addEventListener('toggle',()=>{if(homeTeamsGroup.open&&!homeTeamsReady){homeTeamsReady=true;initTeamGallery(homeTeams.photos)}})}
+ <aside class="home-panel home-upcoming"><h2>Upcoming events</h2><div id="upcomingEventCycle"></div></aside></div>`;initEventCycle('#recentEventCycle',recent,true);initEventCycle('#upcomingEventCycle',upcoming,false);setupSeasonalHeroObjects();wireSeasonCycleTargets();const homeTeamsGroup=$('.home-teams-group');let homeTeamsReady=false;homeTeamsGroup?.addEventListener('toggle',()=>{if(homeTeamsGroup.open&&!homeTeamsReady){homeTeamsReady=true;initTeamGallery(homeTeams.photos)}})}
 function createAutoCycle({length,render,fadeTarget}){
  let current=0,timer=null,fadeTimer=null;
  const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -719,14 +719,6 @@ document.addEventListener('dragstart',e=>{
  if(src.startsWith('media/history/')||src.startsWith('media/teams/')||img.closest('.event-media'))e.preventDefault();
 });
 
-document.addEventListener('DOMContentLoaded',()=>{
- if(document.getElementById('seasonNext'))return;
- const target=document.querySelector('header .header-inner, header nav, header'); if(!target)return;
- const b=document.createElement('button'); b.id='seasonNext'; b.type='button'; b.className='season-next';
- const sync=()=>{const mode=window.PPCCSeason?.mode||'normal';b.textContent='Next season';b.setAttribute('aria-label',`Next seasonal preview. Current: ${mode}`);b.title=`Next seasonal preview. Current: ${mode}`};
- b.onclick=()=>{window.PPCCSeason?.next();sync()}; sync(); target.appendChild(b);
-});
-
 function setupChristmasSnow(){
   const hero=document.querySelector('.hero');
   if(!hero||hero.querySelector('.christmas-snow'))return;
@@ -799,13 +791,25 @@ function refreshHalloweenVisuals(){setupHalloweenSpiders()}
 
 
 
+function wireSeasonCycleTarget(target){
+ if(!target||target.dataset.seasonCycleReady==='true')return;
+ target.dataset.seasonCycleReady='true';
+ if(target.tagName!=='BUTTON'){target.setAttribute('role','button');target.setAttribute('tabindex','0')}
+ target.setAttribute('aria-label','Next seasonal preview');
+ const activate=e=>{if(e.type==='keydown'&&!['Enter',' '].includes(e.key))return;if(e.type==='keydown')e.preventDefault();window.PPCCSeason?.next()};
+ target.addEventListener('click',activate);target.addEventListener('keydown',activate);
+}
+function wireSeasonCycleTargets(){
+ wireSeasonCycleTarget(document.querySelector('.hero-ball-grass-pink'));
+ wireSeasonCycleTarget(document.querySelector('.seasonal-hero-objects .seasonal-left'));
+}
 function setupSeasonalHeroObjects(){
  const hero=document.querySelector('.hero'); if(!hero)return;
  let layer=hero.querySelector('.seasonal-hero-objects');
  const mode=document.documentElement.classList.contains('christmas-mode')?'christmas':document.documentElement.classList.contains('easter-mode')?'easter':document.documentElement.classList.contains('halloween-mode')?'halloween':'normal';
  if(mode==='normal'){if(layer)layer.remove();return}
- if(!layer){layer=document.createElement('div');layer.className='seasonal-hero-objects';layer.setAttribute('aria-hidden','true');layer.innerHTML='<span class="seasonal-object seasonal-left"></span><span class="seasonal-object seasonal-right"></span>';hero.appendChild(layer)}
- layer.dataset.season=mode;
+ if(!layer){layer=document.createElement('div');layer.className='seasonal-hero-objects';layer.innerHTML='<button type="button" class="seasonal-object seasonal-left" aria-label="Next seasonal preview"></button><span class="seasonal-object seasonal-right" aria-hidden="true"></span>';hero.appendChild(layer)}
+ layer.dataset.season=mode;wireSeasonCycleTargets();
 }
 document.addEventListener('DOMContentLoaded',()=>{setSeasonalPanelRoles();refreshChristmasVisuals();refreshEasterVisuals();refreshHalloweenVisuals();setupSeasonalHeroObjects()});
 window.addEventListener('ppcc:season',()=>{

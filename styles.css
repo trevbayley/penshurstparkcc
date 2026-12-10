@@ -1686,8 +1686,6 @@ html.easter-mode .home-grid>*{position:relative;z-index:2}
   html.easter-mode .follow>#soc{position:relative!important;right:auto!important;top:auto!important;
     transform:none!important;width:auto!important;max-width:none!important}
 }
-.season-next{width:44px;height:38px;padding:0!important;margin:0 4px!important;opacity:0!important;color:transparent!important;background:transparent!important;border:0!important;box-shadow:none!important;cursor:pointer!important}
-.season-next:hover,.season-next:focus,.season-next:active{opacity:0!important;color:transparent!important;background:transparent!important;border:0!important;box-shadow:none!important;outline:0!important}
 
 /* Easter Welcome-banner animation: slow flapping chicks drifting down instead of snow. */
 html.easter-mode .hero{position:relative;overflow:hidden}
@@ -2133,3 +2131,8 @@ html[class$="-mode"] .home-panel.home-recent{
   .history-toolbar-prev,.history-toolbar-next{width:auto!important;min-width:68px}
   .history-toolbar-position{min-width:0}
 }
+
+/* Seasonal preview trigger: pink Home hero object. */
+.hero-ball-grass-pink{pointer-events:auto;cursor:pointer}
+.seasonal-hero-objects .seasonal-left{pointer-events:auto;cursor:pointer;border:0;padding:0;background-color:transparent}
+.hero-ball-grass-pink:focus-visible,.seasonal-hero-objects .seasonal-left:focus-visible{outline:3px solid var(--yel);outline-offset:3px;border-radius:12px}

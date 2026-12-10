@@ -319,7 +319,7 @@ const COACHING_TEAM=[
 const TEAM_DIRECTORY=[
  {group:'Senior men hardball',teams:[
   {name:'Saturday 1st XI',league:'Kent County Village League Division 1',photo:'media/teams/2026-saturday-1st-xi.webp'},
-  {name:'Saturday 2nd XI',league:'Kent County Village League Division 6'},
+  {name:'Saturday 2nd XI',league:'Kent County Village League Division 7'},
   {name:'Sunday 1st XI',league:'To be confirmed',photo:'media/teams/2026-sunday-1st-xi.webp'},
   {name:'Sunday 2nd XI',league:'To be confirmed',photo:'media/teams/2026-sunday-2nd-xi.webp'},
   {name:'Midweek Friendly XI',league:'Not applicable'}

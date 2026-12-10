@@ -1,39 +1,69 @@
 # Penshurst Park Cricket Club website
 
-Public website for Penshurst Park Cricket Club: https://<scrubbed-url-domain>
+Static website for Penshurst Park Cricket Club.
 
 ## Main files
 
-- `index.html` - document shell, metadata and browser-side Content Security Policy.
-- `app.js` - club content, routing and page behaviour.
-- `styles.css` - responsive layout, visual design and accessibility styles.
-- `media/` - club, event, history, poster, sponsor and team imagery.
-- `staticwebapp.config.json` - response-header configuration for Azure Static Web Apps. GitHub Pages does not apply this file.
-- `SECURITY-DEPLOYMENT.md` - deployment security notes and pre-publish checks.
+- `index.html` - page shell, navigation containers, footer and links to the site assets.
+- `app.js` - site content, page rendering and interactive behaviour.
+- `styles.css` - layout, responsive styling, history and honours-board presentation, and seasonal themes.
+- `media/` - club, team, history, event, sponsor, poster and seasonal images.
 
-## Content updates
+## Running locally
 
-Club content is currently maintained in `app.js`:
+Keep the site files and the `media` directory together with their existing relative paths. Open `index.html` in a browser to view the site locally.
 
-- `CFG` contains registration links, contact details, social links, sponsors and current-season team photographs.
-- `CLUB_DATA` contains events, club-history entries and useful links.
-- `TEAM_DIRECTORY` contains the team directory.
+## Updating content
 
-Keep media references within the existing `media/` subfolders and prefer WebP for website photographs where practical. Logos and posters may use other appropriate formats.
+Most regularly edited site content is held in `app.js`.
 
-## Pre-publish checks
+Key sections include:
 
-1. Check that every referenced media file exists with the exact filename and case used in `app.js` or `index.html`.
-2. Check all external links, event dates, team information and contact details.
-3. Check Home, About us, History, Members area, Our teams, Join us and Fundraising on desktop and mobile widths.
-4. Check keyboard navigation, visible focus, reduced-motion behaviour and the mobile menu.
-5. Do not commit ZIP packages, test reports, source maps, environment files, tokens, passwords or other credentials.
-6. Use a descriptive commit message for each published change.
+- `CFG` - contact details, registration links, team photographs, sponsors and other configuration.
+- `CLUB_DATA` - events, club history and useful links.
+- `COACHING_TEAM` - coaching qualifications and roles.
+- `TEAM_DIRECTORY` - playing sections, teams and current leagues.
+- `HONOURS_BOARD` - President, Chair, Club Captain, batting and bowling honours.
+- `BATTING_RAW` and `BOWLING_RAW` - historical performance entries used by the honours boards.
 
-## Security
+After changing `app.js` or `styles.css`, update the corresponding version query in `index.html` so browsers fetch the new file rather than a cached copy.
 
-The site is static and uses a restrictive browser-side Content Security Policy in `index.html`, URL-scheme validation in `app.js`, and `rel="noopener noreferrer"` for external links opened in new tabs.
+## Images and media
 
-GitHub Pages does not apply `staticwebapp.config.json`, so response-header protections defined there only take effect when deployed on a host that supports that configuration. See `SECURITY-DEPLOYMENT.md` before changing hosting or security headers.
+Use the existing `media/` folder structure and keep filenames in the code synchronised with the actual files. WebP is the standard image format used throughout the site.
 
-The CSS/JavaScript measures that disable dragging or the context menu on selected photographs only discourage casual saving. They do not make publicly served images private or inaccessible.
+Historical photographs should be treated as restoration material rather than recreated artwork. Preserve the original people, faces, clothing, objects, lettering, names, frames and other genuine historical detail. Prefer authentic imperfections where repair would require invented detail.
+
+## Responsive and accessibility behaviour
+
+The site includes desktop and mobile layouts, keyboard-accessible controls, focus styling, reduced-motion handling and responsive History navigation. Changes should preserve these behaviours.
+
+## History section
+
+The History page contains four views:
+
+1. Club history
+2. Team history
+3. Events history
+4. Honours Board
+
+Club, Team and Events History share navigation behaviour. The Honours Board has its own board navigation and presentation.
+
+## Seasonal themes
+
+The site includes Normal, Christmas, Easter and Halloween display modes. Seasonal presentation is controlled by `app.js` and `styles.css`, with supporting assets under `media/seasonal/`.
+
+## Deployment checks
+
+Before publishing an update:
+
+1. Confirm that changed asset paths and filenames exist and match the code exactly.
+2. Check that `index.html` references the intended versions of `app.js` and `styles.css`.
+3. Test both desktop and mobile layouts.
+4. Check navigation, History tabs and controls, team/coaching accordions and external links.
+5. Confirm that no unrelated content or styling changed.
+
+## Site
+
+Penshurst Park Cricket Club  
+Penshurst Place, Penshurst, Tonbridge, Kent TN11 8DH

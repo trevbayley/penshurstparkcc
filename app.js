@@ -20,17 +20,20 @@
  }
  const automatic=((m===12&&d>=20)||(m===1&&d<=1))?'christmas':(isEnglandWalesEasterWeekend(now)?'easter':(((m===10&&d===31)||(m===11&&d<=5))?'halloween':'normal'));
  let current=automatic;
- try{const saved=localStorage.getItem('ppcc-season-preview');if(modes.includes(saved))current=saved}catch(e){}
- function apply(mode){
+ const PREVIEW_KEY='ppcc-season-preview-v2';
+ /* Only a deliberate preview (tapping the hotspot) is remembered, and only for this browser session. The automatic date-based season is never stored. The old localStorage key is cleared because earlier versions saved the automatic season there and left visitors stuck in it. */
+ try{localStorage.removeItem('ppcc-season-preview')}catch(e){}
+ try{const saved=sessionStorage.getItem(PREVIEW_KEY);if(modes.includes(saved))current=saved}catch(e){}
+ function apply(mode,{persist=false}={}){
   current=modes.includes(mode)?mode:'normal';
   document.documentElement.classList.toggle('christmas-mode',current==='christmas');
   document.documentElement.classList.toggle('easter-mode',current==='easter');
   document.documentElement.classList.toggle('halloween-mode',current==='halloween');
-  try{localStorage.setItem('ppcc-season-preview',current)}catch(e){}
+  if(persist){try{sessionStorage.setItem(PREVIEW_KEY,current)}catch(e){}}
   window.dispatchEvent(new CustomEvent('ppcc:season',{detail:{mode:current}}));
   window.dispatchEvent(new CustomEvent('ppcc:christmas',{detail:{active:current==='christmas'}}));
  }
- window.PPCCSeason={get mode(){return current},next(){apply(modes[(modes.indexOf(current)+1)%modes.length])},apply,reset(){try{localStorage.removeItem('ppcc-season-preview')}catch(e){}apply(automatic)}};
+ window.PPCCSeason={get mode(){return current},next(){apply(modes[(modes.indexOf(current)+1)%modes.length],{persist:true})},apply,reset(){try{sessionStorage.removeItem(PREVIEW_KEY)}catch(e){}apply(automatic)}};
  apply(current);
 })();
 
@@ -381,7 +384,7 @@ const recentEventCutoff=()=>iso(new Date(Date.now()-30*24*60*60*1000));
 const teamSeasons=()=>[...new Set((CFG.teamPhotos||[]).map(x=>Number(x.season)).filter(Number.isFinite))].sort((a,b)=>b-a);
 function homeTeamSelection(){const seasons=teamSeasons();const selected=seasons.includes(Number(CFG.currentSeason))?Number(CFG.currentSeason):(seasons[0]||Number(CFG.currentSeason));return {season:selected,photos:(CFG.teamPhotos||[]).filter(x=>Number(x.season)===selected)}}
 const isPH=u=>!u||/^https?:\/\/(?:www\.)?example\.com(?:\/|$)/i.test(u);
-const pages={home,aboutUs,history,members,teams,join,fundraising,admin};
+const pages={home,aboutUs,history:historyPage,members,teams,join,fundraising,admin};
 const routeCleanups=[];
 const registerRouteCleanup=fn=>routeCleanups.push(fn);
 function cleanupRoute(){while(routeCleanups.length){try{routeCleanups.pop()()}catch(error){console.error('Route cleanup failed',error)}}}
@@ -420,8 +423,9 @@ const mobileMenuQuery=window.matchMedia('(max-width:760px)');
 function resetMenuForViewport(){if(!mobileMenuQuery.matches)closeMenu()}
 if(mobileMenuQuery.addEventListener)mobileMenuQuery.addEventListener('change',resetMenuForViewport);else mobileMenuQuery.addListener(resetMenuForViewport);
 
-addEventListener('hashchange',()=>{cur=location.hash.slice(1)||'home';closeMenu();route()});
-document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();closeMenu();cur=a.getAttribute('href').slice(1)||'home';try{history.replaceState(null,'','#'+cur)}catch(x){}route()});
+addEventListener('hashchange',()=>{const next=location.hash.slice(1)||'home';if(!pages[next])return;cur=next;closeMenu();route()});
+/* Navigation is driven by the hashchange listener above, so the address bar and Back/Forward work natively. This handler only closes the mobile menu and re-renders when the visitor clicks the link for the page they are already on. */
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;const target=a.getAttribute('href').slice(1)||'home';if(!pages[target])return;closeMenu();if(target===cur){e.preventDefault();route()}});
 function evLine(e){const photo=e.photo?`<div class="event-media"><img src="${safeAsset(e.photo)}" loading="lazy" decoding="async" alt="${esc(e.title)} event poster"></div>`:'';const linkedPhoto=e.url&&photo?`<a class="event-media-link" href="${safeHref(e.url,['https:','mailto:'])}" target="_blank" rel="noopener noreferrer" title="Open ${esc(e.title)} link">${photo}</a>`:photo;return `<div class="card">${linkedPhoto}<b>${esc(e.title)}</b><br><span class="mut">${fmt(e.date)} ${e.time||''}</span>${e.detail?`<br>${esc(e.detail)}`:''}${e.url?`<br><a class="btn" href="${safeHref(e.url,['https:','mailto:'])}" target="_blank" rel="noopener noreferrer" title="${esc(e.action||'Open event link')}">${esc(e.action||'Buy raffle tickets')} ↗</a>`:''}</div>`}
 function home(){const homeTeams=homeTeamSelection();const recentCutoff=recentEventCutoff();const recent=S.ev.filter(e=>e.date<today&&e.date>=recentCutoff).sort((a,b)=>b.date.localeCompare(a.date));
  const upcoming=S.ev.filter(e=>e.date>=today).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,7);
@@ -489,7 +493,7 @@ function renderHistoryImageViewer(imageFrame,{src,alt,openLabel,onOpen}){
  close.addEventListener('click',()=>dialog.close());
  dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
 }
-function history(){
+function historyPage(){
  $('#app').innerHTML=`<h1 class="page-title">History</h1><div class="history-toolbar"><div class="history-tabs" role="tablist" aria-label="History sections"><button type="button" role="tab" id="clubHistoryTab" aria-controls="clubHistoryPanel" aria-selected="true">Club history</button><button type="button" role="tab" id="teamHistoryTab" aria-controls="teamHistoryPanel" aria-selected="false" tabindex="-1">Team history</button><button type="button" role="tab" id="eventsHistoryTab" aria-controls="eventsHistoryPanel" aria-selected="false" tabindex="-1">Events history</button><button type="button" role="tab" id="honoursHistoryTab" aria-controls="honoursHistoryPanel" aria-selected="false" tabindex="-1">Honours Board</button></div><div class="history-toolbar-controls" aria-label="History entry controls"><span class="history-autoplay-slot"></span><button class="history-step history-toolbar-prev" type="button">&#8593;<span>Previous</span></button><output class="history-position history-toolbar-position" aria-live="polite">1 of 1</output><button class="history-step history-toolbar-next" type="button"><span>Next</span>&#8595;</button></div></div><section id="clubHistoryPanel" role="tabpanel" aria-labelledby="clubHistoryTab"></section><section id="teamHistoryPanel" role="tabpanel" aria-labelledby="teamHistoryTab" hidden></section><section id="eventsHistoryPanel" role="tabpanel" aria-labelledby="eventsHistoryTab" hidden></section><section id="honoursHistoryPanel" role="tabpanel" aria-labelledby="honoursHistoryTab" hidden></section>`;
  const tabs=[...document.querySelectorAll('.history-tabs [role="tab"]')],clubPanel=$('#clubHistoryPanel'),teamPanel=$('#teamHistoryPanel'),eventsPanel=$('#eventsHistoryPanel'),honoursPanel=$('#honoursHistoryPanel');
   const autoplaySlot=$('.history-autoplay-slot'),toolbarPrevious=$('.history-toolbar-prev'),toolbarNext=$('.history-toolbar-next'),toolbarPosition=$('.history-toolbar-position');
@@ -694,7 +698,7 @@ function initPosterActions(){
 }
 function fundraising(){$('#app').innerHTML=`<h1 class="page-title">Fundraising</h1><section class="card"><p>The fundraising committee welcomes members, suggestions and contributions. We will shortly be raising funds towards some major projects, including the extension of our fabulous clubhouse.</p></section><section class="card fundraising-sponsor" aria-labelledby="sponsor-title"><h2 id="sponsor-title">Join as a Sponsor</h2><p>Interested in supporting Penshurst Park Cricket Club? Get in touch to discuss sponsorship opportunities.</p><p><a class="btn y" href="mailto:jake_cheesman@yahoo.com?subject=Becoming%20a%20sponsor%20of%20PPCC">Join as a Sponsor</a></p></section><section class="card"><section aria-labelledby="easyfundraising-title"><h2 id="easyfundraising-title">Easyfundraising</h2><p>Our easyfundraising page is available all year round and can help make some funds for the club. It can be used to turn everyday online shopping into FREE donations when you use it to shop, with over 8,000 retailers such as eBay, John Lewis &amp; Partners, Argos, ASOS and Tesco.</p><p>Register here and we'll get an extra £5 when you reach your first £5 in donations:</p><a class="btn y" href="https://www.easyfundraising.org.uk/support-a-good-cause/step-1/?invite=ZI7EXX&amp;referral-campaign=c2s&amp;utm_campaign=web-referral&amp;utm_medium=referral&amp;utm_source=whatsapp&amp;char=186585" target="_blank" rel="noopener noreferrer">Register with Easyfundraising ↗</a></section></section>`}
 function admin(){
- $('#app').innerHTML=`<h1 class="page-title">Admin maintenance</h1><div class="note"><b>No external or browser data storage is used.</b> Permanent club content is stored directly in <code>app.js</code>.</div><div class="card"><h3>How to update the site</h3><ol><li>Open <code>app.js</code> in a text editor.</li><li>Find <code>CLUB_DATA</code> to update recent/upcoming events, the history timeline or the Useful links.</li><li>Find <code>CFG</code> to update club links, contact details, registration forms and sponsors.</li><li>Save the file and republish the site to replace the previous version.</li></ol><p class="mut">Fixtures, results and selections are handled in the external apps. The Booking and Availability/Selection links remain placeholders until those services are ready. Play-Cricket remains an external link only and is not used as a data source.</p></div>`;
+ $('#app').innerHTML=`<h1 class="page-title">Admin maintenance</h1><div class="note"><b>No personal data is collected or stored.</b> Permanent club content is stored directly in <code>app.js</code>. The only thing the browser remembers is a temporary seasonal-theme preview, which is cleared when the tab or browser is closed.</div><div class="card"><h3>How to update the site</h3><ol><li>Open <code>app.js</code> in a text editor.</li><li>Find <code>CLUB_DATA</code> to update recent/upcoming events, the history timeline or the Useful links.</li><li>Find <code>CFG</code> to update club links, contact details, registration forms and sponsors.</li><li>Save the file and republish the site to replace the previous version.</li></ol><p class="mut">Fixtures, results and selections are handled in the external apps. The Booking and Availability/Selection links remain placeholders until those services are ready. Play-Cricket remains an external link only and is not used as a data source.</p></div>`;
 }
 const SOCIAL_ICONS={
  Facebook:'<svg class="social-svg social-facebook" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#1877F2"/><path fill="#fff" d="M27.2 42V27.1h5l.8-5.8h-5.8v-3.7c0-1.7.5-2.8 2.9-2.8h3.1V9.6c-.5-.1-2.4-.2-4.6-.2-4.6 0-7.7 2.8-7.7 7.9v4.4h-5.2v5.8h5.2V42h6.3Z"/></svg>',

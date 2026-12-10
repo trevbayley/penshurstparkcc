@@ -852,6 +852,20 @@ footer {
 .training-table td:nth-child(4) {
   width: 38%;
 }
+/* Row and column separators between training entries */
+.training-table {
+  border-collapse: collapse;
+}
+.training-table td,
+.training-table th {
+  border-bottom: 1px solid var(--line);
+}
+.training-table tbody td {
+  border-left: 1px solid var(--line);
+}
+.training-table tbody th {
+  border-bottom-color: rgba(255, 255, 255, 0.28);
+}
 .senior-training {
   margin-top: 28px;
   padding-top: 22px;

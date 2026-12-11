@@ -126,7 +126,7 @@ function home(){const homeTeams=homeTeamSelection();const recentCutoff=recentEve
  <details class="teams-group home-teams-group"><summary><span>Our teams</span></summary><div class="home-teams-content"><p class="team-season-label">${esc(homeTeams.season)} season</p><div id="teamGallery"></div><p class="home-team-action"><a class="btn y" href="#teams">View all our teams</a></p></div></details>
  
 </section>
- <aside class="home-panel home-upcoming"><h2>Upcoming events</h2><div id="upcomingEventCycle"></div></aside></div>`;initEventCycle('#recentEventCycle',recent,true);initEventCycle('#upcomingEventCycle',upcoming,false);setupSeasonalHeroObjects();wireSeasonCycleTargets();const homeTeamsGroup=$('.home-teams-group');let homeTeamsReady=false;homeTeamsGroup?.addEventListener('toggle',()=>{if(homeTeamsGroup.open&&!homeTeamsReady){homeTeamsReady=true;initTeamGallery(homeTeams.photos)}})}
+ <aside class="home-panel home-upcoming"><h2>Upcoming events</h2><div id="upcomingEventCycle"></div></aside></div>`;initEventCycle('#recentEventCycle',recent,true);initEventCycle('#upcomingEventCycle',upcoming,false);requestAnimationFrame(refreshSeasonalHomeVisuals);const homeTeamsGroup=$('.home-teams-group');let homeTeamsReady=false;homeTeamsGroup?.addEventListener('toggle',()=>{if(homeTeamsGroup.open&&!homeTeamsReady){homeTeamsReady=true;initTeamGallery(homeTeams.photos)}})}
 function createAutoCycle({length,render,fadeTarget}){
  let current=0,timer=null,fadeTimer=null;
  const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -306,15 +306,17 @@ function historyPage(){
   clubPanel.dataset.ready='true';
   const items=S.history.map((x,i)=>({year:x[0],description:x[1],images:Array.isArray(x[2])?x[2]:(x[2]?[x[2]]:[]),url:x[3]||'',linkLabel:x[4]||'',index:i}));
   clubPanel.innerHTML=`<section class="history-experience history-rebuilt">
-   <div class="history-visual" aria-live="polite"><div class="history-image-frame" id="historyImageFrame"></div><div class="history-selected-caption"></div></div>
+   <div class="history-visual" aria-live="polite"><div class="history-image-frame" id="historyImageFrame"></div><div class="history-selected-caption"></div><div class="history-external-link"></div></div>
    <div class="history-timeline-shell"><div class="history-timeline" role="listbox" tabindex="0" aria-label="Club history entries">
     ${items.map((x,i)=>`<button class="history-year" type="button" role="option" aria-selected="${i===0?'true':'false'}" data-history-index="${i}"><strong>${esc(x.year)}</strong><span>${esc(x.description)}</span></button>`).join('')}
    </div></div>
   </section>`;
   const timeline=clubPanel.querySelector('.history-timeline');
   const buttons=[...clubPanel.querySelectorAll('.history-year')];
-  const imageFrame=clubPanel.querySelector('#historyImageFrame'),caption=clubPanel.querySelector('.history-selected-caption');
+  const imageFrame=clubPanel.querySelector('#historyImageFrame'),caption=clubPanel.querySelector('.history-selected-caption'),external=clubPanel.querySelector('.history-external-link');
   function renderClubItem(item,currentIndex,stopAuto){
+   external.innerHTML=item.url?`<a class="history-entry-link btn" href="${safeHref(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.linkLabel||'View external source')} ↗</a>`:'';
+   caption.innerHTML=`<strong>${esc(item.year)}</strong><span>${esc(item.description)}</span>${item.url?`<a class="history-selected-link" href="${safeHref(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.linkLabel||'View external source')} ↗</a>`:''}`;
    const sources=item.images.map(safeAsset).filter(Boolean);
    imageFrame.classList.toggle('is-empty',!sources.length);
    imageFrame.classList.toggle('is-scorebook',sources.length>1);
@@ -494,6 +496,13 @@ function wireSeasonCycleTargets(){
  wireSeasonCycleTarget(document.querySelector('.hero-ball-grass-pink'));
  wireSeasonCycleTarget(document.querySelector('.seasonal-hero-objects .seasonal-left'));
 }
+function refreshSeasonalHomeVisuals(){
+ refreshChristmasVisuals();
+ refreshEasterVisuals();
+ refreshHalloweenVisuals();
+ setupSeasonalHeroObjects();
+ wireSeasonCycleTargets();
+}
 function setupSeasonalHeroObjects(){
  const hero=document.querySelector('.hero'); if(!hero)return;
  let layer=hero.querySelector('.seasonal-hero-objects');
@@ -502,10 +511,7 @@ function setupSeasonalHeroObjects(){
  if(!layer){layer=document.createElement('div');layer.className='seasonal-hero-objects';layer.innerHTML='<button type="button" class="seasonal-object seasonal-left" aria-label="Next seasonal preview"></button><span class="seasonal-object seasonal-right" aria-hidden="true"></span>';hero.appendChild(layer)}
  layer.dataset.season=mode;wireSeasonCycleTargets();
 }
-document.addEventListener('DOMContentLoaded',()=>{setSeasonalPanelRoles();refreshChristmasVisuals();refreshEasterVisuals();refreshHalloweenVisuals();setupSeasonalHeroObjects()});
-window.addEventListener('ppcc:season',()=>{
- refreshEasterVisuals();
- refreshHalloweenVisuals();
- setupSeasonalHeroObjects();
-});
+document.addEventListener('DOMContentLoaded',()=>{setSeasonalPanelRoles();refreshSeasonalHomeVisuals()});
+window.addEventListener('ppcc:season',refreshSeasonalHomeVisuals);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&cur==='home')requestAnimationFrame(refreshSeasonalHomeVisuals)});
 

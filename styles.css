@@ -1,12 +1,35 @@
 body {
   margin: 0;
-  background: var(--bg);
+  background: radial-gradient(
+      circle at 100% 0,
+      rgba(255, 210, 41, 0.13),
+      transparent 28rem
+    ),
+    var(--bg);
   color: var(--fg);
+  font-family:
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Arial,
+    sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
 }
 header {
   display: flex;
   align-items: center;
   color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: linear-gradient(115deg, var(--navy), var(--navy-2));
+  border-bottom: 3px solid var(--yel);
+  gap: 28px;
+  padding: 12px clamp(14px, 3vw, 38px);
+  box-shadow: 0 8px 28px rgba(3, 20, 44, 0.22);
 }
 .brand {
   display: flex;
@@ -15,16 +38,29 @@ header {
   color: #fff;
   text-decoration: none;
   font-weight: 700;
+  gap: 12px;
+  font-size: 1.08rem;
+  letter-spacing: -0.01em;
 }
 nav {
   display: flex;
   flex-wrap: wrap;
   flex: 1;
+  justify-content: center;
+  gap: 4px;
+  margin-left: 0;
 }
 nav a {
   color: #fff;
   text-decoration: none;
   white-space: nowrap;
+  padding: 9px 13px;
+  border-radius: 999px;
+  font-weight: 650;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    transform 0.2s;
 }
 nav a.on,
 nav a:hover {
@@ -34,6 +70,8 @@ nav a:hover {
 main {
   margin: auto;
   min-width: 0;
+  max-width: 1280px;
+  padding: clamp(9px, 1.5vw, 18px) clamp(18px, 3vw, 36px) clamp(18px, 3vw, 36px);
 }
 button,
 .btn {
@@ -47,6 +85,13 @@ button,
 .follow {
   text-align: center;
   margin-top: 20px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, var(--navy), var(--navy-2));
+  color: #fff;
+  box-shadow: var(--shadow-lg);
+  padding: 24px;
+  border: 1mm solid #f5c518;
+  box-sizing: border-box;
 }
 .social-btn {
   width: 48px;
@@ -59,6 +104,9 @@ button,
 }
 .sponsors {
   text-align: center;
+  border-top: 0;
+  padding: 28px 18px;
+  background: linear-gradient(180deg, transparent, rgba(8, 42, 87, 0.05));
 }
 .sponsors ul {
   list-style: none;
@@ -67,6 +115,7 @@ button,
   justify-content: center;
   padding: 0;
   margin: 0;
+  gap: 16px;
 }
 .sponsors a {
   display: flex;
@@ -79,11 +128,22 @@ button,
   color: var(--navy);
   font: 700 0.9rem system-ui;
   text-decoration: none;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 7px 20px rgba(8, 42, 87, 0.08);
+  transition:
+    transform 0.18s,
+    box-shadow 0.18s;
+  width: auto;
 }
 footer {
   text-align: center;
   color: #fff;
   font: 0.85rem system-ui;
+  margin-top: 0;
+  padding: 26px;
+  background: linear-gradient(115deg, #061a37, var(--navy));
+  border-top: 3px solid var(--yel);
 }
 
 /* ==========================================================
@@ -319,6 +379,11 @@ caption {
 .members-side-stack {
   position: sticky;
   top: 16px;
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+  min-width:0;
+  align-self:start;
 }
 @media (max-width: 900px) {
   .members-layout {
@@ -411,25 +476,6 @@ html {
   scroll-padding-top: env(safe-area-inset-top, 0px);
   scroll-behavior: smooth;
 }
-body {
-  font-family:
-    Inter,
-    ui-sans-serif,
-    system-ui,
-    -apple-system,
-    "Segoe UI",
-    Arial,
-    sans-serif;
-  line-height: 1.6;
-  background:
-    radial-gradient(
-      circle at 100% 0,
-      rgba(255, 210, 41, 0.13),
-      transparent 28rem
-    ),
-    var(--bg);
-  -webkit-font-smoothing: antialiased;
-}
 h1,
 h2,
 h3,
@@ -451,37 +497,8 @@ h4 {
 p {
   max-width: 72ch;
 }
-header {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: linear-gradient(115deg, var(--navy), var(--navy-2));
-  border-bottom: 3px solid var(--yel);
-  gap: 28px;
-  padding: 12px clamp(14px, 3vw, 38px);
-  box-shadow: 0 8px 28px rgba(3, 20, 44, 0.22);
-}
-.brand {
-  gap: 12px;
-  font-size: 1.08rem;
-  letter-spacing: -0.01em;
-}
 .brand img {
   filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.22));
-}
-nav {
-  justify-content: center;
-  gap: 4px;
-  margin-left: 0;
-}
-nav a {
-  padding: 9px 13px;
-  border-radius: 999px;
-  font-weight: 650;
-  transition:
-    background 0.2s,
-    color 0.2s,
-    transform 0.2s;
 }
 nav a:hover {
   transform: translateY(-1px);
@@ -498,10 +515,6 @@ nav a.on {
   border: 2px solid var(--yel);
   border-radius: 10px;
   font-weight: 700;
-}
-main {
-  max-width: 1280px;
-  padding: clamp(9px, 1.5vw, 18px) clamp(18px, 3vw, 36px) clamp(18px, 3vw, 36px);
 }
 .grid,
 .link-cols,
@@ -610,33 +623,12 @@ th {
 /* ==========================================================
    6. SOCIAL, SPONSORS & FOOTER
    ========================================================== */
-.follow {
-  border-radius: 20px;
-  background: linear-gradient(135deg, var(--navy), var(--navy-2));
-  color: #fff;
-  box-shadow: var(--shadow-lg);
-  padding: 24px;
-}
 .social-btn:hover {
   filter: brightness(1.04);
-}
-.sponsors {
-  border-top: 0;
-  padding: 28px 18px;
-  background: linear-gradient(180deg, transparent, rgba(8, 42, 87, 0.05));
-}
-.sponsors ul {
-  gap: 16px;
 }
 .sponsors a:hover {
   transform: translateY(-3px);
   box-shadow: var(--shadow);
-}
-footer {
-  margin-top: 0;
-  padding: 26px;
-  background: linear-gradient(115deg, #061a37, var(--navy));
-  border-top: 3px solid var(--yel);
 }
 @media (max-width: 760px) {
   header {
@@ -835,6 +827,7 @@ footer {
 .training-table {
   width: 100%;
   table-layout: fixed;
+  border-collapse: collapse;
 }
 .training-table th:nth-child(1),
 .training-table td:nth-child(1) {
@@ -853,9 +846,6 @@ footer {
   width: 38%;
 }
 /* Row and column separators between training entries */
-.training-table {
-  border-collapse: collapse;
-}
 .training-table td,
 .training-table th {
   border-bottom: 1px solid var(--line);
@@ -881,16 +871,6 @@ footer {
   width: auto;
   height: 56px;
   object-fit: contain;
-}
-.sponsors a {
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  box-shadow: 0 7px 20px rgba(8, 42, 87, 0.08);
-  transition:
-    transform 0.18s,
-    box-shadow 0.18s;
-  min-width: 120px;
-  width: auto;
 }
 @media (max-width: 700px) {
   .sponsors img {
@@ -1007,6 +987,8 @@ footer {
   right: auto;
   left: clamp(12px, 3vw, 36px);
   transform: none;
+  pointer-events:auto;
+  cursor:pointer;
 }
 @media (max-width: 760px) {
   .hero {
@@ -1190,10 +1172,6 @@ footer {
 }
 
 /* Social media panel: match the 1mm club-yellow framed panels */
-.follow {
-  border: 1mm solid #f5c518;
-  box-sizing: border-box;
-}
 
 /* Footer Clubmark: independently positioned so copyright remains centred */
 footer {
@@ -1331,7 +1309,6 @@ footer {
 @media(prefers-color-scheme:dark){.about-contact h2{color:var(--yel)}}
 
 /* Members right panel stack */
-.members-side-stack{display:flex;flex-direction:column;gap:16px;min-width:0;align-self:start}
 .members-side-stack>.card,.members-side-stack>.members-side-panel{margin:0;width:100%}
 .members-side-stack h2{margin:0 0 12px;font-size:1.2rem;line-height:1.2}
 .members-side-stack h4{margin:10px 0 6px;font-size:1rem;line-height:1.25}
@@ -1500,46 +1477,46 @@ html[class$="-mode"] .home-panel.home-teams{
   align-self:start!important;height:auto!important;min-height:0!important;
   padding:18px!important;background:var(--season-panel-bg)!important;background-image:none!important;
   color:var(--season-panel-text)!important;border:0!important;outline:0!important;
-  border-radius:var(--season-panel-radius)!important;box-shadow:var(--season-panel-shadow)!important
+  border-radius:var(--season-panel-radius)!important;box-shadow:var(--season-panel-shadow)
 }
 html[class$="-mode"] .home-panel.home-about :is(h1,h2,h3,h4,p,li,span,strong),
 html[class$="-mode"] .home-panel.home-teams :is(h1,h2,h3,h4,p,li,span,strong){
-  color:inherit!important;opacity:1!important;visibility:visible!important;text-shadow:none!important
+  color:inherit!important;opacity:1!important;visibility:visible;text-shadow:none
 }
 html[class$="-mode"] .home-panel.home-about>:is(h1,h2,h3,p),
 html[class$="-mode"] .home-panel.home-teams>:is(h1,h2,h3,p){
-  margin-top:0;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important
+  margin-top:0;background:transparent!important;border:0!important;box-shadow:none;padding:0!important
 }
 
 /* Events preserve the normal composition: protected title, then native event card. */
 html[class$="-mode"] .home-panel.home-recent,
 html[class$="-mode"] .home-panel.home-upcoming{
   align-self:start!important;height:auto!important;min-height:0!important;padding:0!important;
-  background:transparent!important;border:0!important;outline:0!important;box-shadow:none!important
+  background:transparent!important;border:0!important;outline:0!important;box-shadow:none
 }
 html[class$="-mode"] .home-panel.home-recent>h2,
 html[class$="-mode"] .home-panel.home-upcoming>h2{
   display:table!important;width:auto!important;max-width:100%;margin:0 0 12px!important;padding:7px 12px!important;
   background:rgba(255,255,255,.96)!important;color:var(--season-panel-text)!important;
-  border:0!important;border-radius:12px!important;box-shadow:0 2px 8px rgba(20,34,52,.12)!important;
-  opacity:1!important;visibility:visible!important;text-shadow:none!important
+  border:0!important;border-radius:12px;box-shadow:0 2px 8px rgba(20,34,52,.12);
+  opacity:1!important;visibility:visible;text-shadow:none
 }
 html[class$="-mode"] #recentEventCycle,
 html[class$="-mode"] #upcomingEventCycle,
 html[class$="-mode"] #recentEventCycle .event-cycle-content,
 html[class$="-mode"] #upcomingEventCycle .event-cycle-content{
-  padding:0!important;background:transparent!important;border:0!important;outline:0!important;box-shadow:none!important
+  padding:0!important;background:transparent!important;border:0!important;outline:0!important;box-shadow:none
 }
 html[class$="-mode"] #recentEventCycle .event-cycle-content>.card,
 html[class$="-mode"] #upcomingEventCycle .event-cycle-content>.card{
   position:relative;background:var(--card,#fff)!important;color:var(--season-panel-text)!important;
-  border:0!important;outline:0!important;border-radius:18px!important;box-shadow:var(--shadow)!important
+  border:0!important;outline:0!important;border-radius:18px;box-shadow:var(--shadow)
 }
 html[class$="-mode"] #recentEventCycle .event-cycle-content>.card::before,
 html[class$="-mode"] #upcomingEventCycle .event-cycle-content>.card::before{
-  content:""!important;display:block!important;position:absolute!important;inset:0 auto 0 0!important;
+  content:"";display:block!important;position:absolute!important;inset:0 auto 0 0;
   width:5px!important;background:linear-gradient(var(--yel),#f2b800)!important;
-  border:0!important;outline:0!important;box-shadow:none!important
+  border:0!important;outline:0!important;box-shadow:none
 }
 
 /* ==========================================================
@@ -1547,10 +1524,10 @@ html[class$="-mode"] #upcomingEventCycle .event-cycle-content>.card::before{
    ========================================================== */
 html.christmas-mode body{
   --season-page-bg:#0d3a20;
-  background-color:var(--season-page-bg)!important;
-  background-image:linear-gradient(rgba(8,42,22,.08),rgba(8,42,22,.08)),
-    url('media/seasonal/christmas-wrapping-paper.webp')!important;
-  background-size:auto,450px 450px!important;background-repeat:repeat!important;background-attachment:fixed!important
+  background-color:#0d3a20!important;
+  background-image:url('media/seasonal/christmas-wrapping-paper.webp')!important;
+  background-size:450px 450px!important;background-repeat:repeat!important;background-attachment:fixed!important;
+  background-position:left top!important
 }
 
 /* Snow is created by JavaScript and stays inside the Welcome banner. */
@@ -1577,114 +1554,18 @@ html.christmas-mode .home-grid::after{
 }
 html.christmas-mode .home-grid>*{position:relative;z-index:2}
 
-/* Festive Social Media artwork. */
-html.christmas-mode .follow{
-  position:relative!important;isolation:isolate;overflow:hidden;min-height:220px!important;padding:22px!important;
-  color:#fff!important;border:2px solid var(--yel)!important;border-radius:16px!important;
-  box-shadow:0 7px 20px rgba(28,39,64,.2)!important
-}
-html.christmas-mode .follow::before{
-  content:"";position:absolute;z-index:-2;inset:0;
-  background:#071c3d
-}
-html.christmas-mode .follow::after{
-  content:"";position:absolute;z-index:-1;right:0;top:0;bottom:0;width:23%;pointer-events:none;
-  background:linear-gradient(90deg,rgba(7,28,61,0),rgba(7,28,61,.18) 30%,rgba(7,28,61,.48))
-}
-html.christmas-mode .follow>h3,
-html.christmas-mode .follow>#soc{
-  position:absolute!important;z-index:10!important;right:18px!important;left:auto!important;
-  width:24%!important;box-sizing:border-box!important;margin:0!important;background:transparent!important;
-  border:0!important;box-shadow:none!important;text-align:center!important
-}
-html.christmas-mode .follow>h3{
-  top:50%!important;transform:translateY(-62px)!important;padding:0 4px 6px!important;
-  color:#fff!important;white-space:nowrap!important;text-shadow:0 2px 5px rgba(0,0,0,.85)!important
-}
-html.christmas-mode .follow>#soc{
-  top:50%!important;transform:translateY(-19px)!important;padding:4px!important;
-  display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
-  justify-content:center!important;align-items:center!important;gap:8px!important
-}
-html.christmas-mode .follow>#soc .social-btn{position:relative!important;flex:0 0 auto!important;margin:0!important}
-
-@media(max-width:1100px) and (min-width:761px){
-  html.christmas-mode .follow>h3,
-  html.christmas-mode .follow>#soc{width:30%!important;right:12px!important}
-}
-@media(max-width:760px){
-  html.christmas-mode body{background-size:auto,330px 330px!important}
-  .christmas-flake:nth-child(2n){display:none}
-  html.christmas-mode .home-grid::after{display:none}
-  html.christmas-mode .follow{min-height:190px!important;padding:18px 18px 78px!important}
-  html.christmas-mode .follow::before{background-position:41% center}
-  html.christmas-mode .follow::after{left:0;right:0;top:auto;bottom:0;width:auto;height:72px;
-    background:linear-gradient(0deg,rgba(7,28,61,.78),rgba(7,28,61,.25),transparent)}
-  html.christmas-mode .follow>h3,
-  html.christmas-mode .follow>#soc{position:relative!important;right:auto!important;top:auto!important;
-    transform:none!important;width:auto!important;max-width:none!important}
-}
-@media(prefers-reduced-motion:reduce){.christmas-flake{animation:none;top:var(--x);opacity:.24}}
 /* ==========================================================
    Easter seasonal preview
    Uses the same reusable panel/readability foundation as Christmas.
    ========================================================== */
 html.easter-mode body{
   --season-page-bg:#cfeeff;
-  background-color:var(--season-page-bg)!important;
+  background-color:#cfeeff!important;
   background-image:url('media/seasonal/easter-wrapping-paper.webp')!important;
   background-size:450px 450px!important;
   background-repeat:repeat!important;
   background-attachment:fixed!important;
-}
-
-/* Easter Social Media artwork. */
-html.easter-mode .follow{
-  position:relative!important;isolation:isolate;overflow:hidden;min-height:220px!important;padding:22px!important;
-  color:#183b58!important;border:2px solid var(--yel)!important;border-radius:16px!important;
-  box-shadow:0 7px 20px rgba(70,118,148,.18)!important
-}
-html.easter-mode .follow::before{
-  content:"";position:absolute;z-index:-2;inset:0;
-  background:#d9f2ff
-}
-html.easter-mode .follow::after{content:none!important}
-html.easter-mode .follow>h3,
-html.easter-mode .follow>#soc{
-  position:absolute!important;z-index:10!important;right:18px!important;left:auto!important;
-  width:24%!important;box-sizing:border-box!important;margin:0!important;background:transparent!important;
-  border:0!important;box-shadow:none!important;text-align:center!important
-}
-html.easter-mode .follow>h3{
-  top:50%!important;transform:translateY(-62px)!important;padding:0 4px 6px!important;
-  color:#244b67!important;white-space:nowrap!important;text-shadow:0 1px 2px rgba(255,255,255,.95)!important
-}
-html.easter-mode .follow>#soc{
-  top:50%!important;transform:translateY(-19px)!important;padding:4px!important;
-  display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
-  justify-content:center!important;align-items:center!important;gap:8px!important
-}
-html.easter-mode .follow>#soc .social-btn{position:relative!important;flex:0 0 auto!important;margin:0!important}
-
-/* Light extra spring detail in empty lower-right gutter, deliberately subtle. */
-html.easter-mode .home-grid::after{
-  content:"";position:fixed;pointer-events:none;z-index:1;right:10px;bottom:5px;width:170px;height:120px;
-  background:none;opacity:0
-}
-html.easter-mode .home-grid>*{position:relative;z-index:2}
-
-@media(max-width:1100px) and (min-width:761px){
-  html.easter-mode .follow>h3,
-  html.easter-mode .follow>#soc{width:30%!important;right:12px!important}
-}
-@media(max-width:760px){
-  html.easter-mode body{background-size:330px 330px!important}
-  html.easter-mode .home-grid::after{display:none}
-  html.easter-mode .follow{min-height:190px!important;padding:18px 18px 78px!important}
-  html.easter-mode .follow::before{background-position:40% center}
-  html.easter-mode .follow>h3,
-  html.easter-mode .follow>#soc{position:relative!important;right:auto!important;top:auto!important;
-    transform:none!important;width:auto!important;max-width:none!important}
+  background-position:left top!important;
 }
 
 /* Easter Welcome-banner animation: slow flapping chicks drifting down instead of snow. */
@@ -1713,7 +1594,7 @@ html.easter-mode .easter-chicks{display:block;position:absolute;z-index:7;pointe
  50%{background-position-x:66.666%}
  75%{background-position-x:100%}
 }
-@media(prefers-reduced-motion:reduce){.easter-chick{animation:none;opacity:.28}}
+
 @media(max-width:760px){.easter-chick:nth-child(2n){display:none}}
 /* ==========================================================
    Consolidated seasonal themes
@@ -1733,7 +1614,7 @@ html:is(.christmas-mode,.easter-mode,.halloween-mode) #sponsors-title{
 /* Shared substitute objects */
 html:is(.christmas-mode,.easter-mode,.halloween-mode) .hero img[src*="pink-cricket-ball"],
 html:is(.christmas-mode,.easter-mode,.halloween-mode) .hero img[src*="red-cricket-ball"]{
-  opacity:0!important;visibility:hidden!important
+  opacity:0!important;visibility:hidden
 }
 .seasonal-hero-objects{position:absolute;inset:0;z-index:5;overflow:hidden;pointer-events:none}
 .seasonal-object{
@@ -1767,21 +1648,6 @@ html.halloween-mode body::after{
 }
 @keyframes halloweenFlicker{0%{opacity:.45;transform:scale(.97)}45%{opacity:.8}100%{opacity:.55;transform:scale(1.04)}}
 
-/* Halloween social area is deliberately transparent */
-html.halloween-mode .follow{
-  position:relative;isolation:isolate;overflow:hidden;min-height:220px;padding:22px;
-  color:#fff;background:transparent!important;border:2px solid rgba(215,178,74,.72);
-  border-radius:16px;box-shadow:none!important;backdrop-filter:none
-}
-html.halloween-mode .follow::before,html.halloween-mode .follow::after{content:none!important;display:none!important;background:none!important}
-html.halloween-mode .follow>h3,html.halloween-mode .follow>#soc{
-  position:absolute;right:18px;left:auto;z-index:10;box-sizing:border-box;width:24%;margin:0;text-align:center;
-  background:transparent;border:0;box-shadow:none
-}
-html.halloween-mode .follow>h3{top:50%;padding:0 4px 6px;color:#ffe7ad;white-space:nowrap;transform:translateY(-62px);text-shadow:0 2px 5px rgba(0,0,0,.95)}
-html.halloween-mode .follow>#soc{top:50%;display:flex;flex-flow:row nowrap;align-items:center;justify-content:center;gap:8px;padding:4px;transform:translateY(-19px)}
-html.halloween-mode .follow>#soc .social-btn{position:relative;flex:0 0 auto;margin:0;filter:drop-shadow(0 2px 4px rgba(0,0,0,.55))}
-
 /* Halloween spiders */
 html.halloween-mode .hero{position:relative;overflow:hidden}
 html:not(.halloween-mode) .halloween-spiders{display:none!important}
@@ -1802,11 +1668,15 @@ html.halloween-mode .halloween-spiders{position:absolute;inset:0;z-index:8;displ
   html.halloween-mode .follow>h3,html.halloween-mode .follow>#soc{position:relative;top:auto;right:auto;left:auto;width:auto;max-width:none;transform:none}
   .halloween-spider-drop:nth-child(even){display:none}
 }
-@media(prefers-reduced-motion:reduce){
-  .halloween-spider-drop,.spider-body,html.halloween-mode body::after,html.halloween-mode .seasonal-object{animation:none!important}
-  .halloween-spider-drop{display:none!important}
-}
 
+
+/* Seasonal reduced-motion policy: hide moving decorative layers while keeping
+   the interactive seasonal hero objects visible and stationary. */
+@media(prefers-reduced-motion:reduce){
+  .christmas-snow,.easter-chicks,.halloween-spiders{display:none!important}
+  .christmas-flake,.easter-chick,.halloween-spider-drop,.spider-body,
+  html.halloween-mode body::after,html.halloween-mode .seasonal-object{animation:none!important}
+}
 /* Seasonal readability: history navigation must remain legible over wallpapers. */
 html:is(.christmas-mode,.easter-mode,.halloween-mode) .history-toolbar{
   padding:10px 12px;
@@ -1880,22 +1750,6 @@ html:is(.christmas-mode,.easter-mode,.halloween-mode) .history-step{
    Keep seasonal animations and Welcome-banner objects, while
    using only the page wallpaper behind the standard content.
    ========================================================== */
-html.christmas-mode body{
-  background-color:#0d3a20!important;
-  background-image:url('media/seasonal/christmas-wrapping-paper.webp')!important;
-  background-repeat:repeat!important;
-  background-position:left top!important;
-  background-size:450px 450px!important;
-  background-attachment:fixed!important;
-}
-html.easter-mode body{
-  background-color:#cfeeff!important;
-  background-image:url('media/seasonal/easter-wrapping-paper.webp')!important;
-  background-repeat:repeat!important;
-  background-position:left top!important;
-  background-size:450px 450px!important;
-  background-attachment:fixed!important;
-}
 /* Halloween: ONE full-bleed image that always covers the viewport (mobile, tablet, desktop).
    It sits on a fixed layer behind the page, so it never tiles, never scales with page height
    and never leaves filler colour showing. Fixed pseudo-elements also work on iOS Safari,
@@ -1904,7 +1758,7 @@ html.easter-mode body{
 html.halloween-mode{--halloween-focus:50% 40%;min-height:100%;background-color:#101820!important}
 html.halloween-mode body{min-height:100%;background:transparent!important}
 html.halloween-mode body::before{
-  content:""!important;display:block!important;position:fixed;top:0;left:0;width:100%;
+  content:"";display:block!important;position:fixed;top:0;left:0;width:100%;
   height:100vh;height:100lvh;z-index:-1;pointer-events:none;
   background:url('media/seasonal/halloween-page-background.webp') var(--halloween-focus)/cover no-repeat!important
 }
@@ -1913,7 +1767,7 @@ html.halloween-mode body::before{
 html:is(.christmas-mode,.easter-mode) .home-grid::after,
 html.halloween-mode .home-grid::before,
 html.halloween-mode body::after{
-  content:none!important;
+  content:none;
   display:none!important;
   background:none!important;
 }
@@ -1921,7 +1775,7 @@ html.halloween-mode body::after{
 /* One transparent Follow us treatment for every seasonal mode. */
 html:is(.christmas-mode,.easter-mode,.halloween-mode) .follow{
   position:relative!important;
-  isolation:auto!important;
+  isolation:auto;
   overflow:visible!important;
   min-height:0!important;
   padding:24px!important;
@@ -1934,41 +1788,41 @@ html:is(.christmas-mode,.easter-mode,.halloween-mode) .follow{
 }
 html:is(.christmas-mode,.easter-mode,.halloween-mode) .follow::before,
 html:is(.christmas-mode,.easter-mode,.halloween-mode) .follow::after{
-  content:none!important;
+  content:none;
   display:none!important;
   background:none!important;
 }
 html:is(.christmas-mode,.easter-mode,.halloween-mode) .follow>h3,
 html:is(.christmas-mode,.easter-mode,.halloween-mode) .follow>#soc{
   position:static!important;
-  inset:auto!important;
+  inset:auto;
   display:block!important;
   width:auto!important;
-  max-width:none!important;
+  max-width:none;
   margin:0!important;
   padding:0!important;
-  transform:none!important;
+  transform:none;
   background:transparent!important;
   border:0!important;
-  box-shadow:none!important;
+  box-shadow:none;
   text-align:center!important;
 }
 html:is(.christmas-mode,.easter-mode,.halloween-mode) .follow>h3{
   margin-bottom:10px!important;
   color:#fff!important;
-  white-space:normal!important;
-  text-shadow:0 2px 4px rgba(0,0,0,.8)!important;
+  white-space:normal;
+  text-shadow:0 2px 4px rgba(0,0,0,.8);
 }
 html:is(.christmas-mode,.easter-mode,.halloween-mode) .follow>#soc{
   display:flex!important;
-  flex-flow:row wrap!important;
+  flex-flow:row wrap;
   align-items:center!important;
-  justify-content:center!important;
-  gap:8px!important;
+  justify-content:center;
+  gap:8px;
 }
 html:is(.christmas-mode,.easter-mode,.halloween-mode) .follow>#soc .social-btn{
   position:relative!important;
-  flex:0 0 auto!important;
+  flex:0 0 auto;
   margin:0!important;
 }
 
@@ -1986,24 +1840,24 @@ html:is(.christmas-mode,.easter-mode,.halloween-mode) .follow{
   display:grid!important;
   grid-template-columns:auto auto!important;
   align-items:center!important;
-  justify-content:end!important;
-  gap:10px!important;
+  justify-content:end;
+  gap:10px;
   min-height:0!important;
   padding:14px 18px!important;
   text-align:right!important;
 }
 .follow>h3,
 html:is(.christmas-mode,.easter-mode,.halloween-mode) .follow>h3{
-  display:inline-flex!important;align-items:center!important;justify-content:center!important;
-  position:static!important;inset:auto!important;width:auto!important;margin:0!important;padding:7px 12px!important;
-  transform:none!important;border:0!important;border-radius:12px!important;background:var(--yel)!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center;
+  position:static!important;inset:auto;width:auto!important;margin:0!important;padding:7px 12px!important;
+  transform:none;border:0!important;border-radius:12px;background:var(--yel)!important;
   color:var(--navy)!important;box-shadow:0 2px 8px rgba(20,34,52,.18)!important;text-shadow:none!important;white-space:nowrap!important
 }
 .follow>#soc,
 html:is(.christmas-mode,.easter-mode,.halloween-mode) .follow>#soc{
-  position:static!important;inset:auto!important;display:flex!important;flex-flow:row nowrap!important;
-  align-items:center!important;justify-content:flex-end!important;gap:8px!important;width:auto!important;
-  margin:0!important;padding:0!important;transform:none!important;text-align:right!important
+  position:static!important;inset:auto;display:flex!important;flex-flow:row nowrap!important;
+  align-items:center!important;justify-content:flex-end!important;gap:8px;width:auto!important;
+  margin:0!important;padding:0!important;transform:none;text-align:right!important
 }
 @media(max-width:430px){
   .follow,html:is(.christmas-mode,.easter-mode,.halloween-mode) .follow{padding:12px!important;gap:7px!important}
@@ -2019,9 +1873,9 @@ html:is(.christmas-mode,.easter-mode,.halloween-mode) .follow>#soc{
 html[class$="-mode"] .home-panel.home-recent>h2,
 html[class$="-mode"] .home-panel.home-upcoming>h2{
   display:block!important;
-  box-sizing:border-box!important;
+  box-sizing:border-box;
   width:100%!important;
-  max-width:none!important;
+  max-width:none;
   margin:0!important;
   padding:9px 14px!important;
   background:var(--navy)!important;
@@ -2029,7 +1883,7 @@ html[class$="-mode"] .home-panel.home-upcoming>h2{
   border:0!important;
   border-radius:16px 16px 0 0!important;
   box-shadow:none!important;
-  text-shadow:none!important;
+  text-shadow:none;
 }
 #recentEventCycle,
 #upcomingEventCycle,
@@ -2059,7 +1913,7 @@ html[class$="-mode"] .home-panel.home-recent{
   min-height:0!important;
 }
 #recentEventCycle .event-media{
-  aspect-ratio:auto!important;
+  aspect-ratio:auto;
   height:auto!important;
   min-height:0!important;
   overflow:visible!important;
@@ -2070,7 +1924,7 @@ html[class$="-mode"] .home-panel.home-recent{
   width:100%!important;
   height:auto!important;
   max-height:none!important;
-  object-fit:contain!important;
+  object-fit:contain;
 }
 
 /* History: Honours Board tab */
@@ -2079,11 +1933,11 @@ html[class$="-mode"] .home-panel.home-recent{
 
 /* Honours Board: wide two-board navigator and polished dark-oak finish */
 .honours-carousel-bar{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;margin:0 0 15px}.honours-nav{min-height:40px;padding:7px 14px;border:1px solid color-mix(in srgb,var(--navy) 24%,transparent);border-radius:12px;background:var(--card);color:var(--navy);font:inherit;font-weight:800;box-shadow:0 3px 10px rgba(8,42,87,.08)}.honours-nav:hover:not(:disabled),.honours-nav:focus-visible{background:var(--navy);color:var(--yel)}.honours-nav:disabled{opacity:.38;cursor:not-allowed}.honours-position{text-align:center;color:var(--mut);font-weight:800;font-variant-numeric:tabular-nums}.honours-board-window{overflow:hidden;padding:3px 3px 20px}.honours-board-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(22px,3vw,42px)}
-.honours-board-pair .honours-board{position:relative;min-width:0;min-height:535px;padding:34px 32px 38px;border:12px solid #1f0d05;border-radius:8px;background-color:#3b1a0b;background-image:linear-gradient(100deg,rgba(255,255,255,.075),transparent 12%,rgba(0,0,0,.16) 28%,rgba(255,255,255,.035) 42%,rgba(0,0,0,.2) 63%,rgba(255,255,255,.04) 78%,rgba(0,0,0,.16)),repeating-linear-gradient(2deg,transparent 0 9px,rgba(112,56,21,.28) 10px,rgba(24,8,2,.23) 11px,transparent 13px 25px),linear-gradient(105deg,#2a1006,#5a2e13 19%,#331407 37%,#693719 54%,#2a1006 72%,#50260f 88%,#241006);box-shadow:inset 0 0 0 2px #77411e,inset 0 0 0 5px rgba(8,3,1,.55),inset 0 0 38px rgba(0,0,0,.77),0 13px 30px rgba(0,0,0,.27)}.honours-board-pair .honours-board::before{content:"";position:absolute;inset:10px;border:1px solid rgba(240,196,79,.36);box-shadow:inset 0 0 14px rgba(255,214,108,.07);pointer-events:none}.honours-board-pair .honours-board::after{content:"";position:absolute;inset:0;border-radius:5px;background:linear-gradient(118deg,rgba(255,255,255,.11),transparent 16%,transparent 67%,rgba(255,255,255,.035) 78%,transparent);mix-blend-mode:screen;pointer-events:none}.honours-board-pair .honours-board h2{font-size:clamp(1.65rem,2.4vw,2.2rem);color:#ffe58a;text-shadow:0 1px 0 #fff4b2,0 2px 0 #9b701d,0 3px 3px #160803}.honours-board-pair .honours-board-head,.honours-board-pair .honours-board li{grid-template-columns:72px 72px minmax(0,1fr);gap:13px}.honours-board-pair .honours-board li{font-size:1.03rem;padding:12px 8px}.honours-board-pair .honours-board li span,.honours-board-pair .honours-board li strong{text-shadow:0 1px 0 rgba(255,244,170,.38),0 2px 2px #160803}.honours-board-pair .honours-board li strong{color:#f6d879}.honours-empty{position:relative;margin:44px 0 0;text-align:center;color:#debE5d;font:italic 1rem Georgia,"Times New Roman",serif}
-@media(max-width:760px){.honours-carousel-bar{grid-template-columns:1fr auto 1fr}.honours-nav{min-height:44px;padding:8px 10px}.honours-board-pair{grid-template-columns:1fr}.honours-board-pair .honours-board{min-height:420px;padding:28px 20px 30px}.honours-board-pair .honours-board-head,.honours-board-pair .honours-board li{grid-template-columns:56px 56px minmax(0,1fr);gap:8px}}
+.honours-board-pair .honours-board{position:relative;min-width:0;min-height:535px;padding:34px 32px 38px;border:12px solid #1f0d05;border-radius:8px;background-color:#3b1a0b;background-image:linear-gradient(100deg,rgba(255,255,255,.075),transparent 12%,rgba(0,0,0,.16) 28%,rgba(255,255,255,.035) 42%,rgba(0,0,0,.2) 63%,rgba(255,255,255,.04) 78%,rgba(0,0,0,.16)),repeating-linear-gradient(2deg,transparent 0 9px,rgba(112,56,21,.28) 10px,rgba(24,8,2,.23) 11px,transparent 13px 25px),linear-gradient(105deg,#2a1006,#5a2e13 19%,#331407 37%,#693719 54%,#2a1006 72%,#50260f 88%,#241006);box-shadow:inset 0 0 0 2px #77411e,inset 0 0 0 5px rgba(8,3,1,.55),inset 0 0 38px rgba(0,0,0,.77),0 13px 30px rgba(0,0,0,.27)}.honours-board-pair .honours-board::before{content:"";position:absolute;inset:10px;border:1px solid rgba(240,196,79,.36);box-shadow:inset 0 0 14px rgba(255,214,108,.07);pointer-events:none}.honours-board-pair .honours-board::after{content:"";position:absolute;inset:0;border-radius:5px;background:linear-gradient(118deg,rgba(255,255,255,.11),transparent 16%,transparent 67%,rgba(255,255,255,.035) 78%,transparent);mix-blend-mode:screen;pointer-events:none}.honours-board-pair .honours-board h2{font-size:clamp(1.65rem,2.4vw,2.2rem);color:#ffe58a;text-shadow:0 1px 0 #fff4b2,0 2px 0 #9b701d,0 3px 3px #160803}.honours-board-pair .honours-board-head,.honours-board-pair .honours-board li{grid-template-columns:58px 58px minmax(0,1fr);gap:13px}.honours-board-pair .honours-board li{font-size:1.03rem;padding:12px 8px}.honours-board-pair .honours-board li span,.honours-board-pair .honours-board li strong{text-shadow:0 1px 0 rgba(255,244,170,.38),0 2px 2px #160803}.honours-board-pair .honours-board li strong{color:#f6d879}.honours-empty{position:relative;margin:44px 0 0;text-align:center;color:#debE5d;font:italic 1rem Georgia,"Times New Roman",serif}
+@media(max-width:760px){.honours-carousel-bar{grid-template-columns:1fr auto 1fr}.honours-nav{min-height:44px;padding:8px 10px}.honours-board-pair{grid-template-columns:1fr}.honours-board-pair .honours-board{min-height:420px;padding:28px 20px 30px}.honours-board-pair .honours-board-head,.honours-board-pair .honours-board li{grid-template-columns:52px 46px minmax(0,1fr);gap:8px}}
 /* Batting/Bowling honours use Year, Performance, Name rather than From/To/Name. */
-.honours-board-pair .honours-performance .honours-board-head,.honours-board-pair .honours-performance li{grid-template-columns:64px 118px minmax(0,1fr)}
-@media(max-width:760px){.honours-board-pair .honours-performance .honours-board-head,.honours-board-pair .honours-performance li{grid-template-columns:52px 100px minmax(0,1fr)}}
+.honours-board-pair .honours-performance .honours-board-head,.honours-board-pair .honours-performance li{grid-template-columns:56px 105px minmax(0,1fr)}
+@media(max-width:760px){.honours-board-pair .honours-performance .honours-board-head,.honours-board-pair .honours-performance li{grid-template-columns:46px 86px minmax(0,1fr)}}
 
 /* Mobile History simplification: keep selected text with its visual and avoid nested scroll regions. */
 .history-selected-caption{display:none}
@@ -2103,10 +1957,10 @@ html[class$="-mode"] .home-panel.home-recent{
 .honours-board-pair .honours-board li>span:first-child{font-variant-numeric:tabular-nums;white-space:nowrap}
 .honours-board-pair .honours-board .honours-name{display:block;color:inherit;text-shadow:inherit}
 .honours-board-pair .honours-board .honours-title{display:block;margin-top:2px;color:#dfbf62;font:italic .84em/1.2 Georgia,"Times New Roman",serif;text-shadow:0 1px 0 rgba(255,244,170,.25),0 2px 2px #160803}
-@media(max-width:760px){.honours-board-pair .honours-board-head,.honours-board-pair .honours-board li{grid-template-columns:62px 52px minmax(0,1fr)}}
+@media(max-width:760px){.honours-board-pair .honours-board-head,.honours-board-pair .honours-board li{grid-template-columns:52px 46px minmax(0,1fr)}}
 
 /* Bowling honours: best of each year, with + to reveal the rest of that year. */
-.honours-board-pair .honours-grouped .honours-board-head,.honours-board-pair .honours-grouped li{grid-template-columns:64px 118px minmax(0,1fr) 34px}
+.honours-board-pair .honours-grouped .honours-board-head,.honours-board-pair .honours-grouped li{grid-template-columns:56px 105px minmax(0,1fr) 34px}
 .honours-board li[hidden]{display:none}
 .honours-board-pair .honours-grouped li.honours-extra{background:rgba(0,0,0,.22);padding-top:8px;padding-bottom:8px;font-size:.95rem}
 .honours-board-pair .honours-grouped li.honours-extra strong{color:#e8cb7a;font-weight:600}
@@ -2120,19 +1974,19 @@ html[class$="-mode"] .home-panel.home-recent{
 .honours-more:hover,.honours-tools button:hover{background:rgba(246,211,106,.22)}
 .honours-more:focus-visible,.honours-tools button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .honours-count{position:relative;margin:0 0 12px;color:#d9b955;font:italic .82rem/1.35 Georgia,"Times New Roman",serif}
-@media(max-width:760px){.honours-board-pair .honours-grouped .honours-board-head,.honours-board-pair .honours-grouped li{grid-template-columns:52px 96px minmax(0,1fr) 40px}.honours-more{width:36px;height:36px}.honours-tools button{min-height:40px}}
+@media(max-width:760px){.honours-board-pair .honours-grouped .honours-board-head,.honours-board-pair .honours-grouped li{grid-template-columns:46px 86px minmax(0,1fr) 40px}.honours-more{width:36px;height:36px}.honours-tools button{min-height:40px}}
 
 /* Club History mobile: show only the currently selected description. */
 @media(max-width:760px){
-  #clubHistoryPanel .history-timeline{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;padding:8px}
-  #clubHistoryPanel .history-year{display:none!important;margin:0!important}
+  #clubHistoryPanel .history-timeline{height:auto;min-height:0;max-height:none;overflow:visible;padding:8px}
+  #clubHistoryPanel .history-year{display:none!important;margin:0}
   #clubHistoryPanel .history-year.is-active{display:block!important}
-  .history-toolbar-controls{grid-template-columns:auto minmax(54px,1fr) auto!important}
-  .history-toolbar-prev,.history-toolbar-next{width:auto!important;min-width:68px}
+  .history-toolbar-controls{grid-template-columns:auto minmax(54px,1fr) auto}
+  .history-toolbar-prev,.history-toolbar-next{width:auto;min-width:68px}
   .history-toolbar-position{min-width:0}
 }
 
 /* Seasonal preview trigger: pink Home hero object. */
-.hero-ball-grass-pink{pointer-events:auto;cursor:pointer}
 .seasonal-hero-objects .seasonal-left{pointer-events:auto;cursor:pointer;border:0;padding:0;background-color:transparent}
 .hero-ball-grass-pink:focus-visible,.seasonal-hero-objects .seasonal-left:focus-visible{outline:3px solid var(--yel);outline-offset:3px;border-radius:12px}
+.history-external-link{margin-top:10px;text-align:center}.history-external-link:empty{display:none}.history-external-link .history-entry-link{margin-top:0;text-decoration:none}@media(max-width:760px){.history-external-link{display:none}}

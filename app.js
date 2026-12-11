@@ -79,10 +79,21 @@ const pages={home,aboutUs,history:historyPage,members,teams,join,fundraising,adm
 const routeCleanups=[];
 const registerRouteCleanup=fn=>routeCleanups.push(fn);
 function cleanupRoute(){while(routeCleanups.length){try{routeCleanups.pop()()}catch(error){console.error('Route cleanup failed',error)}}}
-let cur=location.hash.slice(1)||'home';
+/* Clean URLs: every page lives at <site folder>/<name>/ (home is the folder itself), e.g. /history/. The site folder is worked out from where app.js was loaded, so the site also works from a sub-folder. Old hash links such as /#history still work and are upgraded to the clean form. Opened straight from disk (file://), browsers cannot show a different address per page, so the address stays on index.html (no #) while Back/Forward still work. */
+const SITE_ORIGIN='https://penshurstparkcc.com';
+const HASH_MODE=location.protocol==='file:';
+const BASE=(()=>{try{const src=document.currentScript&&document.currentScript.src;if(src)return new URL('.',src).pathname}catch(e){}return '/'})();
+const ROUTE_LOOKUP=Object.fromEntries(Object.keys(pages).map(k=>[k.toLowerCase(),k]));
+const urlFor=k=>HASH_MODE?'#'+k:(k==='home'?BASE:`${BASE}${k}/`);
+const legacyHashKey=()=>ROUTE_LOOKUP[location.hash.slice(1).toLowerCase()]||null;
+function segOf(path){const rest=path.startsWith(BASE)?path.slice(BASE.length):path.replace(/^\/+/,'');const seg=rest.replace(/\/+$/,'').split('/')[0];return seg==='index.html'?'':seg}
+function keyFromPath(path){const seg=segOf(path);return seg?(ROUTE_LOOKUP[seg.toLowerCase()]||null):'home'}
+function currentKey(){if(HASH_MODE){const st=history.state&&history.state.page;return legacyHashKey()||(st&&ROUTE_LOOKUP[String(st).toLowerCase()])||'home'}return (segOf(location.pathname)===''&&legacyHashKey())||keyFromPath(location.pathname)||'home'}
+let cur=currentKey();
+function syncUrl(){if(HASH_MODE){if(legacyHashKey()){try{history.replaceState({page:cur},'',location.pathname+location.search)}catch(e){}}return}const legacy=legacyHashKey();if(location.pathname!==urlFor(cur)||legacy){try{history.replaceState(null,'',urlFor(cur)+location.search+(legacy?'':location.hash))}catch(e){}}}
 function nav(){const p=cur;
  const labels={home:'Home',aboutUs:'About us',history:'History',members:'Members area',teams:'Our teams',join:'Join us',fundraising:'Fundraising',admin:'Site updates'};
- const a=k=>`<a href="#${k}" class="${k==p?'on':''}" ${k==p?'aria-current="page"':''}>${labels[k]}</a>`;const links=['home','aboutUs','history','members','teams','join'].map(a);
+ const a=k=>`<a href="${urlFor(k)}" class="${k==p?'on':''}" ${k==p?'aria-current="page"':''}>${labels[k]}</a>`;const links=['home','aboutUs','history','members','teams','join'].map(a);
  links.push(isPH(CFG.booking)?'<span class="navsoon" aria-disabled="true" title="Book a Net - coming soon">Book a Net - coming soon</span>':`<a href="${safeHref(CFG.booking)}" target="_blank" rel="noopener noreferrer">Bookings ↗</a>`,a('fundraising'));
  $('#nav').innerHTML=links.join('')}
 let initialRoute=true;
@@ -98,6 +109,7 @@ function route(){
  pages[k]();
  enhancePageMedia();
  document.title=`${({home:'Home',aboutUs:'About us',members:'Members area',teams:'Our teams',join:'Join us',admin:'Site updates'})[k]||k[0].toUpperCase()+k.slice(1)} | Penshurst Park Cricket Club`;
+ if(!HASH_MODE&&location.origin===SITE_ORIGIN){const pageUrl=SITE_ORIGIN+urlFor(k);document.querySelector('link[rel="canonical"]')?.setAttribute('href',pageUrl);document.querySelector('meta[property="og:url"]')?.setAttribute('content',pageUrl)}
  window.scrollTo(0,0);
  if(!initialRoute&&k!=='home'){
   const heading=document.querySelector('#app h1');
@@ -114,16 +126,27 @@ const mobileMenuQuery=window.matchMedia('(max-width:760px)');
 function resetMenuForViewport(){if(!mobileMenuQuery.matches)closeMenu()}
 if(mobileMenuQuery.addEventListener)mobileMenuQuery.addEventListener('change',resetMenuForViewport);else mobileMenuQuery.addListener(resetMenuForViewport);
 
-addEventListener('hashchange',()=>{const next=location.hash.slice(1)||'home';if(!pages[next])return;cur=next;closeMenu();route()});
-/* Navigation is driven by the hashchange listener above, so the address bar and Back/Forward work natively. This handler only closes the mobile menu and re-renders when the visitor clicks the link for the page they are already on. */
-document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;const target=a.getAttribute('href').slice(1)||'home';if(!pages[target])return;closeMenu();if(target===cur){e.preventDefault();route()}});
+function goTo(key){const was=cur;cur=key;closeMenu();const url=urlFor(key);if(HASH_MODE){if(key!==was){try{history.pushState({page:key},'',location.pathname+location.search)}catch(e){}}}else if(location.pathname!==url||location.hash){try{history.pushState(null,'',url)}catch(e){}}route()}
+/* Links to site pages are handled here so the page changes without a reload and the address bar shows the clean URL. Modified clicks (new tab, etc.) and external links are left to the browser. */
+document.addEventListener('click',e=>{
+ const a=e.target.closest&&e.target.closest('a[href]');if(!a||e.defaultPrevented)return;
+ if(a.classList.contains('skip-link')){e.preventDefault();$('#app').focus();return}
+ if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||(a.target&&a.target!=='_self')||a.hasAttribute('download'))return;
+ if(HASH_MODE){const href=a.getAttribute('href')||'';const key=href.startsWith('#')?ROUTE_LOOKUP[href.slice(1).toLowerCase()]:null;if(key){e.preventDefault();goTo(key)}return}
+ let u;try{u=new URL(a.href,location.href)}catch(x){return}
+ if(u.origin!==location.origin||u.hash)return;
+ const key=keyFromPath(u.pathname);if(!key)return;
+ e.preventDefault();goTo(key)});
+/* Back/Forward (and old #page links) re-render only when the page actually changes. */
+function syncFromLocation(){if(HASH_MODE&&location.hash&&!legacyHashKey())return;const key=currentKey();const changed=key!==cur;cur=key;syncUrl();closeMenu();if(changed)route()}
+addEventListener('popstate',syncFromLocation);addEventListener('hashchange',syncFromLocation);
 function evLine(e){const photo=e.photo?`<div class="event-media"><img src="${safeAsset(e.photo)}" loading="lazy" decoding="async" alt="${esc(e.title)} event poster"></div>`:'';const linkedPhoto=e.url&&photo?`<a class="event-media-link" href="${safeHref(e.url,['https:','mailto:'])}" target="_blank" rel="noopener noreferrer" title="Open ${esc(e.title)} link">${photo}</a>`:photo;return `<div class="card">${linkedPhoto}<b>${esc(e.title)}</b><br><span class="mut">${fmt(e.date)} ${e.time||''}</span>${e.detail?`<br>${esc(e.detail)}`:''}${e.url?`<br><a class="btn" href="${safeHref(e.url,['https:','mailto:'])}" target="_blank" rel="noopener noreferrer" title="${esc(e.action||'Open event link')}">${esc(e.action||'Buy raffle tickets')} ↗</a>`:''}</div>`}
 function home(){const homeTeams=homeTeamSelection();const recentCutoff=recentEventCutoff();const recent=S.ev.filter(e=>e.date<today&&e.date>=recentCutoff).sort((a,b)=>b.date.localeCompare(a.date));
  const upcoming=S.ev.filter(e=>e.date>=today).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,7);
  $('#app').innerHTML=`<section class="hero"><div class="txt"><div class="hero-heading"><h1 class="hero-title" style="user-select:none;-webkit-user-select:none">Welcome to Penshurst Park Cricket Club</h1></div><div class="hero-marks"><img src="media/club/club-crest.webp" alt="" width="70" class="hero-logo"></div><img class="hero-ball-grass" src="media/club/red-cricket-ball-grass.webp" alt="Red cricket ball resting on short-cut grass"><img class="hero-ball-grass hero-ball-grass-pink" src="media/club/pink-cricket-ball-grass.webp" alt="Pink cricket ball resting on short-cut grass"></div></section>
  <div class="grid home-grid"><aside class="home-panel home-recent"><h2>Recent events</h2><div id="recentEventCycle"></div></aside>
  <section class="home-panel home-about"><p>One of England’s oldest cricket venues, Penshurst Park has hosted cricket since the early 18th century, with its first recorded match played here in 1724. More than 300 years later, cricket continues in the historic surroundings of Penshurst Place.</p><p>Today, Penshurst Park is a thriving village club with men’s, women’s and junior cricket for a wide range of ages and abilities. Our women’s section has grown from softball cricket to become 2026 Kent Women’s Cricket League Championship winners, while our expanding junior section is helping introduce a new generation to the game.</p>
- <details class="teams-group home-teams-group"><summary><span>Our teams</span></summary><div class="home-teams-content"><p class="team-season-label">${esc(homeTeams.season)} season</p><div id="teamGallery"></div><p class="home-team-action"><a class="btn y" href="#teams">View all our teams</a></p></div></details>
+ <details class="teams-group home-teams-group"><summary><span>Our teams</span></summary><div class="home-teams-content"><p class="team-season-label">${esc(homeTeams.season)} season</p><div id="teamGallery"></div><p class="home-team-action"><a class="btn y" href="/teams/">View all our teams</a></p></div></details>
  
 </section>
  <aside class="home-panel home-upcoming"><h2>Upcoming events</h2><div id="upcomingEventCycle"></div></aside></div>`;initEventCycle('#recentEventCycle',recent,true);initEventCycle('#upcomingEventCycle',upcoming,false);requestAnimationFrame(refreshSeasonalHomeVisuals);const homeTeamsGroup=$('.home-teams-group');let homeTeamsReady=false;homeTeamsGroup?.addEventListener('toggle',()=>{if(homeTeamsGroup.open&&!homeTeamsReady){homeTeamsReady=true;initTeamGallery(homeTeams.photos)}})}
@@ -400,7 +423,7 @@ const SOCIAL_ICONS={
 };
 $('#soc').innerHTML=CFG.social.map(s=>{const name=s[0],url=s[1],icon=SOCIAL_ICONS[name]||esc(name);return externalLink(url,`${icon}<span class="sr-only">${esc(name)}</span>`,{className:'btn social-btn',title:`Open ${name}`,ariaLabel:`Open ${name} (opens in a new tab)`,rawLabel:true})}).join('');
 if(CFG.sponsors.length){$('#sponsorList').innerHTML=CFG.sponsors.map(x=>`<li><a href="${safeHref(x[1],['https:','mailto:'])}" target="_blank" rel="noopener noreferrer">${x[2]?`<img src="${safeAsset(x[2])}" loading="lazy" decoding="async" alt="${esc(x[0])}">`:esc(x[0])}</a></li>`).join('');$('#sponsors').hidden=false}
-route();
+syncUrl();{const brand=document.querySelector('a.brand');if(brand)brand.setAttribute('href',urlFor('home'))}route();
 
 // Discourage casual saving of club photographs while leaving logos/posters unaffected.
 document.addEventListener('contextmenu',e=>{

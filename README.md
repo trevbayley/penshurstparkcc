@@ -8,6 +8,7 @@ Static website for Penshurst Park Cricket Club.
 - `app.js` - page logic, navigation and seasonal themes.
 - `styles.css` - site styling and responsive presentation.
 - `robots.txt`, `sitemap.xml` - search engine files.
+- `scripts/` - `stamp-version.js` (cache-busting), `build-pages.js` (clean-URL page files), `dev-server.js` / `dev-server.py` (local preview).
 - `media/` - club, team, history, event, sponsor, poster and seasonal images.
 
 ## Updating the site
@@ -16,6 +17,13 @@ Regular content is maintained in `data.js`. Key sections include `CFG`, `CLUB_DA
 Cache-busting is automatic. The `?v=` values on `styles.css`, `data.js` and `app.js` in `index.html` are stamped with a hash of each file when the site is deployed (`.github/workflows/deploy.yml`), so there is nothing to edit by hand. To stamp them locally, for example when previewing, run `node scripts/stamp-version.js`.
 
 Publishing: pushing to `main` deploys the site through GitHub Actions. This needs Settings > Pages > Source set to "GitHub Actions" (one-time).
+
+## Page addresses
+Pages use clean addresses without a `#`: `/history/`, `/teams/`, `/aboutUs/` and so on (home is `/`). Old links such as `/#history` still work and are converted automatically. Because this is a single-page site, the deploy step (`scripts/build-pages.js`) creates a small folder for each page listed in `const pages={...}` in `app.js`, plus `404.html`. If you add a page, add it to that list and to `sitemap.xml`; nothing else is needed.
+
+To preview locally with these addresses, run `py scripts/dev-server.py` (Windows with Python) or `node scripts/dev-server.js` (with Node), then open http://localhost:8080/. The usual `python -m http.server` cannot serve `/history/` after a reload.
+
+The site works from any folder, including a test sub-folder (for example `/test/history/`), because links are worked out from where `app.js` is loaded. If `index.html` is opened straight from disk (double-click, a `file:///` address), browsers cannot show a different address per page, so the address stays on `index.html` (no `#`) while the pages, Back and Forward still work; reloading returns to the home page. For real page addresses, preview through `dev-server`. On a plain static server without the deploy step, in-site clicks work but reloading `/history/` shows "not found".
 
 ## Images
 Keep media filenames and code references synchronised. WebP is the standard site image format. Historical photographs should be preserved rather than reconstructed: retain original people, faces, clothing, objects, lettering, names, frames and genuine historical detail.

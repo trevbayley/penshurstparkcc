@@ -1,7 +1,8 @@
 name: Deploy site
 
-# Publishes the site to GitHub Pages and stamps cache-busting hashes into the
-# deployed copy of index.html. Nothing is committed back to the repository.
+# Publishes the site to GitHub Pages. In the deployed copy it stamps cache-busting
+# hashes into index.html and creates a folder per page so addresses such as /history/
+# work without a # in the URL. Nothing is committed back to the repository.
 #
 # One-time setup: Repository Settings > Pages > Build and deployment > Source:
 # choose "GitHub Actions". The custom domain (penshurstparkcc.com) stays as set.
@@ -37,6 +38,9 @@ jobs:
 
       - name: Stamp cache-busting versions
         run: node scripts/stamp-version.js _site
+
+      - name: Build clean-URL pages (/history/, /teams/ ...)
+        run: node scripts/build-pages.js _site
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

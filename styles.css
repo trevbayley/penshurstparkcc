@@ -1990,3 +1990,12 @@ html[class$="-mode"] .home-panel.home-recent{
 .seasonal-hero-objects .seasonal-left{pointer-events:auto;cursor:pointer;border:0;padding:0;background-color:transparent}
 .hero-ball-grass-pink:focus-visible,.seasonal-hero-objects .seasonal-left:focus-visible{outline:3px solid var(--yel);outline-offset:3px;border-radius:12px}
 .history-external-link{margin-top:10px;text-align:center}.history-external-link:empty{display:none}.history-external-link .history-entry-link{margin-top:0;text-decoration:none}@media(max-width:760px){.history-external-link{display:none}}
+
+/* Honours Board performance columns: narrow Year/Figures so every name fits on one line. */
+.honours-board-pair .honours-performance .honours-board-head,.honours-board-pair .honours-performance li{grid-template-columns:48px 64px minmax(0,1fr);gap:10px}
+.honours-board-pair .honours-grouped .honours-board-head,.honours-board-pair .honours-grouped li{grid-template-columns:48px 64px minmax(0,1fr) 34px;gap:10px}
+.honours-board-pair .honours-performance{container-type:inline-size}
+.honours-board-pair .honours-performance li>strong{white-space:nowrap;font-size:clamp(9px,calc((100cqw - 180px)/12),16px);letter-spacing:-.01em}
+.honours-board-pair .honours-performance li>span:nth-child(2){white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:760px){.honours-board-pair .honours-performance .honours-board-head,.honours-board-pair .honours-performance li{grid-template-columns:44px 58px minmax(0,1fr);gap:8px}.honours-board-pair .honours-grouped .honours-board-head,.honours-board-pair .honours-grouped li{grid-template-columns:44px 58px minmax(0,1fr) 40px;gap:8px}.honours-board-pair .honours-performance li>strong{font-size:clamp(8.5px,calc((100cqw - 170px)/12),15px)}}
+@media(min-width:761px) and (max-width:1050px){.honours-board-pair .honours-performance{padding-left:20px;padding-right:20px}.honours-board-pair .honours-performance .honours-board-head,.honours-board-pair .honours-performance li{column-gap:6px}}

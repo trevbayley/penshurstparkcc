@@ -1990,3 +1990,7 @@ html[class$="-mode"] .home-panel.home-recent{
 .honours-board-pair .honours-performance li>span:nth-child(2){white-space:nowrap;font-variant-numeric:tabular-nums}
 @media(max-width:760px){.honours-board-pair .honours-performance .honours-board-head,.honours-board-pair .honours-performance li{grid-template-columns:44px 58px minmax(0,1fr);gap:8px}.honours-board-pair .honours-grouped .honours-board-head,.honours-board-pair .honours-grouped li{grid-template-columns:44px 58px minmax(0,1fr) 40px;gap:8px}.honours-board-pair .honours-performance li>strong{font-size:clamp(8.5px,calc((100cqw - 170px)/12),15px)}}
 @media(min-width:761px) and (max-width:1050px){.honours-board-pair .honours-performance{padding-left:20px;padding-right:20px}.honours-board-pair .honours-performance .honours-board-head,.honours-board-pair .honours-performance li{column-gap:6px}}
+
+/* Honours Board counter ("1-2 of 5"): sits on a card so it stays readable on every seasonal background. */
+.honours-position{justify-self:center;padding:7px 16px;border:1px solid color-mix(in srgb,var(--navy) 24%,transparent);border-radius:999px;background:var(--card);color:var(--navy);box-shadow:0 3px 10px rgba(8,42,87,.08)}
+@media(prefers-color-scheme:dark){.honours-position{color:var(--yel)}}

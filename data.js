@@ -12,7 +12,7 @@ const CFG={w3w:'https://what3words.com/crisp.dates.daily',
  /* Team photos: set currentSeason once each year. Home shows that season, or the latest available season as a fallback. */
  currentSeason:2026,
  teamPhotos:[
-    {image:'media/teams/2021-saturday-2nd-xi.webp',caption:'2021 Saturday 2nd XI finish 2nd and are promoted to Division 5',season:2021},  
+    {image:'media/teams/2021-saturday-2nd-xi.webp',caption:'2021 Saturday 2nd XI win Division 6 and are promoted to Division 5',season:2021},  
     {image:'media/teams/2026-saturday-1st-xi.webp',caption:'Saturday 1st XI 2026',season:2026},  
   {image:'media/teams/2026-ladies-softball-team.webp',caption:'Ladies softball team 2026',season:2026},
   {image:'media/teams/2026-ladies-1st-xi.webp',caption:'Ladies 1st XI 2026',season:2026},

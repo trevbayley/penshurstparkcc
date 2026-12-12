@@ -18,7 +18,7 @@
   const today=new Date(date.getFullYear(),date.getMonth(),date.getDate());
   return today>=goodFriday&&today<=easterMonday;
  }
- const automatic=((m===12&&d>=20)||(m===1&&d<=1))?'christmas':(isEnglandWalesEasterWeekend(now)?'easter':(((m===10&&d===31)||(m===11&&d<=5))?'halloween':'normal'));
+ const automatic=((m===12&&d>=12)||(m===1&&d<=1))?'christmas':(isEnglandWalesEasterWeekend(now)?'easter':(((m===10&&d===31)||(m===11&&d<=5))?'halloween':'normal'));
  let current=automatic;
  const PREVIEW_KEY='ppcc-season-preview-v2';
  /* Only a deliberate preview (tapping the hotspot) is remembered, and only for this browser session. The automatic date-based season is never stored. The old localStorage key is cleared because earlier versions saved the automatic season there and left visitors stuck in it. */

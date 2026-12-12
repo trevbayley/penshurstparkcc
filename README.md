@@ -19,7 +19,7 @@ Cache-busting is automatic. The `?v=` values on `styles.css`, `data.js` and `app
 Publishing: pushing to `main` deploys the site through GitHub Actions. This needs Settings > Pages > Source set to "GitHub Actions" (one-time).
 
 ## Page addresses
-Pages use clean addresses without a `#`: `/history/`, `/teams/`, `/aboutUs/` and so on (home is `/`). Old links such as `/#history` still work and are converted automatically. Because this is a single-page site, the deploy step (`scripts/build-pages.js`) creates a small folder for each page listed in `const pages={...}` in `app.js`, plus `404.html`. If you add a page, add it to that list and to `sitemap.xml`; nothing else is needed.
+Pages use clean addresses without a `#`: `/history/`, `/teams/`, `/aboutus/` and so on (home is `/`). Old links such as `/#history` still work and are converted automatically. Because this is a single-page site, the deploy step (`scripts/build-pages.js`) creates a small folder for each page listed in `const pages={...}` in `app.js`, plus `404.html`. If you add a page, add it to that list and to `sitemap.xml`; nothing else is needed.
 
 To preview locally with these addresses, run `py scripts/dev-server.py` (Windows with Python) or `node scripts/dev-server.js` (with Node), then open http://localhost:8080/. The usual `python -m http.server` cannot serve `/history/` after a reload.
 

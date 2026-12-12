@@ -69,6 +69,7 @@ const safeAsset=value=>{
   return esc(url.href);
  }catch{return ''}
 };
+const fmtLong=d=>new Date(d+'T00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
 const fmt=d=>new Date(d+'T00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
 const today=iso(new Date());
 const recentEventCutoff=()=>iso(new Date(Date.now()-30*24*60*60*1000));
@@ -290,7 +291,7 @@ function historyPage(){
   if(!items.length){teamPanel.innerHTML='<p class="mut">Previous-season team photographs will appear here.</p>';return}
   teamPanel.innerHTML=`<section class="history-experience history-rebuilt team-history-rebuilt">
    <div class="history-visual" aria-live="polite">
-    <div class="history-image-frame"><img id="teamHistoryImage" alt=""></div>
+    <div class="history-image-frame"><img id="teamHistoryImage" alt=""></div><div class="history-selected-caption"></div>
    </div>
    <div class="history-timeline-shell">
     <div class="history-timeline team-history-list" role="listbox" tabindex="0" aria-label="Team History photographs">
@@ -303,6 +304,7 @@ function historyPage(){
   const image=teamPanel.querySelector('#teamHistoryImage');
   const imageFrame=image.closest('.history-image-frame'),caption=teamPanel.querySelector('.history-selected-caption');
   function renderImage(item,currentIndex,stopAuto){
+   caption.innerHTML=`<strong>${esc(item.season)} season</strong><span>${esc(item.caption)}</span>`;
    const src=safeAsset(item.image);
    imageFrame.classList.toggle('is-empty',!src);
    if(!src){imageFrame.innerHTML='<img id="teamHistoryImage" alt="" hidden>';return}
@@ -316,12 +318,16 @@ function historyPage(){
   const cutoff=recentEventCutoff();
   const items=S.ev.filter(event=>event.date<cutoff).sort((a,b)=>b.date.localeCompare(a.date));
   if(!items.length){eventsPanel.innerHTML='<p class="mut">Older events will appear here once they move beyond the Recent Events window.</p>';const controls={length:0,autoAvailable:false,get current(){return 0},select(){},stopAuto(){},startAuto(){},isAutoPlaying(){return false}};historyControls.set(eventsPanel,controls);setHistoryToolbar(controls);return}
-  eventsPanel.innerHTML=`<section class="history-experience history-rebuilt event-history-rebuilt"><div class="history-visual" aria-live="polite"><div class="history-image-frame"></div><div class="history-selected-caption"></div></div><div class="history-timeline-shell"><div class="history-timeline event-history-list" role="listbox" tabindex="0" aria-label="Events history">${items.map((event,i)=>`<button class="history-year event-history-entry" type="button" role="option" aria-selected="${i===0?'true':'false'}" data-event-history-index="${i}"><strong>${esc(fmt(event.date))}</strong><span>${esc(event.title)}</span></button>`).join('')}</div></div></section>`;
-  const list=eventsPanel.querySelector('.event-history-list'),buttons=[...eventsPanel.querySelectorAll('.event-history-entry')],imageFrame=eventsPanel.querySelector('.history-image-frame'),caption=eventsPanel.querySelector('.history-selected-caption');
+  eventsPanel.innerHTML=`<section class="history-experience history-rebuilt event-history-rebuilt"><div class="history-visual" aria-live="polite"><div class="history-image-frame"></div><div class="history-selected-caption"></div><div class="history-external-link"></div></div><div class="history-timeline-shell"><div class="history-timeline event-history-list" role="listbox" tabindex="0" aria-label="Events history">${items.map((event,i)=>`<button class="history-year event-history-entry" type="button" role="option" aria-selected="${i===0?'true':'false'}" data-event-history-index="${i}"><strong>${esc(fmtLong(event.date))}</strong><span>${esc(event.title)}${event.detail?` \u2013 ${esc(event.detail)}`:''}</span></button>`).join('')}</div></div></section>`;
+  const list=eventsPanel.querySelector('.event-history-list'),buttons=[...eventsPanel.querySelectorAll('.event-history-entry')],imageFrame=eventsPanel.querySelector('.history-image-frame'),caption=eventsPanel.querySelector('.history-selected-caption'),external=eventsPanel.querySelector('.history-external-link');
   function renderEvent(event,currentIndex,stopAuto){
+   const link=event.url?safeHref(event.url,['https:','mailto:']):'';
+   external.innerHTML=link?`<a class="history-entry-link btn" href="${link}" target="_blank" rel="noopener noreferrer">${esc(event.action||'Open event link')} \u2197</a>`:'';
+   caption.innerHTML=`<strong>${esc(fmtLong(event.date))}${event.time?` ${esc(event.time)}`:''}</strong><span>${esc(event.title)}${event.detail?` \u2013 ${esc(event.detail)}`:''}</span>`;
    const src=safeAsset(event.photo);imageFrame.classList.toggle('is-empty',!src);
-   if(src){const alt=`${event.title}, ${fmt(event.date)}`;renderHistoryImageViewer(imageFrame,{src,alt,openLabel:`Open larger view of ${event.title}`,onOpen:stopAuto})}else imageFrame.innerHTML=`<div class="card"><h2>${esc(event.title)}</h2><p class="mut">${esc(fmt(event.date))}${event.time?` ${esc(event.time)}`:''}</p>${event.detail?`<p>${esc(event.detail)}</p>`:''}${event.url?`<p><a class="btn" href="${safeHref(event.url,['https:','mailto:'])}" target="_blank" rel="noopener noreferrer">${esc(event.action||'Open event link')} ↗</a></p>`:''}</div>`;
-
+   if(!src){imageFrame.innerHTML='';imageFrame.hidden=true;return}
+   imageFrame.hidden=false;
+   renderHistoryImageViewer(imageFrame,{src,alt:`${event.title}, ${fmtLong(event.date)}`,openLabel:`Open larger view of ${event.title}`,onOpen:stopAuto});
   }
   bindHistoryListNavigation({items,buttons,list,panel:eventsPanel,onSelect:renderEvent});
  }

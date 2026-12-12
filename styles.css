@@ -1947,3 +1947,9 @@ html[class$="-mode"] .home-panel.home-recent{
 /* Honours Board counter ("1-2 of 5"): sits on a card so it stays readable on every seasonal background. */
 .honours-position{justify-self:center;padding:7px 16px;border:1px solid color-mix(in srgb,var(--navy) 24%,transparent);border-radius:999px;background:var(--card);color:var(--navy);box-shadow:0 3px 10px rgba(8,42,87,.08)}
 @media(prefers-color-scheme:dark){.honours-position{color:var(--yel)}}
+
+/* Our teams: team photographs open in the same zoom viewer as History */
+.team-photo-frame{display:block;width:100%;height:100%;min-height:210px;aspect-ratio:4/3;overflow:hidden;background:linear-gradient(135deg,var(--navy),var(--navy-2))}
+.team-photo-frame .history-zoom-image{display:block;width:100%;height:100%;padding:0;border:0;cursor:zoom-in;background:transparent}
+.team-photo-frame .history-zoom-image img{display:block;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
+@media(max-width:600px){.team-photo-frame{min-height:0;aspect-ratio:16/10}}

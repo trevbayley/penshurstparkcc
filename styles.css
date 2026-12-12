@@ -1974,10 +1974,9 @@ html[class$="-mode"] .home-panel.home-recent{
 .honours-count{position:relative;margin:0 0 12px;color:#d9b955;font:italic .82rem/1.35 Georgia,"Times New Roman",serif}
 @media(max-width:760px){.honours-board-pair .honours-grouped .honours-board-head,.honours-board-pair .honours-grouped li{grid-template-columns:46px 86px minmax(0,1fr) 40px}.honours-more{width:36px;height:36px}.honours-tools button{min-height:40px}}
 
-/* Club, Team and Events History on mobile: show only the currently selected description, in step with its image. */
+/* Club, Team and Events History on mobile: the caption card under the image shows the selected description, so the list is hidden (the arrows step through entries). */
 @media(max-width:760px){
-  .history-rebuilt .history-year{display:none!important;margin:0}
-  .history-rebuilt .history-year.is-active{display:block!important}
+  .history-rebuilt .history-timeline-shell{display:none}
   .history-toolbar-controls{grid-template-columns:auto minmax(54px,1fr) auto}
   .history-toolbar-prev,.history-toolbar-next{width:auto;min-width:68px}
   .history-toolbar-position{min-width:0}

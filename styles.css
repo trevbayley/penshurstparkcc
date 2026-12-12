@@ -272,45 +272,6 @@ textarea:focus-visible {
   opacity: 0;
 }
 
-/* ==========================================================
-   5. TEAM GALLERY
-   ========================================================== */
-.team-gallery {
-  margin: 16px 0;
-}
-.team-gallery-frame {
-  overflow: hidden;
-  border-radius: 10px;
-  background: var(--navy);
-  aspect-ratio: 16/9;
-}
-.team-gallery-empty {
-  min-height: 180px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  color: var(--mut);
-  background: var(--card);
-  border-radius: 10px;
-  text-align: center;
-}
-.team-gallery-name {
-  text-align: center;
-  font: 700 1rem system-ui;
-  margin: 8px 0 4px;
-}
-.team-gallery-frame img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: opacity 0.5s ease;
-}
-.team-gallery-frame img.is-fading {
-  opacity: 0;
-}
-
 button.y,
 .btn.y {
   background: var(--yel);
@@ -579,8 +540,7 @@ nav a.on {
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
 }
 .event-media,
-.poster-card img,
-.team-gallery img {
+.poster-card img {
   border-radius: 14px;
 }
 .event-media {
@@ -1059,10 +1019,6 @@ th {
     transition: none;
   }
 
-  .team-gallery-frame img {
-    transition: none;
-  }
-
   html {
     scroll-behavior: auto;
   }
@@ -1326,8 +1282,6 @@ footer {
 .teams-group>summary:focus-visible{outline:3px solid var(--yel);outline-offset:-3px}
 .teams-count{margin-left:auto;color:var(--mut);font-size:.86rem;font-weight:700}
 .teams-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:0 16px 18px}
-.home-teams-content{padding:0 18px 18px}
-.home-teams-content .team-season-label{margin-top:0}
 .team-directory-card{display:grid;grid-template-columns:minmax(150px,.85fr) minmax(0,1.15fr);min-width:0;border:1px solid var(--line);border-radius:15px;overflow:hidden;background:var(--bg)}
 .team-directory-card>img,.team-photo-placeholder{display:block;width:100%;height:100%;min-height:210px;aspect-ratio:4/3;object-fit:cover;background:linear-gradient(135deg,var(--navy),var(--navy-2))}
 .team-photo-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:18px;color:#fff;text-align:center}
@@ -1377,7 +1331,6 @@ footer {
 @media(prefers-color-scheme:dark){.training-season>summary{color:var(--yel)}}
 
 /* Home page: small usability improvements */
-.home-team-action{margin:12px 0 0;text-align:center}
 
 /* History page: toolbar, tabs, rebuilt timelines and team archive */
 .history-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:-8px 0 12px;padding:0 0 2px;border-bottom:2px solid color-mix(in srgb,var(--navy) 22%,transparent)}
@@ -1994,3 +1947,9 @@ html[class$="-mode"] .home-panel.home-recent{
 /* Honours Board counter ("1-2 of 5"): sits on a card so it stays readable on every seasonal background. */
 .honours-position{justify-self:center;padding:7px 16px;border:1px solid color-mix(in srgb,var(--navy) 24%,transparent);border-radius:999px;background:var(--card);color:var(--navy);box-shadow:0 3px 10px rgba(8,42,87,.08)}
 @media(prefers-color-scheme:dark){.honours-position{color:var(--yel)}}
+
+/* Our teams: team photographs open in the same zoom viewer as History */
+.team-photo-frame{display:block;width:100%;height:100%;min-height:210px;aspect-ratio:4/3;overflow:hidden;background:linear-gradient(135deg,var(--navy),var(--navy-2))}
+.team-photo-frame .history-zoom-image{display:block;width:100%;height:100%;padding:0;border:0;cursor:zoom-in;background:transparent}
+.team-photo-frame .history-zoom-image img{display:block;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
+@media(max-width:600px){.team-photo-frame{min-height:0;aspect-ratio:16/10}}

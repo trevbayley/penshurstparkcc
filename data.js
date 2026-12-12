@@ -70,6 +70,7 @@ history:[
   ['1996','Club begins unbroken spell in the top division of the Kent County Village League.','media/history/1996-kent-county-village-league.webp'],
   ['2012–2014','The Senior 1st XI won three consecutive league titles between 2012 and 2014.','media/history/2012-2014-kent-county-village-league-winners.webp'],
   ['2019','Singapore CC touring side v Penshurst Park. Ladies and junior cricket (re)introduced; junior section grows from 32 to c. 90.','media/history/2019.webp'],
+  ['2021','Penshurst Park CC 2nd XI won Division 6 of the Kent County Village League in 2021.','media/history/2021-kent-county-village-league-div6-winners.webp'],
   ['2022','Jake Cheesman received the Kent Cricket Innovators Award.','media/history/2022-kent-cricket-innovators-award.webp'],
   ['2023',"The women’s softball team won its third consecutive Kent Women’s Softball League title, with Penshurst Park hosting Finals Day.",'media/teams/2023-ladies-softball-three-time-winners.webp'],
   ['2023 | Division 2 runners-up','Penshurst Park CC finished as runners-up in Division 2 of the Kent County Village League in 2023.','media/history/2023-kent-county-village-league-div2-runners-up.webp'],

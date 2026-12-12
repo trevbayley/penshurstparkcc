@@ -987,8 +987,6 @@ th {
   right: auto;
   left: clamp(12px, 3vw, 36px);
   transform: none;
-  pointer-events:auto;
-  cursor:pointer;
 }
 @media (max-width: 760px) {
   .hero {

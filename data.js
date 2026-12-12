@@ -68,7 +68,7 @@ history:[
   ['1984','Penshurst CC and Linton Park CC, September 1984.','media/history/1984-penshurst-linton-park.webp'],
   ['1992',"Celebrity cricket match in aid of the Royal Marsdens Children's Cancer Fund. Batsman Roger Daltry. Bowler Bill Wyman. 16th August 1992",'media/history/1992-celebrity-cricket-royal-marsden.webp'],
   ['1996','Club begins unbroken spell in the top division of the Kent County Village League.','media/history/1996-kent-county-village-league.webp'],
-  ['2012–2014','The Senior 1st XI won three consecutive league titles between 2012 and 2014.'],
+  ['2012–2014','The Senior 1st XI won three consecutive league titles between 2012 and 2014.','media/history/2012-2014-kent-county-village-league-winners.webp'],
   ['2019','Singapore CC touring side v Penshurst Park. Ladies and junior cricket (re)introduced; junior section grows from 32 to c. 90.','media/history/2019.webp'],
   ['2022','Jake Cheesman received the Kent Cricket Innovators Award.','media/history/2022-kent-cricket-innovators-award.webp'],
   ['2023',"The women’s softball team won its third consecutive Kent Women’s Softball League title, with Penshurst Park hosting Finals Day.",'media/teams/2023-ladies-softball-three-time-winners.webp'],

@@ -1,4 +1,4 @@
-// Seasonal theme controller: invisible header hotspot cycles Normal -> Christmas -> Easter.
+// Seasonal theme controller: tapping the club crest on the home page cycles Normal -> Christmas -> Easter -> Halloween.
 (function initSeasonThemes(){
  const modes=['normal','christmas','easter','halloween'];
  const now=new Date(),m=now.getMonth()+1,d=now.getDate();
@@ -21,7 +21,7 @@
  const automatic=((m===12&&d>=12)||(m===1&&d<=6))?'christmas':(isEnglandWalesEasterWeekend(now)?'easter':(((m===10&&d===31)||(m===11&&d<=5))?'halloween':'normal'));
  let current=automatic;
  const PREVIEW_KEY='ppcc-season-preview-v2';
- /* Only a deliberate preview (tapping the hotspot) is remembered, and only for this browser session. The automatic date-based season is never stored. The old localStorage key is cleared because earlier versions saved the automatic season there and left visitors stuck in it. */
+ /* Only a deliberate preview (tapping the club crest) is remembered, and only for this browser session. The automatic date-based season is never stored. The old localStorage key is cleared because earlier versions saved the automatic season there and left visitors stuck in it. */
  try{localStorage.removeItem('ppcc-season-preview')}catch(e){}
  try{const saved=sessionStorage.getItem(PREVIEW_KEY);if(modes.includes(saved))current=saved}catch(e){}
  function apply(mode,{persist=false}={}){
@@ -524,8 +524,7 @@ function wireSeasonCycleTarget(target){
  target.addEventListener('click',activate);target.addEventListener('keydown',activate);
 }
 function wireSeasonCycleTargets(){
- wireSeasonCycleTarget(document.querySelector('.hero-ball-grass-pink'));
- wireSeasonCycleTarget(document.querySelector('.seasonal-hero-objects .seasonal-left'));
+ wireSeasonCycleTarget(document.querySelector('.hero-logo'));
 }
 function refreshSeasonalHomeVisuals(){
  refreshChristmasVisuals();
@@ -539,7 +538,7 @@ function setupSeasonalHeroObjects(){
  let layer=hero.querySelector('.seasonal-hero-objects');
  const mode=document.documentElement.classList.contains('christmas-mode')?'christmas':document.documentElement.classList.contains('easter-mode')?'easter':document.documentElement.classList.contains('halloween-mode')?'halloween':'normal';
  if(mode==='normal'){if(layer)layer.remove();return}
- if(!layer){layer=document.createElement('div');layer.className='seasonal-hero-objects';layer.innerHTML='<button type="button" class="seasonal-object seasonal-left" aria-label="Next seasonal preview"></button><span class="seasonal-object seasonal-right" aria-hidden="true"></span>';hero.appendChild(layer)}
+ if(!layer){layer=document.createElement('div');layer.className='seasonal-hero-objects';layer.innerHTML='<span class="seasonal-object seasonal-left" aria-hidden="true"></span><span class="seasonal-object seasonal-right" aria-hidden="true"></span>';hero.appendChild(layer)}
  layer.dataset.season=mode;wireSeasonCycleTargets();
 }
 document.addEventListener('DOMContentLoaded',()=>{setSeasonalPanelRoles();refreshSeasonalHomeVisuals()});

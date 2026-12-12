@@ -1986,9 +1986,9 @@ html[class$="-mode"] .home-panel.home-recent{
   .history-toolbar-position{min-width:0}
 }
 
-/* Seasonal preview trigger: pink Home hero object. */
-.seasonal-hero-objects .seasonal-left{pointer-events:auto;cursor:pointer;border:0;padding:0;background-color:transparent}
-.hero-ball-grass-pink:focus-visible,.seasonal-hero-objects .seasonal-left:focus-visible{outline:3px solid var(--yel);outline-offset:3px;border-radius:12px}
+/* Seasonal preview trigger: the club crest on the Home welcome panel. */
+.hero-logo{cursor:pointer}
+.hero-logo:focus-visible{outline:3px solid var(--yel);outline-offset:3px;border-radius:12px}
 .history-external-link{margin-top:10px;text-align:center}.history-external-link:empty{display:none}.history-external-link .history-entry-link{margin-top:0;text-decoration:none}@media(max-width:760px){.history-external-link{display:none}}
 
 /* Honours Board performance columns: narrow Year/Figures so every name fits on one line. */

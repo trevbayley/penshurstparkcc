@@ -9,8 +9,7 @@
 const CFG={w3w:'https://what3words.com/crisp.dates.daily',
  form:'https://forms.cloud.microsoft/r/4ELsii0BbM',
  taster:'https://forms.cloud.microsoft/r/KKpWD1TPC1',camp:'https://forms.cloud.microsoft/r/3DTM6zih0w',
- /* Team photos: set currentSeason once each year. Home shows that season, or the latest available season as a fallback. */
- currentSeason:2026,
+ /* Team photos: Home shows the newest season that has photos. Older seasons appear in Team history automatically. */
  teamPhotos:[
     {image:'media/teams/2021-saturday-2nd-xi.webp',caption:'2021 Saturday 2nd XI win Division 6 and are promoted to Division 5',season:2021},  
     {image:'media/teams/2026-saturday-1st-xi.webp',caption:'Saturday 1st XI 2026',season:2026},  

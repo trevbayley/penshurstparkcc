@@ -74,7 +74,7 @@ const fmt=d=>new Date(d+'T00:00').toLocaleDateString('en-GB',{weekday:'short',da
 const today=iso(new Date());
 const recentEventCutoff=()=>iso(new Date(Date.now()-30*24*60*60*1000));
 const teamSeasons=()=>[...new Set((CFG.teamPhotos||[]).map(x=>Number(x.season)).filter(Number.isFinite))].sort((a,b)=>b-a);
-function homeTeamSelection(){const seasons=teamSeasons();const selected=seasons.includes(Number(CFG.currentSeason))?Number(CFG.currentSeason):(seasons[0]||Number(CFG.currentSeason));return {season:selected,photos:(CFG.teamPhotos||[]).filter(x=>Number(x.season)===selected)}}
+function homeTeamSelection(){const selected=teamSeasons()[0];return {season:selected,photos:(CFG.teamPhotos||[]).filter(x=>Number(x.season)===selected)}}
 const isPH=u=>!u||/^https?:\/\/(?:www\.)?example\.com(?:\/|$)/i.test(u);
 const pages={home,aboutus,history:historyPage,members,teams,joinus,fundraising,admin};
 const routeCleanups=[];
@@ -148,7 +148,7 @@ function home(){const homeTeams=homeTeamSelection();const recentCutoff=recentEve
  $('#app').innerHTML=`<section class="hero"><div class="txt"><div class="hero-heading"><h1 class="hero-title">Welcome to Penshurst Park Cricket Club</h1></div><div class="hero-marks"><img src="media/club/club-crest.webp" alt="" width="70" class="hero-logo"></div><img class="hero-ball-grass" src="media/club/red-cricket-ball-grass.webp" alt="Red cricket ball resting on short-cut grass"><img class="hero-ball-grass hero-ball-grass-pink" src="media/club/pink-cricket-ball-grass.webp" alt="Pink cricket ball resting on short-cut grass"></div></section>
  <div class="grid home-grid"><aside class="home-panel home-recent"><h2>Recent events</h2><div id="recentEventCycle"></div></aside>
  <section class="home-panel home-about"><p>One of England’s oldest cricket venues, Penshurst Park has hosted cricket since the early 18th century, with its first recorded match played here in 1724. More than 300 years later, cricket continues in the historic surroundings of Penshurst Place.</p><p>Today, Penshurst Park is a thriving village club with men’s, women’s and junior cricket for a wide range of ages and abilities. Our women’s section has grown from softball cricket to become 2026 Kent Women’s Cricket League Championship winners, while our expanding junior section is helping introduce a new generation to the game.</p>
- <details class="teams-group home-teams-group"><summary><span>Our teams</span></summary><div class="home-teams-content"><p class="team-season-label">${esc(homeTeams.season)} season</p><div id="teamGallery"></div><p class="home-team-action"><a class="btn y" href="/teams/">View all our teams</a></p></div></details>
+ <details class="teams-group home-teams-group"><summary><span>Our teams</span></summary><div class="home-teams-content">${homeTeams.season?`<p class="team-season-label">${esc(homeTeams.season)} season</p>`:''}<div id="teamGallery"></div><p class="home-team-action"><a class="btn y" href="/teams/">View all our teams</a></p></div></details>
  
 </section>
  <aside class="home-panel home-upcoming"><h2>Upcoming events</h2><div id="upcomingEventCycle"></div></aside></div>`;initEventCycle('#recentEventCycle',recent,true);initEventCycle('#upcomingEventCycle',upcoming,false);requestAnimationFrame(refreshSeasonalHomeVisuals);const homeTeamsGroup=$('.home-teams-group');let homeTeamsReady=false;homeTeamsGroup?.addEventListener('toggle',()=>{if(homeTeamsGroup.open&&!homeTeamsReady){homeTeamsReady=true;initTeamGallery(homeTeams.photos)}})}

@@ -1980,6 +1980,7 @@ html[class$="-mode"] .home-panel.home-recent{
   .history-toolbar-controls{grid-template-columns:auto minmax(54px,1fr) auto}
   .history-toolbar-prev,.history-toolbar-next{width:auto;min-width:68px}
   .history-toolbar-position{min-width:0}
+  .history-toolbar-autoplay{display:none}
 }
 
 /* Seasonal preview trigger: the club crest on the Home welcome panel. */

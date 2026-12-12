@@ -275,8 +275,8 @@ function historyPage(){
  function renderTeamHistory(){
   if(teamPanel.dataset.ready)return;
   teamPanel.dataset.ready='true';
-  const items=(CFG.teamPhotos||[]).slice().sort((a,b)=>Number(b.season)-Number(a.season));
-  if(!items.length){teamPanel.innerHTML='<p class="mut">Team photographs will appear here.</p>';return}
+  const all=CFG.teamPhotos||[],newest=Math.max(...all.map(x=>Number(x.season)),0),items=all.filter(x=>Number(x.season)<newest).sort((a,b)=>Number(b.season)-Number(a.season));
+  if(!items.length){teamPanel.innerHTML='<p class="mut">Earlier team photographs will appear here.</p>';return}
   teamPanel.innerHTML=`<section class="history-experience history-rebuilt team-history-rebuilt">
    <div class="history-visual" aria-live="polite">
     <div class="history-image-frame"><img id="teamHistoryImage" alt=""></div><div class="history-selected-caption"></div>

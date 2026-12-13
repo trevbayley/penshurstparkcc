@@ -298,7 +298,7 @@ const TEAM_DIRECTORY=[
  {group:'Senior men hardball',teams:[
   {name:'Saturday 1st XI',league:'Kent County Village League Division 1',photo:'media/teams/2026-saturday-1st-xi.webp'},
   {name:'Saturday 2nd XI',league:'Kent County Village League Division 7'},
-  {name:'Sunday 1st XI',league:'Kent Village Cricket League (KVCL) Division 2',contact:'Adam Ranson',photo:'media/teams/2026-sunday-1st-xi.webp'},
+  {name:'Sunday 1st XI',league:'Kent Village Cricket League Division 2',contact:'Adam Ranson',photo:'media/teams/2026-sunday-1st-xi.webp'},
   {name:'Sunday 2nd XI',league:'Friendly matches only',contact:'Jake Cheesman',photo:'media/teams/2026-sunday-2nd-xi.webp'},
   {name:'Midweek Friendly XI',league:'Friendly matches only'}
  ]},

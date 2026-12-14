@@ -343,12 +343,12 @@ const AVERAGE_RAW=`1935: D.R.A. Hoblyn
 2018: J. Beeny
 2019: J. Beeny
 2020: J. Beeny
-2021: Adam Ranson
-2022: Adam Ranson
-2023: Adam Ranson
-2024: Adam Ranson
+2021: A. Ranson
+2022: A. Ranson
+2023: A. Ranson
+2024: A. Ranson
 2025: Erin Matthews
-2026: Adam Ranson`;
+2026: A. Ranson`;
 
 // Honours board: presidents, chairs and captains. Batting and bowling honours are built in app.js from the lists above.
 const HONOURS_ROLES=[

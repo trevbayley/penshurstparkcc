@@ -103,75 +103,75 @@ links:[
 // Bowling honours: one line per year, "wickets-runs Name" separated by ";". Runs of 0 mean the figure is not recorded and show as "?".
 const BOWLING_RAW=`1850: 7-0 J. Duke
 1855: 5-0 A. Arnold
-1873: 8-10 H Draper; 6-32 Hon H Hardinge; 6-0 Hon P Sidney; 6-0 W Chandler
-1874: 7-0 Hon H Hardinge; 5-0 Wickham; 5-0 C.M. Kemp
-1875: 9-24 C Cuicliffe; 7-20 W Draper; 6-0 Hon A Sidney; 5-31 G Crouch; 5-0 H Draper; 5-0 Hon H Hardinge; 5-0 H Taylor
-1876: 8-0 E H Hills; 5-14 H Draper; 5-15 G Crouch; 5-0 Hon H Hardinge
-1881: 9-28 A. Towner; 5-0 H Day; 5-0 C Draper; 5-0 W Ingram
-1882: 6-9 C Priestman; 6-0 C Draper; 5-0 R Towner; 5-0 A Towner
-1883: 7-45 H Day; 5-8 S Martin; 5-9 R Moore; 5-0 R Towner
-1884: 6-19 A Towner; 5-17 H Foster; 5-24 W Duke; 5-30 T Duke; 5-42 W Draper
-1885: 6-8 C Pocock; 6-31 T Pawley; 5-26 A Towner
-1886: 8-14 C Pocock; 6-16 A Ingram; 6-29 H Pocock
-1887: 8-7 W Towner; 7-21 J S Hall
-1891: 7-19 B Foreman; 6-0 W Draper; 6-0 C S Williams
-1892: 7-18 W Towner; 6-18 W Kendall; 6-19 E Baker; 5-27 J Atkinson
-1893: 9-14 E Baker; 7-16 A Foreman; 6-12 W Towner; 5-34 S Dawn
-1894: 8-30 E Baker; 6-15 G Moon; 6-35 E Warner; 5-11 J-M Farrington
-1895: 9-40 E Baker; 6-51 A Foreman; 5-13 J-D Broad; 5-43 E Warner
-1896: 8-32 E Baker; 7-17 A Foreman; 7-51 H Parkinson; 6-22 H Constable; 5-65 J Kersley
-1897: 9-27 E Baker; 6-7 A Page; 6-54 C Pocock; 5-39 G Moon; 5-57 F Butcher
-1898: 7-7 O Page; 7-47 R Baggellay; 6-22 E Baker; 5-12 W Towner; 5-19 J Draper; 5-22 L Yeoman
-1899: 8-23 E Baker; 7-15 F Butcher; 6-34 A Page; 5-19 A Crouch
-1900: 7-32 J Kersley; 6-17 J Pocock; 6-42 H Pinchney; 6-46 G Moon; 5-25 O Page; 5-41 E Baker
-1901: 7-35 G Moon; 6-45 H Pinchney; 5-4 J Pocock; 5-5 E Baker; 5-41 G Mason; 5-0 W Moon
-1902: 6-28 E Baker; 5-22 G Moon; 5-47 J Pocock
-1904: 7-19 H Baker; 7-35 G Moon; 7-47 S Burchett; 5-15 E Baker; 5-16 H Maddocks; 5-81 G Ringham
-1905: 7-25 G Moon; 6-33 J Pocock; 6-36 R Mausen; 5-5 G Ringham; 5-16 E Baker; 5-26 S Burchett
-1906: 9-24 H Baker; 9-26 G Moon; 7-42 A Drummond; 6-16 F Eade; 5-14 E Baker
-1907: 8-27 E Baker
-1912: 7-34 A Crouch; 7-0 A Warner; 7-0 G Ringham; 6-18 G Drummond; 5-25 R Yeoman; 5-65 G Faircloth
-1922: 7-14 T Turner; 7-21 J Stubbings; 6-9 W Taylor; 5-3 W Turner; 5-5 F Smith; 5-7 G Smith; 5-25 T Hartridge; 5-27 H Herbert; 5-44 F Wiles
-1924: 7-14 J Turner; 7-16 W Towner; 6-14 S Stacey; 5-13 L Waddington; 5-20 C Scott
-1925: 8-36 S Stacey; 6-9 A Gregsby; 6-29 F Coulstock; 5-13 J Pocock; 5-27 W Towner
-1926: 6-20 L Goater; 6-29 S Stacey; 5-10 W Fenner; 5-23 J Pocock; 5-30 R Chandler
-1928: 8-17 J Pocock; 6-26 S Stacey; 6-32 F Coulstock; 5-36 W Towner
-1929: 8-24 S Stacey; 6-17 C Chapman; 6-21 C Dawes; 6-30 L Goater; 5-12 A Edwards; 5-14 W Towner; 5-18 T Simmons
-1933: 10-21 W Towner; 7-28 Eddie Meade; 7-52 K Little; 6-38 F Coulstock; 6-40 L Goater; 5-15 H Wright; 5-38 S Stacey
-1934: 7-16 K Little; 7-36 W Ashley; 7-39 E Meade; 6-15 F Coulstock; 6-16 D Goodwin; 6-28 Orpea; 6-35 E Orpin; 6-36 S Stacey; 6-42 W Towner; 5-29 E Wood
-1935: 8-19 E Wood; 8-32 K Harman; 6-18 F Coulstock; 6-28 L Goater; 6-29 C Theobald; 6-59 D Goodwin; 5-22 W Towner; 5-66 C Hake
-1936: 6-11 Eddie Meade; 6-15 S Stacey; 6-16 F Coulstock; 5-3 L Goater; 5-22 H Pawson; 5-26 C Hake; 5-53 P Goates
-1937: 8-10 D Goodwin; 8-22 Eddie Meade; 7-26 F Coulstock; 6-25 Bush
-1938: 8-25 Eddie Meade; 8-60 F Coulstock; 7-48 S Stacey; 6-9 R Hawkins; 6-43 L Goater; 6-48 R Phillips; 5-32 D Goodwin
-1939: 5-138 P Kann
-1940: 5-47 L Goaten
-1941: 6-22 F Coulstock
-1947: 8-31 F Coulstock; 7-10 R Fredericks; 7-16 P Du Buisson; 7-27 W Fuller; 5-18 Eddie Meade; 5-86 J Latter
-1948: 6-28 F Coulstock; 5-3 J Coulstock; 5-11 A Hazeldine; 5-32 Velentine Du Buissson; 5-37 Eddie Meade
-1950: 8-50 Eddie Meade; 6-19 H Hunter; 6-24 D Tolhurst; 6-28 F Coulstock; 6-65 W Fuller; 5-29 R Stapley; 5-53 R Fredericks
-1952: 7-26 Eddie Meade; 7-29 J Fitzjohn; 5-9 Herbert Hunter; 5-18 F Coulstock; 5-26 R Dixon; 5-27 W Fuller
+1873: 8-10 H. Draper; 6-32 Hon. H. Hardinge; 6-0 Hon. P. Sidney; 6-0 W. Chandler
+1874: 7-0 Hon. H. Hardinge; 5-0 Wickham; 5-0 C.M. Kemp
+1875: 9-24 C. Cuicliffe; 7-20 W. Draper; 6-0 Hon. A. Sidney; 5-31 G. Crouch; 5-0 H. Draper; 5-0 Hon. H. Hardinge; 5-0 H. Taylor
+1876: 8-0 E.H. Hills; 5-14 H. Draper; 5-15 G. Crouch; 5-0 Hon. H. Hardinge
+1881: 9-28 A. Towner; 5-0 H. Day; 5-0 C. Draper; 5-0 W. Ingram
+1882: 6-9 C. Priestman; 6-0 C. Draper; 5-0 R. Towner; 5-0 A. Towner
+1883: 7-45 H. Day; 5-8 S. Martin; 5-9 R. Moore; 5-0 R. Towner
+1884: 6-19 A. Towner; 5-17 H. Foster; 5-24 W. Duke; 5-30 T. Duke; 5-42 W. Draper
+1885: 6-8 C. Pocock; 6-31 T. Pawley; 5-26 A. Towner
+1886: 8-14 C. Pocock; 6-16 A. Ingram; 6-29 H. Pocock
+1887: 8-7 W. Towner; 7-21 J.S. Hall
+1891: 7-19 B. Foreman; 6-0 W. Draper; 6-0 C.S. Williams
+1892: 7-18 W. Towner; 6-18 W. Kendall; 6-19 E. Baker; 5-27 J. Atkinson
+1893: 9-14 E. Baker; 7-16 A. Foreman; 6-12 W. Towner; 5-34 S. Dawn
+1894: 8-30 E. Baker; 6-15 G. Moon; 6-35 E. Warner; 5-11 J.-M. Farrington
+1895: 9-40 E. Baker; 6-51 A. Foreman; 5-13 J.-D. Broad; 5-43 E. Warner
+1896: 8-32 E. Baker; 7-17 A. Foreman; 7-51 H. Parkinson; 6-22 H. Constable; 5-65 J. Kersley
+1897: 9-27 E. Baker; 6-7 A. Page; 6-54 C. Pocock; 5-39 G. Moon; 5-57 F. Butcher
+1898: 7-7 O. Page; 7-47 R. Baggellay; 6-22 E. Baker; 5-12 W. Towner; 5-19 J. Draper; 5-22 L. Yeoman
+1899: 8-23 E. Baker; 7-15 F. Butcher; 6-34 A. Page; 5-19 A. Crouch
+1900: 7-32 J. Kersley; 6-17 J. Pocock; 6-42 H. Pinchney; 6-46 G. Moon; 5-25 O. Page; 5-41 E. Baker
+1901: 7-35 G. Moon; 6-45 H. Pinchney; 5-4 J. Pocock; 5-5 E. Baker; 5-41 G. Mason; 5-0 W. Moon
+1902: 6-28 E. Baker; 5-22 G. Moon; 5-47 J. Pocock
+1904: 7-19 H. Baker; 7-35 G. Moon; 7-47 S. Burchett; 5-15 E. Baker; 5-16 H. Maddocks; 5-81 G. Ringham
+1905: 7-25 G. Moon; 6-33 J. Pocock; 6-36 R. Mausen; 5-5 G. Ringham; 5-16 E. Baker; 5-26 S. Burchett
+1906: 9-24 H. Baker; 9-26 G. Moon; 7-42 A. Drummond; 6-16 F. Eade; 5-14 E. Baker
+1907: 8-27 E. Baker
+1912: 7-34 A. Crouch; 7-0 A. Warner; 7-0 G. Ringham; 6-18 G. Drummond; 5-25 R. Yeoman; 5-65 G. Faircloth
+1922: 7-14 T. Turner; 7-21 J. Stubbings; 6-9 W. Taylor; 5-3 W. Turner; 5-5 F. Smith; 5-7 G. Smith; 5-25 T. Hartridge; 5-27 H. Herbert; 5-44 F. Wiles
+1924: 7-14 J. Turner; 7-16 W. Towner; 6-14 S. Stacey; 5-13 L. Waddington; 5-20 C. Scott
+1925: 8-36 S. Stacey; 6-9 A. Gregsby; 6-29 F. Coulstock; 5-13 J. Pocock; 5-27 W. Towner
+1926: 6-20 L. Goater; 6-29 S. Stacey; 5-10 W. Fenner; 5-23 J. Pocock; 5-30 R. Chandler
+1928: 8-17 J. Pocock; 6-26 S. Stacey; 6-32 F. Coulstock; 5-36 W. Towner
+1929: 8-24 S. Stacey; 6-17 C. Chapman; 6-21 C. Dawes; 6-30 L. Goater; 5-12 A. Edwards; 5-14 W. Towner; 5-18 T. Simmons
+1933: 10-21 W. Towner; 7-28 Eddie Meade; 7-52 K. Little; 6-38 F. Coulstock; 6-40 L. Goater; 5-15 H. Wright; 5-38 S. Stacey
+1934: 7-16 K. Little; 7-36 W. Ashley; 7-39 E. Meade; 6-15 F. Coulstock; 6-16 D. Goodwin; 6-28 Orpea; 6-35 E. Orpin; 6-36 S. Stacey; 6-42 W. Towner; 5-29 E. Wood
+1935: 8-19 E. Wood; 8-32 K. Harman; 6-18 F. Coulstock; 6-28 L. Goater; 6-29 C. Theobald; 6-59 D. Goodwin; 5-22 W. Towner; 5-66 C. Hake
+1936: 6-11 Eddie Meade; 6-15 S. Stacey; 6-16 F. Coulstock; 5-3 L. Goater; 5-22 H. Pawson; 5-26 C. Hake; 5-53 P. Goates
+1937: 8-10 D. Goodwin; 8-22 Eddie Meade; 7-26 F. Coulstock; 6-25 Bush
+1938: 8-25 Eddie Meade; 8-60 F. Coulstock; 7-48 S. Stacey; 6-9 R. Hawkins; 6-43 L. Goater; 6-48 R. Phillips; 5-32 D. Goodwin
+1939: 5-138 P. Kann
+1940: 5-47 L. Goaten
+1941: 6-22 F. Coulstock
+1947: 8-31 F. Coulstock; 7-10 R. Fredericks; 7-16 P. Du Buisson; 7-27 W. Fuller; 5-18 Eddie Meade; 5-86 J. Latter
+1948: 6-28 F. Coulstock; 5-3 J. Coulstock; 5-11 A. Hazeldine; 5-32 Velentine Du Buissson; 5-37 Eddie Meade
+1950: 8-50 Eddie Meade; 6-19 H. Hunter; 6-24 D. Tolhurst; 6-28 F. Coulstock; 6-65 W. Fuller; 5-29 R. Stapley; 5-53 R. Fredericks
+1952: 7-26 Eddie Meade; 7-29 J. Fitzjohn; 5-9 Herbert Hunter; 5-18 F. Coulstock; 5-26 R. Dixon; 5-27 W. Fuller
 1953: 5-16 Eddie Meade
 1954: 5-21 Eddie Meade
 1956: 7-22 Eddie Meade; 6-20 Valentine Du Buisson
 1957: 7-14 Eddie Meade
 1959: 6-27 Herbert Hunter
 1960: 5-31 Eddie Meade
-1962: 5-22 V Freeman; 5-27 Eddie Meade; 5-34 Valentine Du Buisson
-1964: 7-35 Ken Watters; 6-69 Herbert Hunter; 5-31 L Grayland; 5-36 Valentine Du Buisson; 5-44 J Lambert; 5-50 S Humphrey
-1965: 8-43 A Hill; 6-15 Herbert Hunter; 5-13 J Carswell; 5-16 J Lambert; 5-24 Ken Watters; 5-28 V Freeman
+1962: 5-22 V. Freeman; 5-27 Eddie Meade; 5-34 Valentine Du Buisson
+1964: 7-35 Ken Watters; 6-69 Herbert Hunter; 5-31 L. Grayland; 5-36 Valentine Du Buisson; 5-44 J. Lambert; 5-50 S. Humphrey
+1965: 8-43 A. Hill; 6-15 Herbert Hunter; 5-13 J. Carswell; 5-16 J. Lambert; 5-24 Ken Watters; 5-28 V. Freeman
 1966: 7-45 Herbert Hunter
-1967: 7-12 R Marlow; 7-22 A Hill; 6-38 L Grayland; 6-80 J Lambert; 5-23 Ken Watters
+1967: 7-12 R. Marlow; 7-22 A. Hill; 6-38 L. Grayland; 6-80 J. Lambert; 5-23 Ken Watters
 1969: 6-18 Herbert Hunter
 1973: 5-24 Les Grayland
 1977: 5-49 Leonard Parker
-1981: 8-26 Matt Brown; 7-34 Geoff Ray; 7-35 N Bennett; 6-26 Peter Endean; 5-35 Michael Meade
-1983: 9-44 Nick Heesom; 8-69 J Lambert; 7-33 J Wattenbach; 6-33 R Scott; 6-34 N Fowler; 5-17 J Butcher; 5-27 C Salkeld; 5-39 John Darby; 5-40 P Endean
+1981: 8-26 Matt Brown; 7-34 Geoff Ray; 7-35 N. Bennett; 6-26 Peter Endean; 5-35 Michael Meade
+1983: 9-44 Nick Heesom; 8-69 J. Lambert; 7-33 J. Wattenbach; 6-33 R. Scott; 6-34 N. Fowler; 5-17 J. Butcher; 5-27 C. Salkeld; 5-39 John Darby; 5-40 P. Endean
 1984: 5-47 Michael Meade
-1985: 7-25 Alan Robertson; 5-15 Derek Miller; 5-22 N Fowler
+1985: 7-25 Alan Robertson; 5-15 Derek Miller; 5-22 N. Fowler
 1990: 6-34 Harley; 5-97 Manville
 1993: 6-53 Derek Miller
 1994: 5-44 Derek Miller
-1996: 5-35 J Fuller-Rowell; 5-41 David Meade
+1996: 5-35 J. Fuller-Rowell; 5-41 David Meade
 1997: 6-27 Ken Watters
 2000: 5-27 Michael Meade
 2004: 6-42 Rex Dinnage
@@ -196,49 +196,49 @@ const BOWLING_RAW=`1850: 7-0 J. Duke
 2025: 7-18 Jake Cheesman; 5-21 Michael Houghton; 5-29 Sam Martin; 5-61 Christopher Rawlins
 2026: 8-17 Jake Cheesman; 5-18 Freddie Mulder; 5-21 Zach Gillespie; 5-22 Tom Fordyce; 5-29 Martin Semmens; 5-33 Ashutosh Gupta; 5-36 Colin Croucher`;
 // Batting honours: one line per year, "score Name" separated by ";" (* after the score means not out).
-const BATTING_RAW=`1873: 43 Hon C Hardinge
-1874: 60 Hon A Sidney
+const BATTING_RAW=`1873: 43 Hon. C. Hardinge
+1874: 60 Hon. A. Sidney
 1875: 73* A.F. Hills
-1876: 30 H Taylor
-1881: 31 F Crouch
-1883: 66 J Sturgess
-1884: 78* T Duke
-1885: 62 W Duke
-1887: 51 R Moore
-1892: 77 H Farrington
-1893: 97 E Baker
-1894: 78 A Foreman
-1895: 58 E Baker
-1896: 87 E Baker
-1897: 144* E Baker
-1898: 129* E Baker
-1899: 88 E Baker
-1900: 69 J Pocock
-1901: 99 G Drummond
-1902: 15 A Izzard
-1904: 83* J M Farrington
-1905: 145* E Baker; 102 G Moon
-1906: 115 A Izzard
-1907: 67 E Baker
-1912: 93 A Crouch
-1922: 33 F Wiles
-1924: 95 W-G Goodwin
-1925: 101 W-G Goodwin
-1926: 147 A Hartridge
-1928: 106* W-G Goodwin
-1929: 121* C Theobald; 112 W-G Goodwin
-1933: 167 C Harris; 117 E Wood
-1934: 114* W-G Goodwin
-1935: 92 D-R Hoblyn
-1936: 111* D-R Hoblyn
-1937: 92 F Coulstock
-1938: 110 D-R Hoblyn
-1947: 73 P Du Boisson
-1948: 43 F Coulstock
-1950: 89 H Hunter
-1952: 95* D Goodwin
-1964: 86 D Goodwin
-1965: 99 D Goodwin
+1876: 30 H. Taylor
+1881: 31 F. Crouch
+1883: 66 J. Sturgess
+1884: 78* T. Duke
+1885: 62 W. Duke
+1887: 51 R. Moore
+1892: 77 H. Farrington
+1893: 97 E. Baker
+1894: 78 A. Foreman
+1895: 58 E. Baker
+1896: 87 E. Baker
+1897: 144* E. Baker
+1898: 129* E. Baker
+1899: 88 E. Baker
+1900: 69 J. Pocock
+1901: 99 G. Drummond
+1902: 15 A. Izzard
+1904: 83* J.M. Farrington
+1905: 145* E. Baker; 102 G. Moon
+1906: 115 A. Izzard
+1907: 67 E. Baker
+1912: 93 A. Crouch
+1922: 33 F. Wiles
+1924: 95 W.-G. Goodwin
+1925: 101 W.-G. Goodwin
+1926: 147 A. Hartridge
+1928: 106* W.-G. Goodwin
+1929: 121* C. Theobald; 112 W.-G. Goodwin
+1933: 167 C. Harris; 117 E. Wood
+1934: 114* W.-G. Goodwin
+1935: 92 D.-R. Hoblyn
+1936: 111* D.-R. Hoblyn
+1937: 92 F. Coulstock
+1938: 110 D.-R. Hoblyn
+1947: 73 P. Du Boisson
+1948: 43 F. Coulstock
+1950: 89 H. Hunter
+1952: 95* D. Goodwin
+1964: 86 D. Goodwin
+1965: 99 D. Goodwin
 1967: 114* Ken Watters
 1981: 152* Alan Robertson; 116* Ken Watters
 1983: 122* Alan Robertson; 112* Richard Watters

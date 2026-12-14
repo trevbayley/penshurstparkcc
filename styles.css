@@ -1858,14 +1858,16 @@ html[class$="-mode"] .home-panel.home-recent{
   height:auto!important;
   min-height:0!important;
 }
-#recentEventCycle .event-media{
+#recentEventCycle .event-media,
+#upcomingEventCycle .event-media{
   aspect-ratio:auto;
   height:auto!important;
   min-height:0!important;
   overflow:visible!important;
   background:transparent!important;
 }
-#recentEventCycle .event-media img{
+#recentEventCycle .event-media img,
+#upcomingEventCycle .event-media img{
   display:block!important;
   width:100%!important;
   height:auto!important;

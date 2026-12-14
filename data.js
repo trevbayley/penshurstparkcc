@@ -337,8 +337,8 @@ const AVERAGE_RAW=`1935: D.R.A. Hoblyn
 2012: K. Crampton
 2013: M. Koster
 2014: T. Elliott
-2015: M. Semmens
-2016: M. Semmens
+2015: M.G. Semmens
+2016: M.G. Semmens
 2017: T. Elliott
 2018: J. Beeny
 2019: J. Beeny

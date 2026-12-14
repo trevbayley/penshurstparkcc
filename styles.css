@@ -1262,8 +1262,8 @@ footer {
 .members-side-stack h2{margin:0 0 12px;font-size:1.2rem;line-height:1.2}
 .members-side-stack h4{margin:10px 0 6px;font-size:1rem;line-height:1.25}
 .members-side-stack .link-list{display:block;width:100%;margin:6px 0 0;padding:0;list-style:none}
-.members-side-stack .link-list>li{display:block;width:100%;margin:8px 0;padding:0;text-indent:0}
-.members-side-stack .link-list>li>a{display:inline;padding:0;margin:0}
+.members-side-stack .link-list>li{display:block;width:100%;margin:0;padding:0;text-indent:0}
+.members-side-stack .link-list>li>a{display:inline-block;padding:9px 0;margin:0;min-height:20px}
 .members-side-stack .link-list .mut{font-size:.88rem;line-height:1.28}
 .members-side-stack .link-cols,.members-side-stack .link-cols>div{display:block;width:100%;margin:0;padding:0}
 .members-side-stack .useful-youtube{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
@@ -1291,7 +1291,7 @@ footer {
 .team-directory-copy h3{margin:0 0 12px;color:var(--navy);font-size:1.12rem}
 .team-directory-copy dl{margin:0 0 14px}.team-directory-copy dl div+div{margin-top:10px}
 .team-directory-copy dt{color:var(--mut);font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
-.team-directory-copy dd{margin:2px 0 0;font-weight:700;overflow-wrap:anywhere}
+.team-directory-copy dd{margin:2px 0 0;font-weight:700;overflow-wrap:break-word}
 .team-directory-copy .team-whatsapp{align-self:flex-start;margin-top:auto}
 .team-contact-pending{display:inline-block;align-self:flex-start;margin-top:auto;padding:8px 10px;border:1px dashed var(--mut);border-radius:9px;color:var(--mut);font-size:.84rem;font-weight:700}
 .teams-play-cricket{margin-top:20px}.teams-play-cricket h2{margin-top:0}
@@ -1312,7 +1312,7 @@ footer {
 .coach-copy dl{margin:0}
 .coach-copy dl div+div{margin-top:6px}
 .coach-copy dt{color:var(--mut);font-size:.69rem;font-weight:800;text-transform:uppercase;letter-spacing:.045em}
-.coach-copy dd{margin:1px 0 0;font-size:.88rem;font-weight:700;line-height:1.3;overflow-wrap:anywhere}
+.coach-copy dd{margin:1px 0 0;font-size:.88rem;font-weight:700;line-height:1.3;overflow-wrap:break-word}
 @media(max-width:850px){.coaching-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.coaching-grid{grid-template-columns:1fr;padding:0 10px 12px}.coach-card{grid-template-columns:68px minmax(0,1fr)}.coach-photo,.coach-photo-placeholder{width:68px;height:82px}}
 @media(prefers-color-scheme:dark){.coach-copy h3{color:var(--yel)}}
@@ -1959,3 +1959,13 @@ html[class$="-mode"] .home-panel.home-recent{
 /* Honours boards with no value column (Batting - Average): year, name, expand button */
 .honours-board-pair .honours-grouped.honours-no-value .honours-board-head,.honours-board-pair .honours-grouped.honours-no-value li{grid-template-columns:48px minmax(0,1fr) 34px}
 @media(max-width:760px){.honours-board-pair .honours-grouped.honours-no-value .honours-board-head,.honours-board-pair .honours-grouped.honours-no-value li{grid-template-columns:44px minmax(0,1fr) 40px}}
+
+.noscript-note{max-width:640px;margin:40px auto;padding:20px;border:1px solid var(--line);border-radius:12px;text-align:center}
+
+@media(max-width:600px){
+.training-table th:nth-child(1),.training-table td:nth-child(1){width:25%}
+.training-table th:nth-child(2),.training-table td:nth-child(2){width:28%}
+.training-table th:nth-child(3),.training-table td:nth-child(3){width:20%}
+.training-table th:nth-child(4),.training-table td:nth-child(4){width:27%}
+.training-table th,.training-table td{padding:8px 5px;font-size:.82rem;overflow-wrap:break-word}
+}

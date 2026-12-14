@@ -68,14 +68,14 @@ history:[
   ['1984','Penshurst CC and Linton Park CC, September 1984.','media/history/1984-penshurst-linton-park.webp'],
   ['1992',"Celebrity cricket match in aid of the Royal Marsdens Children's Cancer Fund. Batsman Roger Daltry. Bowler Bill Wyman. 16th August 1992",'media/history/1992-celebrity-cricket-royal-marsden.webp'],
   ['1993','Penshurst Park XI v The Presidents XI, 19th June 1993.','media/history/1993-penshurst-park-xi-v-presidents-xi.webp'],
-  ['1996','Club begins unbroken spell in the top division of the Kent County Village League.','media/history/1996-kent-county-village-league.webp'],
-  ['1996 | Division One winners','Penshurst Park CC won Division One of the Kent County Village League in 1996.','media/history/1996-kent-county-village-league-div1-winners.webp'],
+  ['1996','Club begins unbroken spell in the top division of the Kent Village Cricket League.','media/history/1996-kent-county-village-league.webp'],
+  ['1996 | Division One winners','Penshurst Park CC won Division One of the Kent Village Cricket League in 1996.','media/history/1996-kent-county-village-league-div1-winners.webp'],
   ['2012–2014','The Senior 1st XI won three consecutive league titles between 2012 and 2014.','media/history/2012-2014-kent-county-village-league-winners.webp'],
   ['2019','Singapore CC touring side v Penshurst Park. Ladies and junior cricket (re)introduced; junior section grows from 32 to c. 90.','media/history/2019.webp'],
-  ['2021','Penshurst Park CC 2nd XI won Division 6 of the Kent County Village League in 2021.','media/history/2021-kent-county-village-league-div6-winners.webp'],
+  ['2021','Penshurst Park CC 2nd XI won Division 6 of the Kent Village Cricket League in 2021.','media/history/2021-kent-county-village-league-div6-winners.webp'],
   ['2022','Jake Cheesman received the Kent Cricket Innovators Award.','media/history/2022-kent-cricket-innovators-award.webp'],
   ['2023',"The women’s softball team won its third consecutive Kent Women’s Softball League title, with Penshurst Park hosting Finals Day.",'media/teams/2023-ladies-softball-three-time-winners.webp'],
-  ['2023 | Division 2 runners-up','Penshurst Park CC finished as runners-up in Division 2 of the Kent County Village League in 2023.','media/history/2023-kent-county-village-league-div2-runners-up.webp'],
+  ['2023 | Division 2 runners-up','Penshurst Park CC finished as runners-up in Division 2 of the Kent Village Cricket League in 2023.','media/history/2023-kent-county-village-league-div2-runners-up.webp'],
   ['2023 | Women’s Club Indoor Softball Festival winners','Penshurst Park CC won the Kent Cricket Women’s Club Indoor Softball Festival in 2023.','media/history/2023-kent-cricket-womens-club-indoor-festival-winners.webp'],
   ['2024 | 300th anniversary',"The club celebrated the 300th anniversary of the first known match associated with Penshurst Park with a week of events and a 25-over match between a President's XI and a Penshurst Park XI.",'media/history/2024-presidents-day.webp'],
     ['2024 | Net 1','The club’s first permanent practice net, Net 1, was officially opened by Russell Hammond, whose father, George Hammond, was a long-standing club chairman.','media/history/2024-net-1-opening.webp'],
@@ -105,7 +105,7 @@ const BOWLING_RAW=`1850: 7-0 J. Duke
 1855: 5-0 A. Arnold
 1873: 8-10 H. Draper; 6-32 Hon. H. Hardinge; 6-0 Hon. P. Sidney; 6-0 W. Chandler
 1874: 7-0 Hon. H. Hardinge; 5-0 Wickham; 5-0 C.M. Kemp
-1875: 9-24 C. Cuicliffe; 7-20 W. Draper; 6-0 Hon. A. Sidney; 5-31 G. Crouch; 5-0 H. Draper; 5-0 Hon. H. Hardinge; 5-0 H. Taylor
+1875: 9-24 C. Cutcliffe; 7-20 W. Draper; 6-0 Hon. A. Sidney; 5-31 G. Crouch; 5-0 H. Draper; 5-0 Hon. H. Hardinge; 5-0 H. Taylor
 1876: 8-0 E.H. Hills; 5-14 H. Draper; 5-15 G. Crouch; 5-0 Hon. H. Hardinge
 1881: 9-28 A. Towner; 5-0 H. Day; 5-0 C. Draper; 5-0 W. Ingram
 1882: 6-9 C. Priestman; 6-0 C. Draper; 5-0 R. Towner; 5-0 A. Towner
@@ -144,10 +144,10 @@ const BOWLING_RAW=`1850: 7-0 J. Duke
 1937: 8-10 D. Goodwin; 8-22 Eddie Meade; 7-26 F. Coulstock; 6-25 Bush
 1938: 8-25 Eddie Meade; 8-60 F. Coulstock; 7-48 S. Stacey; 6-9 R. Hawkins; 6-43 L. Goater; 6-48 R. Phillips; 5-32 D. Goodwin
 1939: 5-138 P. Kann
-1940: 5-47 L. Goaten
+1940: 5-47 L. Goater
 1941: 6-22 F. Coulstock
 1947: 8-31 F. Coulstock; 7-10 R. Fredericks; 7-16 P. Du Buisson; 7-27 W. Fuller; 5-18 Eddie Meade; 5-86 J. Latter
-1948: 6-28 F. Coulstock; 5-3 J. Coulstock; 5-11 A. Hazeldine; 5-32 Velentine Du Buissson; 5-37 Eddie Meade
+1948: 6-28 F. Coulstock; 5-3 J. Coulstock; 5-11 A. Hazeldine; 5-32 Valentine Du Buisson; 5-37 Eddie Meade
 1950: 8-50 Eddie Meade; 6-19 H. Hunter; 6-24 D. Tolhurst; 6-28 F. Coulstock; 6-65 W. Fuller; 5-29 R. Stapley; 5-53 R. Fredericks
 1952: 7-26 Eddie Meade; 7-29 J. Fitzjohn; 5-9 Herbert Hunter; 5-18 F. Coulstock; 5-26 R. Dixon; 5-27 W. Fuller
 1953: 5-16 Eddie Meade
@@ -176,7 +176,7 @@ const BOWLING_RAW=`1850: 7-0 J. Duke
 2000: 5-27 Michael Meade
 2004: 6-42 Rex Dinnage
 2006: 5-38 Tim Elliott
-2007: 6-47 David Smith; 5-39 Will Holme
+2007: 6-47 David Smith; 5-39 William Holme
 2008: 6-34 John Boyden
 2009: 6-3 Craig Dargie; 5-48 John Boyden
 2010: 6-34 Tom Membrey; 5-22 Michael Coster
@@ -233,7 +233,7 @@ const BATTING_RAW=`1873: 43 Hon. C. Hardinge
 1936: 111* D.R. Hoblyn
 1937: 92 F. Coulstock
 1938: 110 D.R. Hoblyn
-1947: 73 P. Du Boisson
+1947: 73 P. Du Buisson
 1948: 43 F. Coulstock
 1950: 89 H. Hunter
 1952: 95* D. Goodwin
@@ -381,8 +381,8 @@ const COACHING_TEAM=[
 ];
 const TEAM_DIRECTORY=[
  {group:'Senior men hardball',teams:[
-  {name:'Saturday 1st XI',league:'Kent County Village League Division 1',contact:'Adam Ranson',photo:'media/teams/2026-saturday-1st-xi.webp'},
-  {name:'Saturday 2nd XI',league:'Kent County Village League Division 7'},
+  {name:'Saturday 1st XI',league:'Kent Village Cricket League Division 1',contact:'Adam Ranson',photo:'media/teams/2026-saturday-1st-xi.webp'},
+  {name:'Saturday 2nd XI',league:'Kent Village Cricket League Division 7'},
   {name:'Sunday 1st XI',league:'Kent Village Cricket League Division 2',contact:'Adam Ranson',photo:'media/teams/2026-sunday-1st-xi.webp'},
   {name:'Sunday 2nd XI',league:'Friendly matches only',contact:'Jake Cheesman',photo:'media/teams/2026-sunday-2nd-xi.webp'},
   {name:'Midweek Friendly XI',league:'Friendly matches only',contact:'Jake Cheesman'}

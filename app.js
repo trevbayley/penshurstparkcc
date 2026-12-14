@@ -45,7 +45,7 @@ const AVERAGE_ENTRIES=AVERAGE_RAW.split('\n').flatMap(line=>{const i=line.indexO
 const HONOURS_BOARD=[
 ...HONOURS_ROLES,
  {title:'Bowling Honours',kind:'performance',grouped:true,metric:'wickets',entries:BOWLING_ENTRIES},
- {title:'Batting - Ton Plus',kind:'performance',grouped:true,metric:'score',entries:BATTING_ENTRIES},
+ {title:'Batting - Top Scores',kind:'performance',grouped:true,metric:'score',entries:BATTING_ENTRIES},
  {title:'Batting - Average',kind:'performance',grouped:true,metric:'score',noValue:true,note:'Top batting average of each year.',entries:AVERAGE_ENTRIES}
 ];
 const S=CLUB_DATA;

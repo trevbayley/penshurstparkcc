@@ -265,6 +265,91 @@ const BATTING_RAW=`1873: 43 Hon C Hardinge
 2025: 184* Adam Ranson; 132* Theo Rimmer; 131 Joe Bradley; 102* Kyle Heins; 100* Christopher Rawlins; 100* Martin Semmens; 100 Neil Hudson
 2026: 196* Duncan Irens; 175* Adam Ranson; 170 Neil Hudson; 153* Jake Cheesman; 125* Graham Nicholls; 110 Ashutosh Gupta; 101 Jules Bass-Gaulbert; 101 Tom Fordyce; 100* Ashraf Chaudhry; 100 Theo Rimmer`;
 
+// Batting average honours: one line per year, "[average] Name" (the average is optional and is shown in the Average column when given).
+const AVERAGE_RAW=`1935: D.R.A.Hoblyn
+1936: D.R.A.Hoblyn
+1937: A.G.Pawson
+1938: D.R.A.Hoblyn
+1939: F.Coulstock
+1949: D.G.Goodwin
+1950: H.Hunter
+1951: D.G.Goodwin
+1952: R.Martin
+1953: H.Hunter
+1954: H.Hunter
+1955: G.Butcher
+1956: V.Du Buisson
+1957: H.Hunter
+1958: P.Gillespie
+1959: H.Hunter
+1960: V.Du Buisson
+1961: L.Grayland
+1962: V.Du Buisson
+1963: K.Watters
+1964: K.Watters
+1965: K.Watters
+1966: R.I.E.Carswell
+1967: D.F.Brown
+1968: K.Watters
+1969: R.I.E.Carswell
+1970: R.Watters
+1971: R.Watters
+1972: R.Watters
+1973: R.Watters
+1974: R.Watters
+1975: G.D.Lisle
+1976: R.Watters
+1977: K.Watters
+1978: J. Darby
+1979: P.Bailey
+1980: J.R.J.Hicks
+1981: A.D.Robertson
+1982: J. Darby
+1983: A.D.Robertson
+1984: A.D.Robertson
+1985: B.P.Milns
+1986: A.D.Robertson
+1987: J.R.J.Hicks
+1988: S.H.Leegood
+1989: S.H.Leegood
+1990: R.Watters
+1991: S.H.Leegood
+1992: R.Watters
+1993: S.H.Leegood
+1994: R.Hunter
+1995: S.H.Leegood
+1996: M.J.Webb
+1997: C.Mayo
+1998: A.Zaltzman
+1999: S.H.Leegood
+2000: R.Hunter
+2001: S.H.Leegood
+2002: I.Mitchell
+2003: S.H.Leegood
+2004: S.H.Leegood
+2005: C.Hammond
+2006: S.H.Leegood
+2007: S.H.Leegood
+2008: S.H.Leegood
+2009: M.Koster
+2010: M.Koster
+2011: R.McDonald
+2012: K.Crampton
+2013: M.Koster
+2014: T.Elliott
+2015: M.Semmens
+2016: M.Semmens
+2017: T.Elliott
+2018: J.Beeny
+2019: J.Beeny
+2020: J.Beeny
+2021: Adam Ranson
+2022: Kobi Smith
+2023: Adam Ranson
+2024: Adam Ranson
+2025: Erin Matthews
+2026: Charlotte Imison`;
+
 // Honours board: presidents, chairs and captains. Batting and bowling honours are built in app.js from the lists above.
 const HONOURS_ROLES=[
  {title:'President',entries:[

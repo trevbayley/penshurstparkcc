@@ -1953,3 +1953,7 @@ html[class$="-mode"] .home-panel.home-recent{
 .team-photo-frame .history-zoom-image{display:block;width:100%;height:100%;padding:0;border:0;cursor:zoom-in;background:transparent}
 .team-photo-frame .history-zoom-image img{display:block;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
 @media(max-width:600px){.team-photo-frame{min-height:0;aspect-ratio:16/10}}
+
+/* Honours boards with no value column (Batting - Average): year, name, expand button */
+.honours-board-pair .honours-grouped.honours-no-value .honours-board-head,.honours-board-pair .honours-grouped.honours-no-value li{grid-template-columns:48px minmax(0,1fr) 34px}
+@media(max-width:760px){.honours-board-pair .honours-grouped.honours-no-value .honours-board-head,.honours-board-pair .honours-grouped.honours-no-value li{grid-template-columns:44px minmax(0,1fr) 40px}}

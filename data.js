@@ -117,8 +117,8 @@ const BOWLING_RAW=`1850: 7-0 J. Duke
 1891: 7-19 B. Foreman; 6-0 W. Draper; 6-0 C.S. Williams
 1892: 7-18 W. Towner; 6-18 W. Kendall; 6-19 E. Baker; 5-27 J. Atkinson
 1893: 9-14 E. Baker; 7-16 A. Foreman; 6-12 W. Towner; 5-34 S. Dawn
-1894: 8-30 E. Baker; 6-15 G. Moon; 6-35 E. Warner; 5-11 J.-M. Farrington
-1895: 9-40 E. Baker; 6-51 A. Foreman; 5-13 J.-D. Broad; 5-43 E. Warner
+1894: 8-30 E. Baker; 6-15 G. Moon; 6-35 E. Warner; 5-11 J.M. Farrington
+1895: 9-40 E. Baker; 6-51 A. Foreman; 5-13 J.D. Broad; 5-43 E. Warner
 1896: 8-32 E. Baker; 7-17 A. Foreman; 7-51 H. Parkinson; 6-22 H. Constable; 5-65 J. Kersley
 1897: 9-27 E. Baker; 6-7 A. Page; 6-54 C. Pocock; 5-39 G. Moon; 5-57 F. Butcher
 1898: 7-7 O. Page; 7-47 R. Baggellay; 6-22 E. Baker; 5-12 W. Towner; 5-19 J. Draper; 5-22 L. Yeoman
@@ -222,17 +222,17 @@ const BATTING_RAW=`1873: 43 Hon. C. Hardinge
 1907: 67 E. Baker
 1912: 93 A. Crouch
 1922: 33 F. Wiles
-1924: 95 W.-G. Goodwin
-1925: 101 W.-G. Goodwin
+1924: 95 W.G. Goodwin
+1925: 101 W.G. Goodwin
 1926: 147 A. Hartridge
-1928: 106* W.-G. Goodwin
-1929: 121* C. Theobald; 112 W.-G. Goodwin
+1928: 106* W.G. Goodwin
+1929: 121* C. Theobald; 112 W.G. Goodwin
 1933: 167 C. Harris; 117 E. Wood
-1934: 114* W.-G. Goodwin
-1935: 92 D.-R. Hoblyn
-1936: 111* D.-R. Hoblyn
+1934: 114* W.G. Goodwin
+1935: 92 D.R. Hoblyn
+1936: 111* D.R. Hoblyn
 1937: 92 F. Coulstock
-1938: 110 D.-R. Hoblyn
+1938: 110 D.R. Hoblyn
 1947: 73 P. Du Boisson
 1948: 43 F. Coulstock
 1950: 89 H. Hunter

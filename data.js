@@ -105,7 +105,7 @@ const BOWLING_RAW=`1850: 7-0 J. Duke
 1855: 5-0 A. Arnold
 1873: 8-10 H. Draper; 6-32 Hon. H. Hardinge; 6-0 Hon. P. Sidney; 6-0 W. Chandler
 1874: 7-0 Hon. H. Hardinge; 5-0 Wickham; 5-0 C.M. Kemp
-1875: 9-24 C. Cuicliffe; 7-20 W. Draper; 6-0 Hon. A. Sidney; 5-31 G. Crouch; 5-0 H. Draper; 5-0 Hon. H. Hardinge; 5-0 H. Taylor
+1875: 9-24 C. Cutcliffe; 7-20 W. Draper; 6-0 Hon. A. Sidney; 5-31 G. Crouch; 5-0 H. Draper; 5-0 Hon. H. Hardinge; 5-0 H. Taylor
 1876: 8-0 E.H. Hills; 5-14 H. Draper; 5-15 G. Crouch; 5-0 Hon. H. Hardinge
 1881: 9-28 A. Towner; 5-0 H. Day; 5-0 C. Draper; 5-0 W. Ingram
 1882: 6-9 C. Priestman; 6-0 C. Draper; 5-0 R. Towner; 5-0 A. Towner
@@ -144,7 +144,7 @@ const BOWLING_RAW=`1850: 7-0 J. Duke
 1937: 8-10 D. Goodwin; 8-22 Eddie Meade; 7-26 F. Coulstock; 6-25 Bush
 1938: 8-25 Eddie Meade; 8-60 F. Coulstock; 7-48 S. Stacey; 6-9 R. Hawkins; 6-43 L. Goater; 6-48 R. Phillips; 5-32 D. Goodwin
 1939: 5-138 P. Kann
-1940: 5-47 L. Goaten
+1940: 5-47 L. Goater
 1941: 6-22 F. Coulstock
 1947: 8-31 F. Coulstock; 7-10 R. Fredericks; 7-16 P. Du Buisson; 7-27 W. Fuller; 5-18 Eddie Meade; 5-86 J. Latter
 1948: 6-28 F. Coulstock; 5-3 J. Coulstock; 5-11 A. Hazeldine; 5-32 Valentine Du Buisson; 5-37 Eddie Meade

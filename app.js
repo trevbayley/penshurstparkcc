@@ -224,22 +224,30 @@ function historyPage(){
   if(controls){setHistoryToolbar(controls);requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!panel.hidden)controls.revealCurrent?.()}))}
  }
  tabs.forEach((tab,index)=>{tab.addEventListener('click',()=>selectTab(tab,false));tab.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();let next=e.key==='Home'?0:e.key==='End'?tabs.length-1:(index+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;selectTab(tabs[next])})});
- function bindHistoryListNavigation({items,buttons,list,panel,onSelect,ignoreClickSelector}){
+ function historyGroupsHtml(items,keyOf,labelOf,entryOf,noun,prefix){
+  const keys=[];items.forEach(x=>{const k=keyOf(x);if(!keys.includes(k))keys.push(k)});
+  const groups=items.map(x=>keys.indexOf(keyOf(x)));
+  const html=keys.map((k,g)=>{const n=groups.filter(v=>v===g).length;return `<section class="history-group" data-group="${g}"><h3 class="history-group-title"><button class="history-group-head" type="button" aria-expanded="false" aria-controls="${prefix}-${g}"><span>${esc(labelOf(k))}</span> <em>${n} ${n===1?noun:noun+'s'}</em></button></h3><div class="history-group-body" id="${prefix}-${g}" hidden>${items.map((x,i)=>groups[i]===g?entryOf(x,i):'').join('')}</div></section>`}).join('');
+  return {html,groups};
+ }
+ function bindHistoryListNavigation({items,buttons,list,panel,onSelect,ignoreClickSelector,groups}){
   const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;const mobileHistory=window.matchMedia('(max-width:760px)').matches;let current=0,timer=null,autoStopped=reduceMotion||mobileHistory;
   const syncToolbar=()=>{const controls=historyControls.get(panel);if(!panel.hidden&&controls)setHistoryToolbar(controls)};
   const stopAuto=()=>{autoStopped=true;clearTimeout(timer);syncToolbar()};
   const restart=()=>{clearTimeout(timer);if(!autoStopped&&items.length>1&&!reduceMotion)timer=setTimeout(()=>{select(current<items.length-1?current+1:0);restart()},7000)};
   const startAuto=()=>{if(reduceMotion||items.length<2)return;autoStopped=false;select(current<items.length-1?current+1:0);restart();syncToolbar()};
   const isAutoPlaying=()=>!autoStopped&&!reduceMotion&&items.length>1;
-  const scrollCurrentToTop=()=>{const active=buttons[current];if(!active)return;list.scrollTo({top:active.offsetTop,behavior:reduceMotion?'auto':'smooth'})};
+  const scrollCurrentToTop=()=>{const active=buttons[current];if(!active)return;let top=active.offsetTop;if(groups){const box=list.querySelector(`.history-group[data-group="${groups[current]}"]`),lr=list.getBoundingClientRect(),rel=el=>el.getBoundingClientRect().top-lr.top+list.scrollTop-8;top=box&&box.offsetHeight<=list.clientHeight?rel(box):rel(active)}list.scrollTo({top:Math.max(0,top),behavior:reduceMotion?'auto':'smooth'})};
+   const openGroup=g=>{if(!groups)return;list.querySelectorAll('.history-group').forEach(box=>{const on=Number(box.dataset.group)===g;box.classList.toggle('is-open',on);box.querySelector('.history-group-head').setAttribute('aria-expanded',String(on));box.querySelector('.history-group-body').hidden=!on})};
   const revealCurrent=scrollCurrentToTop;
     const historyViewport=window.matchMedia('(max-width:760px)');
     const syncHistoryViewport=()=>requestAnimationFrame(()=>{if(!panel.hidden)scrollCurrentToTop()});
     if(historyViewport.addEventListener)historyViewport.addEventListener('change',syncHistoryViewport);else historyViewport.addListener(syncHistoryViewport);
     registerRouteCleanup(()=>{if(historyViewport.removeEventListener)historyViewport.removeEventListener('change',syncHistoryViewport);else historyViewport.removeListener(syncHistoryViewport)});
-  function select(index,{focus=false,scroll=true,user=false}={}){if(user)stopAuto();current=Math.max(0,Math.min(items.length-1,index));buttons.forEach((button,i)=>{const active=i===current;button.classList.toggle('is-active',active);button.setAttribute('aria-selected',String(active));button.tabIndex=active?0:-1});if(!panel.hidden){const controls=historyControls.get(panel);if(controls)setHistoryToolbar(controls)}onSelect(items[current],current,stopAuto);const active=buttons[current];if(scroll)scrollCurrentToTop();if(focus)active.focus({preventScroll:true})}
+  function select(index,{focus=false,scroll=true,user=false}={}){if(user)stopAuto();current=Math.max(0,Math.min(items.length-1,index));if(groups)openGroup(groups[current]);buttons.forEach((button,i)=>{const active=i===current;button.classList.toggle('is-active',active);if(groups)button.setAttribute('aria-current',active?'true':'false');else button.setAttribute('aria-selected',String(active));button.tabIndex=groups?0:(active?0:-1)});if(!panel.hidden){const controls=historyControls.get(panel);if(controls)setHistoryToolbar(controls)}onSelect(items[current],current,stopAuto);const active=buttons[current];if(scroll)scrollCurrentToTop();if(focus)active.focus({preventScroll:true})}
   buttons.forEach((button,i)=>button.addEventListener('click',e=>{if(ignoreClickSelector&&e.target.closest(ignoreClickSelector))return;select(i,{user:true})}));
-  list.addEventListener('keydown',e=>{const keys=['ArrowDown','ArrowUp','Home','End'];if(!keys.includes(e.key))return;e.preventDefault();const target=e.key==='Home'?0:e.key==='End'?items.length-1:current+(e.key==='ArrowDown'?1:-1);select(target,{focus:true,user:true})});
+  if(groups)list.querySelectorAll('.history-group-head').forEach(head=>head.addEventListener('click',()=>{const box=head.closest('.history-group'),g=Number(box.dataset.group);if(head.getAttribute('aria-expanded')==='true'){box.classList.remove('is-open');head.setAttribute('aria-expanded','false');box.querySelector('.history-group-body').hidden=true;stopAuto()}else select(groups.indexOf(g),{user:true})}));
+   list.addEventListener('keydown',e=>{const keys=['ArrowDown','ArrowUp','Home','End'];if(!keys.includes(e.key)||e.target.closest('.history-group-head'))return;e.preventDefault();const target=e.key==='Home'?0:e.key==='End'?items.length-1:current+(e.key==='ArrowDown'?1:-1);select(target,{focus:true,user:true})});
   registerRouteCleanup(()=>clearTimeout(timer));select(0,{scroll:false});restart();const controls={select,stopAuto,startAuto,isAutoPlaying,revealCurrent,autoAvailable:!reduceMotion,get current(){return current},length:items.length};historyControls.set(panel,controls);return controls;
  }
 
@@ -279,13 +287,14 @@ function historyPage(){
   teamPanel.dataset.ready='true';
   const all=CFG.teamPhotos||[],newest=Math.max(...all.map(x=>Number(x.season)),0),items=all.filter(x=>Number(x.season)<newest).sort((a,b)=>Number(b.season)-Number(a.season));
   if(!items.length){teamPanel.innerHTML='<p class="mut">Earlier team photographs will appear here.</p>';return}
+  const tg=historyGroupsHtml(items,x=>x.season,k=>`${k} season`,(x,i)=>`<button class="history-year team-history-entry" type="button" data-team-history-index="${i}"><span>${esc(x.caption)}</span></button>`,'photo','team-hg');
   teamPanel.innerHTML=`<section class="history-experience history-rebuilt team-history-rebuilt">
    <div class="history-visual" aria-live="polite">
     <div class="history-image-frame"><img id="teamHistoryImage" alt=""></div><div class="history-selected-caption"></div>
    </div>
    <div class="history-timeline-shell">
-    <div class="history-timeline team-history-list" role="listbox" tabindex="0" aria-label="Team History photographs">
-     ${items.map((x,i)=>`<button class="history-year team-history-entry" type="button" role="option" aria-selected="${i===0?'true':'false'}" data-team-history-index="${i}"><strong>${esc(x.season)} season</strong><span>${esc(x.caption)}</span></button>`).join('')}
+    <div class="history-timeline team-history-list" role="group" aria-label="Team History photographs by season">
+     ${tg.html}
     </div>
    </div>
   </section>`;
@@ -300,7 +309,7 @@ function historyPage(){
    if(!src){imageFrame.innerHTML='<img id="teamHistoryImage" alt="" hidden>';return}
    renderHistoryImageViewer(imageFrame,{src,alt:item.caption,openLabel:`Open larger view of ${item.caption}`,onOpen:stopAuto});
   }
-  bindHistoryListNavigation({items,buttons,list,panel:teamPanel,onSelect:renderImage});
+  bindHistoryListNavigation({items,buttons,list,panel:teamPanel,onSelect:renderImage,groups:tg.groups});
  }
  function renderEventsHistory(){
   if(eventsPanel.dataset.ready)return;
@@ -308,7 +317,8 @@ function historyPage(){
   const cutoff=recentEventCutoff();
   const items=S.ev.filter(event=>event.date<cutoff).sort((a,b)=>b.date.localeCompare(a.date));
   if(!items.length){eventsPanel.innerHTML='<p class="mut">Older events will appear here once they move beyond the Recent Events window.</p>';const controls={length:0,autoAvailable:false,get current(){return 0},select(){},stopAuto(){},startAuto(){},isAutoPlaying(){return false}};historyControls.set(eventsPanel,controls);setHistoryToolbar(controls);return}
-  eventsPanel.innerHTML=`<section class="history-experience history-rebuilt event-history-rebuilt"><div class="history-visual" aria-live="polite"><div class="history-image-frame"></div><div class="history-selected-caption"></div><div class="history-external-link"></div></div><div class="history-timeline-shell"><div class="history-timeline event-history-list" role="listbox" tabindex="0" aria-label="Events history">${items.map((event,i)=>`<button class="history-year event-history-entry" type="button" role="option" aria-selected="${i===0?'true':'false'}" data-event-history-index="${i}"><strong>${esc(fmtLong(event.date))}</strong><span>${esc(event.title)}${event.detail?` \u2013 ${esc(event.detail)}`:''}</span></button>`).join('')}</div></div></section>`;
+  const eg=historyGroupsHtml(items,e=>e.date.slice(0,4),k=>k,(event,i)=>`<button class="history-year event-history-entry" type="button" data-event-history-index="${i}"><strong>${esc(fmtLong(event.date))}</strong><span>${esc(event.title)}${event.detail?` \u2013 ${esc(event.detail)}`:''}</span></button>`,'event','event-hg');
+  eventsPanel.innerHTML=`<section class="history-experience history-rebuilt event-history-rebuilt"><div class="history-visual" aria-live="polite"><div class="history-image-frame"></div><div class="history-selected-caption"></div><div class="history-external-link"></div></div><div class="history-timeline-shell"><div class="history-timeline event-history-list" role="group" aria-label="Events history by year">${eg.html}</div></div></section>`;
   const list=eventsPanel.querySelector('.event-history-list'),buttons=[...eventsPanel.querySelectorAll('.event-history-entry')],imageFrame=eventsPanel.querySelector('.history-image-frame'),caption=eventsPanel.querySelector('.history-selected-caption'),external=eventsPanel.querySelector('.history-external-link');
   function renderEvent(event,currentIndex,stopAuto){
    const link=event.url?safeHref(event.url,['https:','mailto:']):'';
@@ -319,7 +329,7 @@ function historyPage(){
    imageFrame.hidden=false;
    renderHistoryImageViewer(imageFrame,{src,alt:`${event.title}, ${fmtLong(event.date)}`,openLabel:`Open larger view of ${event.title}`,onOpen:stopAuto});
   }
-  bindHistoryListNavigation({items,buttons,list,panel:eventsPanel,onSelect:renderEvent});
+  bindHistoryListNavigation({items,buttons,list,panel:eventsPanel,onSelect:renderEvent,groups:eg.groups});
  }
  function renderClubHistory(){
   if(clubPanel.dataset.ready)return;

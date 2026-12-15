@@ -1969,3 +1969,20 @@ html[class$="-mode"] .home-panel.home-recent{
 .training-table th:nth-child(4),.training-table td:nth-child(4){width:27%}
 .training-table th,.training-table td{padding:8px 5px;font-size:.82rem;overflow-wrap:break-word}
 }
+
+/* Grouped history (Team by season, Events by year) */
+.history-rebuilt .history-group{margin:0 0 10px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.history-rebuilt .history-group:last-child{margin-bottom:0}
+.history-rebuilt .history-group-title{margin:0;padding:0;font:inherit;line-height:1}
+.history-rebuilt .history-group-head{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;margin:0;padding:12px 14px;border:0;border-radius:0;background:var(--navy);color:#fff;font:700 1.05rem/1.2 inherit;text-align:left;cursor:pointer;box-shadow:none;transform:none}
+.history-rebuilt .history-group-head span{flex:1}
+.history-rebuilt .history-group-head em{font-style:normal;font-weight:500;font-size:.85rem;opacity:.85}
+.history-rebuilt .history-group-head::after{content:"";flex:none;width:9px;height:9px;margin-top:-4px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .16s,margin .16s}
+.history-rebuilt .history-group-head[aria-expanded="true"]::after{margin-top:4px;transform:rotate(225deg)}
+.history-rebuilt .history-group.is-open .history-group-head{background:var(--yel);color:var(--navy)}
+.history-rebuilt .history-group-head:focus-visible{outline:3px solid var(--yel);outline-offset:-3px}
+.history-rebuilt .history-group.is-open .history-group-head:focus-visible{outline-color:var(--navy)}
+.history-rebuilt .history-group-body{padding:8px}
+.history-rebuilt .history-group-body .history-year{margin-bottom:6px}
+.history-rebuilt .history-group-body .history-year:last-child{margin-bottom:0}
+@media(prefers-reduced-motion:reduce){.history-rebuilt .history-group-head::after{transition:none}}

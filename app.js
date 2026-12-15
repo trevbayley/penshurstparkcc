@@ -255,7 +255,7 @@ function historyPage(){
   if(honoursPanel.dataset.ready)return;honoursPanel.dataset.ready='true';
   const boardState=new Map(),stateOf=title=>{if(!boardState.has(title))boardState.set(title,{open:new Set(),newest:false});return boardState.get(title)};
   const figures=a=>{const m=/^(\d+)\/(\d+|\?)$/.exec(a||'');return{w:m?+m[1]:0,r:m&&m[2]!=='?'?+m[2]:Infinity}};
-  const bestFirst=metric=>(a,b)=>{if(metric==='score')return parseInt(b.achievement,10)-parseInt(a.achievement,10);const x=figures(a.achievement),y=figures(b.achievement);return y.w-x.w||(x.r===y.r?0:x.r<y.r?-1:1)};
+  const isJunior=e=>/\(junior\)/i.test(e.name),bestFirst=metric=>(a,b)=>{if(isJunior(a)!==isJunior(b))return isJunior(a)?1:-1;if(metric==='score')return parseInt(b.achievement,10)-parseInt(a.achievement,10);const x=figures(a.achievement),y=figures(b.achievement);return y.w-x.w||(x.r===y.r?0:x.r<y.r?-1:1)};
   const moreLabel=(year,open)=>`${open?'Hide':'Show'} the other performances in ${year}`;
   const groupedMarkup=board=>{
    const st=stateOf(board.title),bd=esc(board.title),batting=board.metric==='score';

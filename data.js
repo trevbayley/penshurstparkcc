@@ -191,7 +191,7 @@ const BOWLING_RAW=`1850: 7-0 J. Duke
 2019: 6-9 Adnan Qureshi; 6-23 Jake Cheesman; 6-26 John Boyden; 5-25 Muhammed Farooqui; 5-33 Luke McAvoy; 5-49 James Beeny
 2020: 6-21 Nicholas Scott; 6-26 Jake Cheesman
 2021: 5-5 Jake Cheesman; 5-18 Andrew Tanner; 5-26 Harry Scott; 5-31 John Elliott; 5-53 Martin Semmens
-2022: 5-1 Charlie Bayley; 5-11 Jake Cheesman
+2022: 5-11 Jake Cheesman; 5-1 Charlie Bayley (Junior)
 2024: 6-17 Nicholas Scott; 6-19 Jake Cheesman; 5-6 Isaac Pottle; 5-10 Ashutosh Gupta; 5-17 Suraj de Silva; 5-21 Neil Hudson; 5-42 Christopher Rawlins
 2025: 7-18 Jake Cheesman; 5-21 Michael Houghton; 5-29 Sam Martin; 5-61 Christopher Rawlins
 2026: 8-17 Jake Cheesman; 5-18 Freddie Mulder; 5-21 Zach Gillespie; 5-22 Tom Fordyce; 5-29 Martin Semmens; 5-33 Ashutosh Gupta; 5-36 Colin Croucher`;
@@ -347,7 +347,7 @@ const AVERAGE_RAW=`1935: D.R.A. Hoblyn
 2022: A.W. Ranson
 2023: A.W. Ranson
 2024: A.W. Ranson
-2025: A.W. Ranson
+2025: A.W. Ranson; 150 E. Matthews (Junior)
 2026: A.W. Ranson`;
 
 // Honours board: presidents, chairs and captains. Batting and bowling honours are built in app.js from the lists above.

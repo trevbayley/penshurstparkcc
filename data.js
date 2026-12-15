@@ -17,6 +17,7 @@ const CFG={w3w:'https://what3words.com/crisp.dates.daily',
   {image:'media/teams/2026-ladies-1st-xi.webp',caption:'Ladies 1st XI 2026',season:2026},
   {image:'media/teams/2026-sunday-1st-xi.webp',caption:'Sunday 1st XI 2026',season:2026},
   {image:'media/teams/2026-sunday-2nd-xi.webp',caption:'Sunday 2nd XI 2026',season:2026},
+  {image:'media/teams/2026-midweek-friendly-xi.webp',caption:'Midweek Friendly XI 2026',season:2026},
   {image:'media/teams/2024-u13-girls-kent-champions.webp',caption:'2024 U13 Girls Kent Champions',season:2024},
   {image:'media/teams/2024-ladies-softball-team-lords.webp',caption:"2024 Ladies Softball team go to Lord's",season:2024},
   {image:'media/teams/2023-touring-side-boys-go-dutch.webp',caption:'2023 Touring side - Boys go Dutch',season:2023},
@@ -385,7 +386,7 @@ const TEAM_DIRECTORY=[
   {name:'Saturday 2nd XI',league:'Kent Village Cricket League Division 7'},
   {name:'Sunday 1st XI',league:'Kent Village Cricket League Division 2',contact:'Adam Ranson',photo:'media/teams/2026-sunday-1st-xi.webp'},
   {name:'Sunday 2nd XI',league:'Friendly matches only',contact:'Jake Cheesman',photo:'media/teams/2026-sunday-2nd-xi.webp'},
-  {name:'Midweek Friendly XI',league:'Friendly matches only',contact:'Jake Cheesman'}
+  {name:'Midweek Friendly XI',league:'Friendly matches only',contact:'Jake Cheesman',photo:'media/teams/2026-midweek-friendly-xi.webp'}
  ]},
  {group:'Senior women hardball',teams:[
   {name:'Women’s 1st XI',league:'Kent Women’s Premiership',photo:'media/teams/2026-ladies-1st-xi.webp'},

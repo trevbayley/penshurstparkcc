@@ -470,7 +470,12 @@ if(CFG.sponsors.length){$('#sponsorList').innerHTML=CFG.sponsors.map(x=>`<li><a 
    else{add(0,board.title,`${e.from}\u2013${e.to}${e.title?`, ${e.title}`:''}`,e.name,`${e.name} ${e.title||''}`,{page:'history',tab:'honours',board:board.title,key:e.from,name:e.name})}
   }));
   S.history.forEach((x,i)=>add(1,'Club history',x[0],x[1],x[1],{page:'history',tab:'club',index:i}));
-  PHOTO_NAMES.forEach(p=>{const i=S.history.findIndex(x=>[].concat(x[2]||[]).includes(p.image));if(i<0)return;const year=String(S.history[i][0]).split('|')[0].trim();p.names.forEach(n=>add(1,'Club history',`${year} \u00b7 named on the photograph`,n,n,{page:'history',tab:'club',index:i}))});
+  const teamItems=teamHistoryItems();
+  PHOTO_NAMES.forEach(p=>{
+   const i=S.history.findIndex(x=>[].concat(x[2]||[]).includes(p.image)),t=teamItems.findIndex(x=>x.image===p.image);
+   if(i>=0){const year=String(S.history[i][0]).split('|')[0].trim();p.names.forEach(n=>add(1,'Club history',`${year} \u00b7 named on the photograph`,n,n,{page:'history',tab:'club',index:i}))}
+   else if(t>=0){p.names.forEach(n=>add(2,'Team history',`${teamItems[t].season} season \u00b7 named on the photograph`,n,n,{page:'history',tab:'team',index:t}))}
+  });
   teamHistoryItems().forEach((x,i)=>add(2,'Team history',`${x.season} season`,x.caption,x.caption,{page:'history',tab:'team',index:i}));
   const old=eventHistoryItems();
   S.ev.forEach(ev=>{const i=old.indexOf(ev),text=`${ev.title} ${ev.detail||''}`;add(3,i>=0?'Events history':'Events',fmtLong(ev.date),`${ev.title}${ev.detail?` \u2013 ${ev.detail}`:''}`,text,i>=0?{page:'history',tab:'events',index:i}:{page:'home'})});

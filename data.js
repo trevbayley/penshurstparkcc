@@ -347,7 +347,7 @@ const AVERAGE_RAW=`1935: D.R.A. Hoblyn
 2022: A.W. Ranson
 2023: A.W. Ranson
 2024: A.W. Ranson
-2025: A.W. Ranson; 150 E. Matthews (Junior)
+2025: A.W. Ranson; E. Matthews (Junior)
 2026: A.W. Ranson`;
 
 // Honours board: presidents, chairs and captains. Batting and bowling honours are built in app.js from the lists above.

@@ -352,6 +352,15 @@ const AVERAGE_RAW=`1935: D.R.A. Hoblyn
 2026: A.W. Ranson`;
 
 // Honours board: presidents, chairs and captains. Batting and bowling honours are built in app.js from the lists above.
+// Names printed or handwritten on old team photographs, so they can be found with "Find a name".
+// Each image must match an image used by an entry in the Club history list above.
+const PHOTO_NAMES=[
+ {image:'media/history/1901-penshurst-park-1st-xi-team-photo-1.webp',names:['H. C. Pinckney','L. Martin (Umpire)','H. Willoughby','A. Duke','J. M. Farrington','H. V. Fletcher (Hon. Sec.)','J. Pocock','E. Baker (Capt.)','F. Arnold (President)','H. G. Taylor (Sub.-Capt.)','H. Duke','G. Moon','G. H. Drummond']},
+ {image:'media/history/early-1900s-penshurst-park-cricket-club.webp',names:['W. Fenner','G. Edwards','Rev. W. Horsley','W. L. Taylor','S. Hollingsworth','G. Chandler (Scorer)','G. Ringham','H. J. Turner','W. Taylor','C. Coleman','C. N. Edwards (Umpire)','J. Holingsworth (Scorer)','C. H. Taylor','A. G. Edwards','W. G. Goodwin (Capt.)','S. S. Stacey (Vice-Capt.)','T. H. Turner (Hon. Sec.)','A. Minturn']},
+ {image:'media/history/1959-penshurst-park-advertiser-shield.webp',names:['J. Hemsley','A. Hazeldere','P. Gillespie','A. Hill','J. Lambert','H. W. Maude','F. Coulstock','D. G. Goodwin','V. Du Buisson','H. F. Hunter','E. Meade']},
+ {image:'media/history/1961-australia-at-penshurst-park.webp',names:['Bobby Simpson','John Baldock','Ron Winstone','Jack Walters','Charlie Miller','Peter Burge','Ritchie Benaud','Noel Harvey','Terry Gunn','John Bennett']},
+ {image:'media/history/1984-penshurst-linton-park.webp',names:['M. Jenner (Penshurst Park)','V. Prior (Penshurst Park)','A. Robertson (Penshurst Park)','M. Himms (Penshurst Park)','J. Boyden (Penshurst Park)','J. Lambert (Capt., Penshurst Park)','F. Manville (Penshurst Park)','M. Fowler (Penshurst Park)','J. Littlechild (Penshurst Park)','M. Irens (Penshurst Park)','R. Grayland (Penshurst Park)','J. Hall (Linton Park)','J. Hammond (Linton Park)','A. Nicholls (Linton Park)','R. Lines (Linton Park)','J. Harris (Capt., Linton Park)']}
+];
 const HONOURS_ROLES=[
  {title:'President',entries:[
   {from:'1723',to:'1737',name:'John Sidney',title:'6th Earl of Leicester'},

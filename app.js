@@ -500,7 +500,7 @@ if(CFG.sponsors.length){$('#sponsorList').innerHTML=CFG.sponsors.map(x=>`<li><a 
  }
  function build(){
   dialog=document.createElement('dialog');dialog.className='name-search-dialog';dialog.setAttribute('aria-labelledby','nsTitle');
-  dialog.innerHTML='<form method="dialog" class="ns-head"><h2 id="nsTitle">Find a name</h2><button class="ns-close" aria-label="Close search">\u00d7</button></form><label for="nsInput" class="sr-only">Name to find</label><input id="nsInput" type="search" autocomplete="off" spellcheck="false" placeholder="Type a name, for example Ranson"><p class="ns-status" aria-live="polite"></p><ol class="ns-results"></ol>';
+  dialog.innerHTML='<form method="dialog" class="ns-head"><h2 id="nsTitle">Find a name</h2><button class="ns-close" aria-label="Close search">\u00d7</button></form><label for="nsInput" class="sr-only">Name to find</label><input id="nsInput" type="search" autocomplete="off" spellcheck="false" placeholder="Type a name, for example Duke"><p class="ns-status" aria-live="polite"></p><ol class="ns-results"></ol>';
   document.body.appendChild(dialog);
   input=dialog.querySelector('#nsInput');status=dialog.querySelector('.ns-status');list=dialog.querySelector('.ns-results');
   input.addEventListener('input',render);

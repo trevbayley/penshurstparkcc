@@ -355,6 +355,7 @@ const AVERAGE_RAW=`1935: D.R.A. Hoblyn
 // Names printed or handwritten on old team photographs, so they can be found with "Find a name".
 // Each image must match an image used by an entry in the Club history list above.
 const PHOTO_NAMES=[
+ {image:'media/teams/2026-saturday-1st-xi.webp',names:['Alexander Irens','Duncan Irens','Martin Semmens','Harry McGahn','Christopher Rawlins','Fred Griffiths','Charlie Bayley','Alex Banks','Jake Cheesman','Adam Ranson','Theo Rimmer']},
  {image:'media/teams/2021-saturday-2nd-xi.webp',names:['Colin Croucher','Adam Pooley','Andy Tanner','Harry Scott','Nicholas Scott','Theo Rimmer','Peter Lyddon','David Smith','Jonesy','Trev Bayley','Simon Leegood','Adnan Qureshi','John Boyden','Keith Stone']},
  {image:'media/teams/2023-touring-side-boys-go-dutch.webp',names:['Nicholas Scott (Seated)','Jake Cheesman','Kyle Heins','John Hudson (Manager)','Neil Hudson']},
  {image:'media/history/1901-penshurst-park-1st-xi-team-photo-1.webp',names:['H. C. Pinckney','L. Martin (Umpire)','H. Willoughby','A. Duke','J. M. Farrington','H. V. Fletcher (Hon. Sec.)','J. Pocock','E. Baker (Capt.)','F. Arnold (President)','H. G. Taylor (Sub.-Capt.)','H. Duke','G. Moon','G. H. Drummond']},

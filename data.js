@@ -352,6 +352,15 @@ const AVERAGE_RAW=`1935: D.R.A. Hoblyn
 2026: A.W. Ranson`;
 
 // Honours board: presidents, chairs and captains. Batting and bowling honours are built in app.js from the lists above.
+// Names printed or handwritten on old team photographs, so they can be found with "Find a name".
+// Each image must match an image used by an entry in the Club history list above.
+const PHOTO_NAMES=[
+ {image:'media/history/1901-penshurst-park-1st-xi-team-photo-1.webp',names:['H. C. Pinckney','L. Martin (Umpire)','H. Willoughby','A. Duke','J. M. Farrington','H. V. Fletcher (Hon. Sec.)','J. Pocock','E. Baker (Capt.)','F. Arnold (President)','H. G. Taylor (Sub.-Capt.)','H. Duke','G. Moon','G. H. Drummond']},
+ {image:'media/history/early-1900s-penshurst-park-cricket-club.webp',names:['W. Fenner','G. Edwards','Rev. W. Horsley','W. L. Taylor','S. Hollingsworth','G. Chandler (Scorer)','G. Ringham','H. J. Turner','W. Taylor','C. Coleman','C. N. Edwards (Umpire)','J. Hollingsworth (Scorer)','C. H. Taylor','A. G. Edwards','W. G. Goodwin (Capt.)','S. S. Stacey (Vice-Capt.)','T. H. Turner (Hon. Sec.)','A. Minturn']},
+ {image:'media/history/1959-penshurst-park-advertiser-shield.webp',names:['J. Hemsley','A. Hazeldene','P. Gillespie','A. Hill','J. Lambert','H. W. Maude','F. Coulstock','D. G. Goodwin','V. Du Buisson','H. F. Hunter','E. Meade']},
+ {image:'media/history/1961-australia-at-penshurst-park.webp',names:['Bob Simpson','John Baldock','Ron Winstone','Charlie Dadswell','Jack Walters','Charlie Miller','Peter Burge','Richie Benaud','Neil Harvey','Terry Gunn','John Wilmot','John Bennett']},
+ {image:'media/history/1984-penshurst-linton-park.webp',names:['Jim Hall (Linton Park)','Tim Theobald (Linton Park)','A. Marshall (Linton Park)','Ian Brattle (Linton Park)','Trevor Back (Linton Park)','Mike Elworthy (Linton Park)','Ian Hammond (Linton Park)','A. Nichols (Linton Park)','Paul Bowles (Linton Park)','Bob Lines (Linton Park)','Jon Harris (Captain, Linton Park)','Mark Jenner (Penshurst Park)','V. Prior (Penshurst Park)','Alan Robertson (Penshurst Park)','M. Mimms (Penshurst Park)','John Boyden (Penshurst Park)','John Lambert (Captain, Penshurst Park)','Francis Manville (Penshurst Park)','M. Fowler (Penshurst Park)','Jim Littlechild (Penshurst Park)','Nick Irens (Penshurst Park)','Paul Grayland (Penshurst Park)']}
+];
 const HONOURS_ROLES=[
  {title:'President',entries:[
   {from:'1723',to:'1737',name:'John Sidney',title:'6th Earl of Leicester'},

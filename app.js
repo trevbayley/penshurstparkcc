@@ -79,6 +79,9 @@ const isPH=u=>!u||/^https?:\/\/(?:www\.)?example\.com(?:\/|$)/i.test(u);
 const pages={home,aboutus,history:historyPage,members,teams,joinus,fundraising,admin};
 const routeCleanups=[];
 const registerRouteCleanup=fn=>routeCleanups.push(fn);
+let pendingJump=null;
+const teamHistoryItems=()=>{const all=CFG.teamPhotos||[],newest=Math.max(...all.map(x=>Number(x.season)),0);return all.filter(x=>Number(x.season)<newest).sort((a,b)=>Number(b.season)-Number(a.season))};
+const eventHistoryItems=()=>{const cutoff=recentEventCutoff();return S.ev.filter(event=>event.date<cutoff).sort((a,b)=>b.date.localeCompare(a.date))};
 function cleanupRoute(){while(routeCleanups.length){try{routeCleanups.pop()()}catch(error){console.error('Route cleanup failed',error)}}}
 /* Clean URLs: every page lives at <site folder>/<name>/ (home is the folder itself), e.g. /history/. The site folder is worked out from where app.js was loaded, so the site also works from a sub-folder. Old hash links such as /#history still work and are upgraded to the clean form. Opened straight from disk (file://), browsers cannot show a different address per page, so the address stays on index.html (no #) while Back/Forward still work. */
 const SITE_ORIGIN='https://penshurstparkcc.com';
@@ -96,7 +99,7 @@ function nav(){const p=cur;
  const labels={home:'Home',aboutus:'About us',history:'History',members:'Members area',teams:'Our teams',joinus:'Join us',fundraising:'Fundraising',admin:'Site updates'};
  const a=k=>`<a href="${urlFor(k)}" class="${k==p?'on':''}" ${k==p?'aria-current="page"':''}>${labels[k]}</a>`;const links=['home','aboutus','history','members','teams','joinus'].map(a);
  links.push(isPH(CFG.booking)?'<span class="navsoon" aria-disabled="true" title="Book a Net - coming soon">Book a Net - coming soon</span>':`<a href="${safeHref(CFG.booking)}" target="_blank" rel="noopener noreferrer">Bookings ↗</a>`,a('fundraising'));
- $('#nav').innerHTML=links.join('')}
+ links.push('<button type="button" class="nav-search" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15 15l6 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>Find a name</span></button>');$('#nav').innerHTML=links.join('')}
 let initialRoute=true;
 
 function enhancePageMedia(){
@@ -280,12 +283,13 @@ function historyPage(){
    show(first);if(act!=='sort')pair.querySelectorAll('.honours-scroll').forEach((box,i)=>{box.scrollTop=tops[i]||0});
    const again=[...pair.querySelectorAll('button[data-act]')].find(x=>x.dataset.act===act&&x.dataset.board===board.title);if(again)again.focus()});
   const mq=window.matchMedia('(max-width:760px)'),onChange=()=>show(first);if(mq.addEventListener)mq.addEventListener('change',onChange);else mq.addListener(onChange);registerRouteCleanup(()=>{if(mq.removeEventListener)mq.removeEventListener('change',onChange);else mq.removeListener(onChange)});show(0);
+  honoursPanel.focusEntry=(title,key,name)=>{const idx=HONOURS_BOARD.findIndex(b=>b.title===title);if(idx<0)return;const board=HONOURS_BOARD[idx],count=visibleCount();if(board.grouped)stateOf(title).open.add(key);show(idx-(idx%count));const art=[...pair.querySelectorAll('.honours-board')].find(a=>a.querySelector('h2').textContent===title);if(!art)return;const nameOf=li=>(li.querySelector('.honours-name')||li.querySelector('strong'))?.textContent.trim();const hit=[...art.querySelectorAll('li')].find(li=>nameOf(li)===name&&li.firstElementChild?.textContent.trim()===key);if(!hit)return;setTimeout(()=>{hit.scrollIntoView({block:'center'});hit.classList.add('search-hit');setTimeout(()=>hit.classList.remove('search-hit'),6000)},120)};
   historyControls.set(honoursPanel,{length:0,autoAvailable:false,get current(){return 0},select(){},stopAuto(){},startAuto(){},isAutoPlaying(){return false}});
  }
  function renderTeamHistory(){
   if(teamPanel.dataset.ready)return;
   teamPanel.dataset.ready='true';
-  const all=CFG.teamPhotos||[],newest=Math.max(...all.map(x=>Number(x.season)),0),items=all.filter(x=>Number(x.season)<newest).sort((a,b)=>Number(b.season)-Number(a.season));
+  const items=teamHistoryItems();
   if(!items.length){teamPanel.innerHTML='<p class="mut">Earlier team photographs will appear here.</p>';return}
   const tg=historyGroupsHtml(items,x=>x.season,k=>`${k} season`,(x,i)=>`<button class="history-year team-history-entry" type="button" data-team-history-index="${i}"><span>${esc(x.caption)}</span></button>`,'photo','team-hg');
   teamPanel.innerHTML=`<section class="history-experience history-rebuilt team-history-rebuilt">
@@ -314,8 +318,7 @@ function historyPage(){
  function renderEventsHistory(){
   if(eventsPanel.dataset.ready)return;
   eventsPanel.dataset.ready='true';
-  const cutoff=recentEventCutoff();
-  const items=S.ev.filter(event=>event.date<cutoff).sort((a,b)=>b.date.localeCompare(a.date));
+  const items=eventHistoryItems();
   if(!items.length){eventsPanel.innerHTML='<p class="mut">Older events will appear here once they move beyond the Recent Events window.</p>';const controls={length:0,autoAvailable:false,get current(){return 0},select(){},stopAuto(){},startAuto(){},isAutoPlaying(){return false}};historyControls.set(eventsPanel,controls);setHistoryToolbar(controls);return}
   const eg=historyGroupsHtml(items,e=>e.date.slice(0,4),k=>k,(event,i)=>`<button class="history-year event-history-entry" type="button" data-event-history-index="${i}"><strong>${esc(fmtLong(event.date))}</strong><span>${esc(event.title)}${event.detail?` \u2013 ${esc(event.detail)}`:''}</span></button>`,'event','event-hg');
   eventsPanel.innerHTML=`<section class="history-experience history-rebuilt event-history-rebuilt"><div class="history-visual" aria-live="polite"><div class="history-image-frame"></div><div class="history-selected-caption"></div><div class="history-external-link"></div></div><div class="history-timeline-shell"><div class="history-timeline event-history-list" role="group" aria-label="Events history by year">${eg.html}</div></div></section>`;
@@ -374,6 +377,16 @@ function historyPage(){
  renderClubHistory()
  const initialControls=historyControls.get(clubPanel);
  if(initialControls)setHistoryToolbar(initialControls);
+ if(pendingJump&&pendingJump.page==='history'){
+  const j=pendingJump;pendingJump=null;
+  const tab=$('#'+({honours:'honoursHistoryTab',club:'clubHistoryTab',team:'teamHistoryTab',events:'eventsHistoryTab'})[j.tab]);
+  if(tab){
+   selectTab(tab,false);
+   if(j.tab==='honours')honoursPanel.focusEntry?.(j.board,j.key,j.name);
+   else{const c=historyControls.get(j.tab==='club'?clubPanel:j.tab==='team'?teamPanel:eventsPanel);if(c){c.stopAuto?.();c.select(j.index,{user:true})}}
+   setTimeout(()=>document.querySelector('.history-tabs')?.scrollIntoView({block:'start'}),60);
+  }
+ }
 }
 function members(){
  const today=new Date();
@@ -392,6 +405,15 @@ function teams(){
  $('#app').innerHTML=`<h1 class="page-title">Our teams</h1><p class="teams-intro">Choose a section to view our coaching or playing teams.</p><section class="teams-directory" aria-label="Penshurst Park Cricket Club teams">${coaching}${groups}</section><section class="card teams-play-cricket" aria-labelledby="play-cricket-teams-title"><h2 id="play-cricket-teams-title">Fixtures, results and statistics</h2><p>Visit Play-Cricket for published team fixtures, results, tables and player statistics.</p><a class="btn y" href="https://penshurstpark.play-cricket.com/Teams" target="_blank" rel="noopener noreferrer">View PPCC teams on Play-Cricket ↗</a></section>`;
  document.querySelectorAll('.team-photo-frame').forEach(frame=>{const name=frame.dataset.name;renderHistoryImageViewer(frame,{src:frame.dataset.src,alt:`${name} team photograph`,openLabel:`Open larger view of the ${name} team photograph`});const img=frame.querySelector('.history-zoom-image img');if(img){img.loading='lazy';img.decoding='async'}});
  document.querySelectorAll('.teams-group').forEach(section=>{section.open=false;section.removeAttribute('open')});
+ if(pendingJump&&pendingJump.page==='teams'){
+  const j=pendingJump;pendingJump=null;
+  setTimeout(()=>{
+   const card=[...document.querySelectorAll(j.card==='coach'?'.coach-card':'.team-directory-card')].find(c=>c.querySelector('h3')?.textContent.trim()===j.title);
+   if(!card)return;
+   const group=card.closest('details');if(group)group.open=true;
+   card.scrollIntoView({block:'center'});card.classList.add('search-hit');setTimeout(()=>card.classList.remove('search-hit'),6000);
+  },80);
+ }
 }
 
 function joinus(){$('#app').innerHTML=`<h1 class="page-title">Join us</h1><div class="card"><a class="btn y" href="${safeHref(CFG.form)}" target="_blank" rel="noopener noreferrer">Register as a new member</a> <a class="btn" href="${safeHref(CFG.taster)}" target="_blank" rel="noopener noreferrer">Trial session registration</a> <a class="btn" href="${safeHref(CFG.camp)}" target="_blank" rel="noopener noreferrer">Summer camp registration</a></div><section class="card cricketer-exchange" aria-labelledby="cricketer-exchange-title"><img class="cricketer-exchange-logo" src="media/club/cricketer-exchange.webp" alt="Cricketer Exchange"><div><h2 id="cricketer-exchange-title">Cricketer Exchange</h2><a class="btn y" href="https://cricketerexchange.com/club/penshurst-park-cricket-club" target="_blank" rel="noopener noreferrer">View Penshurst Park CC on Cricketer Exchange ↗</a></div></section><div class="join-posters"><section class="poster-card"><h2>Recruitment poster</h2><img id="poster2026" loading="lazy" decoding="async" src="media/posters/recruitment-poster.webp" alt="Penshurst Park recruitment poster 2026"><div class="poster-actions"><button type="button" class="y" data-save-poster="poster2026" data-filename="Penshurst-Park-Recruitment-2026.webp">Save poster</button><button type="button" data-print-poster="poster2026">Send to printer</button></div></section><section class="poster-card"><h2>Youth recruitment poster</h2><img id="poster2027" loading="lazy" decoding="async" src="media/posters/youth-recruitment-poster.webp" alt="Penshurst Park youth recruitment poster 2027"><div class="poster-actions"><button type="button" class="y" data-save-poster="poster2027" data-filename="Penshurst-Park-Youth-Recruitment-2027.webp">Save poster</button><button type="button" data-print-poster="poster2027">Send to printer</button></div></section></div>`;initPosterActions()}
@@ -436,6 +458,57 @@ const SOCIAL_ICONS={
 };
 $('#soc').innerHTML=CFG.social.map(s=>{const name=s[0],url=s[1],icon=SOCIAL_ICONS[name]||esc(name);return externalLink(url,`${icon}<span class="sr-only">${esc(name)}</span>`,{className:'btn social-btn',title:`Open ${name}`,ariaLabel:`Open ${name} (opens in a new tab)`,rawLabel:true})}).join('');
 if(CFG.sponsors.length){$('#sponsorList').innerHTML=CFG.sponsors.map(x=>`<li><a href="${safeHref(x[1],['https:','mailto:'])}" target="_blank" rel="noopener noreferrer">${x[2]?`<img src="${safeAsset(x[2])}" loading="lazy" decoding="async" alt="${esc(x[0])}">`:esc(x[0])}</a></li>`).join('');$('#sponsors').hidden=false}
+/* Name search: finds a name on the honours boards, history, events and teams, and jumps to that place. */
+(function initNameSearch(){
+ const norm=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[.,'\u2019()\-]/g,' ').replace(/\s+/g,' ').trim();
+ let index=null;
+ function buildIndex(){
+  const out=[];
+  const add=(cat,label,sub,name,text,jump)=>out.push({cat,label,sub,name,text:norm(text||name),jump});
+  HONOURS_BOARD.forEach(board=>board.entries.forEach(e=>{
+   if(board.kind==='performance'){add(0,board.title,`${e.year}${e.achievement&&!board.noValue?` \u2013 ${e.achievement}`:''}`,e.name,e.name,{page:'history',tab:'honours',board:board.title,key:e.year,name:e.name})}
+   else{add(0,board.title,`${e.from}\u2013${e.to}${e.title?`, ${e.title}`:''}`,e.name,`${e.name} ${e.title||''}`,{page:'history',tab:'honours',board:board.title,key:e.from,name:e.name})}
+  }));
+  S.history.forEach((x,i)=>add(1,'Club history',x[0],x[1],x[1],{page:'history',tab:'club',index:i}));
+  teamHistoryItems().forEach((x,i)=>add(2,'Team history',`${x.season} season`,x.caption,x.caption,{page:'history',tab:'team',index:i}));
+  const old=eventHistoryItems();
+  S.ev.forEach(ev=>{const i=old.indexOf(ev),text=`${ev.title} ${ev.detail||''}`;add(3,i>=0?'Events history':'Events',fmtLong(ev.date),`${ev.title}${ev.detail?` \u2013 ${ev.detail}`:''}`,text,i>=0?{page:'history',tab:'events',index:i}:{page:'home'})});
+  COACHING_TEAM.forEach(c=>add(4,'Coaching team',(c.roles||[]).join(', '),c.name,c.name,{page:'teams',card:'coach',title:c.name}));
+  TEAM_DIRECTORY.forEach(g=>g.teams.forEach(t=>{if(t.contact)add(4,'Our teams',`${t.name} contact`,t.contact,t.contact,{page:'teams',card:'team',title:t.name})}));
+  return out;
+ }
+ const groupNames=['Honours boards','Club history','Team history','Events','Teams and coaches'];
+ let dialog=null,input,status,list,results=[];
+ function mark(text,tokens){
+  let html=esc(text);
+  tokens.filter(t=>t.length>1).forEach(t=>{html=html.replace(new RegExp(`(${t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')})(?![^<]*>)`,'gi'),'<mark>$1</mark>')});
+  return html;
+ }
+ function render(){
+  const q=norm(input.value),tokens=q.split(' ').filter(Boolean);
+  if(q.length<2){results=[];list.innerHTML='';status.textContent='Type at least two letters of a name.';return}
+  results=(index||(index=buildIndex())).filter(r=>tokens.every(t=>r.text.includes(t)));
+  if(!results.length){list.innerHTML='';status.textContent='No matches. Try just the surname.';return}
+  status.textContent=`${results.length} ${results.length===1?'place':'places'} found. Choose one to go there.`;
+  let last=-1,html='';
+  results.forEach((r,i)=>{
+   if(r.cat!==last){last=r.cat;const n=results.filter(x=>x.cat===r.cat).length;html+=`<li class="ns-group" role="presentation">${groupNames[r.cat]} <span>(${n})</span></li>`}
+   const shown=r.name.length>110?r.name.slice(0,107)+'\u2026':r.name;
+   html+=`<li><button type="button" class="ns-result" data-i="${i}"><span class="ns-place">${esc(r.label)} \u00b7 ${esc(r.sub)}</span><span class="ns-name">${mark(shown,tokens)}</span></button></li>`;
+  });
+  list.innerHTML=html;
+ }
+ function build(){
+  dialog=document.createElement('dialog');dialog.className='name-search-dialog';dialog.setAttribute('aria-labelledby','nsTitle');
+  dialog.innerHTML='<form method="dialog" class="ns-head"><h2 id="nsTitle">Find a name</h2><button class="ns-close" aria-label="Close search">\u00d7</button></form><label for="nsInput" class="sr-only">Name to find</label><input id="nsInput" type="search" autocomplete="off" spellcheck="false" placeholder="Type a name, for example Duke"><p class="ns-status" aria-live="polite"></p><ol class="ns-results"></ol>';
+  document.body.appendChild(dialog);
+  input=dialog.querySelector('#nsInput');status=dialog.querySelector('.ns-status');list=dialog.querySelector('.ns-results');
+  input.addEventListener('input',render);
+  dialog.addEventListener('click',e=>{if(e.target===dialog){dialog.close();return}const b=e.target.closest('.ns-result');if(!b)return;const r=results[Number(b.dataset.i)];if(!r)return;pendingJump=r.jump;dialog.close();goTo(r.jump.page)});
+ }
+ function open(){if(!dialog)build();closeMenu();dialog.showModal();input.select();render()}
+ document.addEventListener('click',e=>{if(e.target.closest('.nav-search'))open()});
+})();
 syncUrl();{const brand=document.querySelector('a.brand');if(brand)brand.setAttribute('href',urlFor('home'))}route();
 
 // Discourage casual saving of club photographs while leaving logos/posters unaffected.

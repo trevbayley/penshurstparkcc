@@ -355,6 +355,7 @@ const AVERAGE_RAW=`1935: D.R.A. Hoblyn
 // Names printed or handwritten on old team photographs, so they can be found with "Find a name".
 // Each image must match an image used by an entry in the Club history list above.
 const PHOTO_NAMES=[
+ {image:'media/teams/2023-touring-side-boys-go-dutch.webp',names:['Nicholas Scott (Seated)','Jake Cheesman','Kyle Hines','John Hudson (Manager)','Neil Hudson']},
  {image:'media/history/1901-penshurst-park-1st-xi-team-photo-1.webp',names:['H. C. Pinckney','L. Martin (Umpire)','H. Willoughby','A. Duke','J. M. Farrington','H. V. Fletcher (Hon. Sec.)','J. Pocock','E. Baker (Capt.)','F. Arnold (President)','H. G. Taylor (Sub.-Capt.)','H. Duke','G. Moon','G. H. Drummond']},
  {image:'media/history/early-1900s-penshurst-park-cricket-club.webp',names:['W. Fenner','G. Edwards','Rev. W. Horsley','W. L. Taylor','S. Hollingsworth','G. Chandler (Scorer)','G. Ringham','H. J. Turner','W. Taylor','C. Coleman','C. N. Edwards (Umpire)','J. Hollingsworth (Scorer)','C. H. Taylor','A. G. Edwards','W. G. Goodwin (Capt.)','S. S. Stacey (Vice-Capt.)','T. H. Turner (Hon. Sec.)','A. Minturn']},
  {image:'media/history/1959-penshurst-park-advertiser-shield.webp',names:['J. Hemsley','A. Hazeldene','P. Gillespie','A. Hill','J. Lambert','H. W. Maude','F. Coulstock','D. G. Goodwin','V. Du Buisson','H. F. Hunter','E. Meade']},

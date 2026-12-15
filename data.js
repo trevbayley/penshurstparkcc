@@ -355,6 +355,7 @@ const AVERAGE_RAW=`1935: D.R.A. Hoblyn
 // Names printed or handwritten on old team photographs, so they can be found with "Find a name".
 // Each image must match an image used by an entry in the Club history list above.
 const PHOTO_NAMES=[
+ {image:'media/teams/2026-sunday-2nd-xi.webp',names:['Adam Ranson','Charlie Scott','Jake Cheesman','Theo Rimmer','James Huddy','Graham Nicholls','Charlie Bayley','Isaac Pottle','Ashutosh Gupta','Dhruven Patel']},
  {image:'media/teams/2026-sunday-1st-xi.webp',names:['Fred Griffiths','Neil Hudson','Kyle Heins','Charlie Scott','Alex Hanwell','Adam Ranson','James Huddy','Harry Scott','Jake Cheesman','Theo Rimmer','Christopher Rawlins']},
  {image:'media/teams/2026-saturday-1st-xi.webp',names:['Alexander Irens','Duncan Irens','Martin Semmens','Harry McGahn','Christopher Rawlins','Fred Griffiths','Charlie Bayley','Alex Banks','Jake Cheesman','Adam Ranson','Theo Rimmer']},
  {image:'media/teams/2021-saturday-2nd-xi.webp',names:['Colin Croucher','Adam Pooley','Andy Tanner','Harry Scott','Nicholas Scott','Theo Rimmer','Peter Lyddon','David Smith','Jonesy','Trev Bayley','Simon Leegood','Adnan Qureshi','John Boyden','Keith Stone']},

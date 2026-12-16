@@ -2047,3 +2047,8 @@ nav .nav-search:hover{background:var(--yel);color:var(--navy);border-color:var(-
 .sponsors li{max-width:100%}
 .sponsors a{max-width:100%}
 .sponsors img{max-width:100%}
+
+.history-zoom-image{position:relative}
+.pn-mark{position:absolute;transform:translate(-50%,-50%);border:3px solid #f2c200;border-radius:8px;background:rgba(255,226,74,.35);box-shadow:0 0 0 2px rgba(8,42,87,.55),0 0 18px rgba(242,194,0,.7);pointer-events:none;animation:pnPulse 1.4s ease-in-out 3}
+@keyframes pnPulse{50%{box-shadow:0 0 0 2px rgba(8,42,87,.55),0 0 30px 6px rgba(242,194,0,.95)}}
+@media (prefers-reduced-motion:reduce){.pn-mark{animation:none}}

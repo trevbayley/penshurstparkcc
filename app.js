@@ -76,7 +76,7 @@ const fmt=d=>new Date(d+'T00:00').toLocaleDateString('en-GB',{weekday:'short',da
 const today=iso(new Date());
 const recentEventCutoff=()=>iso(new Date(Date.now()-30*24*60*60*1000));
 const isPH=u=>!u||/^https?:\/\/(?:www\.)?example\.com(?:\/|$)/i.test(u);
-const pages={home,aboutus,history:historyPage,members,teams,joinus,fundraising,admin};
+const pages={home,aboutus,history:historyPage,members,teams,joinus,fundraising};
 const routeCleanups=[];
 const registerRouteCleanup=fn=>routeCleanups.push(fn);
 let pendingJump=null;
@@ -98,7 +98,7 @@ function currentKey(){if(HASH_MODE){const st=history.state&&history.state.page;r
 let cur=currentKey();
 function syncUrl(){if(HASH_MODE){if(legacyHashKey()){try{history.replaceState({page:cur},'',location.pathname+location.search)}catch(e){}}return}const legacy=legacyHashKey();if(location.pathname!==urlFor(cur)||legacy){try{history.replaceState(null,'',urlFor(cur)+location.search+(legacy?'':location.hash))}catch(e){}}}
 function nav(){const p=cur;
- const labels={home:'Home',aboutus:'About us',history:'History',members:'Members area',teams:'Our teams',joinus:'Join us',fundraising:'Fundraising',admin:'Site updates'};
+ const labels={home:'Home',aboutus:'About us',history:'History',members:'Members area',teams:'Our teams',joinus:'Join us',fundraising:'Fundraising'};
  const a=k=>`<a href="${urlFor(k)}" class="${k==p?'on':''}" ${k==p?'aria-current="page"':''}>${labels[k]}</a>`;const links=['home','aboutus','history','members','teams','joinus'].map(a);
  links.push(isPH(CFG.booking)?'<span class="navsoon" aria-disabled="true" title="Book a Net - coming soon">Book a Net - coming soon</span>':`<a href="${safeHref(CFG.booking)}" target="_blank" rel="noopener noreferrer">Bookings ↗</a>`,a('fundraising'));
  links.push('<button type="button" class="nav-search" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15 15l6 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>Find a name</span></button>');$('#nav').innerHTML=links.join('')}
@@ -106,7 +106,7 @@ let initialRoute=true;
 
 function enhancePageMedia(){
  document.querySelectorAll('#app img:not(.hero-logo):not(.hero-ball-grass),#sponsorList img').forEach(img=>{img.loading='lazy';img.decoding='async'});
- document.querySelectorAll('#app iframe').forEach(frame=>{frame.loading='lazy';if(!frame.referrerPolicy)frame.referrerPolicy='no-referrer-when-downgrade'});
+ document.querySelectorAll('#app iframe').forEach(frame=>{frame.loading='lazy';if(!frame.referrerPolicy)frame.referrerPolicy='strict-origin-when-cross-origin'});
 }
 function route(){
  cleanupRoute();
@@ -114,8 +114,7 @@ function route(){
  nav();
  pages[k]();
  enhancePageMedia();
- document.title=`${({home:'Home',aboutus:'About us',members:'Members area',teams:'Our teams',joinus:'Join us',admin:'Site updates'})[k]||k[0].toUpperCase()+k.slice(1)} | Penshurst Park Cricket Club`;
- {let rm=document.querySelector('meta[name="robots"]');if(k==='admin'){if(!rm){rm=document.createElement('meta');rm.name='robots';document.head.appendChild(rm)}rm.content='noindex,nofollow'}else if(rm)rm.remove()}
+ document.title=`${({home:'Home',aboutus:'About us',members:'Members area',teams:'Our teams',joinus:'Join us'})[k]||k[0].toUpperCase()+k.slice(1)} | Penshurst Park Cricket Club`;
  if(!HASH_MODE&&location.origin===SITE_ORIGIN){const pageUrl=SITE_ORIGIN+urlFor(k);document.querySelector('link[rel="canonical"]')?.setAttribute('href',pageUrl);document.querySelector('meta[property="og:url"]')?.setAttribute('content',pageUrl)}
  window.scrollTo(0,0);
  if(!initialRoute&&k!=='home'){
@@ -528,9 +527,6 @@ function initPosterActions(){
  }))
 }
 function fundraising(){$('#app').innerHTML=`<h1 class="page-title">Fundraising</h1><section class="card"><p>The fundraising committee welcomes members, suggestions and contributions. We will shortly be raising funds towards some major projects, including the extension of our fabulous clubhouse.</p></section><section class="card fundraising-sponsor" aria-labelledby="sponsor-title"><h2 id="sponsor-title">Join as a Sponsor</h2><p>Interested in supporting Penshurst Park Cricket Club? Get in touch to discuss sponsorship opportunities.</p><p><a class="btn y" href="mailto:jake_cheesman@yahoo.com?subject=Becoming%20a%20sponsor%20of%20PPCC">Join as a Sponsor</a></p></section><section class="card"><section aria-labelledby="easyfundraising-title"><h2 id="easyfundraising-title">Easyfundraising</h2><p>Our easyfundraising page is available all year round and can help make some funds for the club. It can be used to turn everyday online shopping into FREE donations when you use it to shop, with over 8,000 retailers such as eBay, John Lewis &amp; Partners, Argos, ASOS and Tesco.</p><p>Register here and we'll get an extra £5 when you reach your first £5 in donations:</p><a class="btn y" href="https://www.easyfundraising.org.uk/support-a-good-cause/step-1/?invite=ZI7EXX&amp;referral-campaign=c2s&amp;utm_campaign=web-referral&amp;utm_medium=referral&amp;utm_source=whatsapp&amp;char=186585" target="_blank" rel="noopener noreferrer">Register with Easyfundraising ↗</a></section></section>`}
-function admin(){
- $('#app').innerHTML=`<h1 class="page-title">Admin maintenance</h1><div class="note"><b>No personal data is collected or stored.</b> Permanent club content is stored in <code>data.js</code>. The only thing the browser remembers is a temporary seasonal-theme preview, which is cleared when the tab or browser is closed.</div><div class="card"><h3>How to update the site</h3><ol><li>Open <code>data.js</code> in a text editor.</li><li>Find <code>CLUB_DATA</code> to update recent/upcoming events, the history timeline or the Useful links.</li><li>Find <code>CFG</code> to update club links, contact details, registration forms and sponsors.</li><li>Save the file and republish the site to replace the previous version.</li></ol><p class="mut">Fixtures, results and selections are handled in the external apps. The Booking and Availability/Selection links remain placeholders until those services are ready. Play-Cricket remains an external link only and is not used as a data source.</p></div>`;
-}
 const SOCIAL_ICONS={
  Facebook:'<svg class="social-svg social-facebook" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#1877F2"/><path fill="#fff" d="M27.2 42V27.1h5l.8-5.8h-5.8v-3.7c0-1.7.5-2.8 2.9-2.8h3.1V9.6c-.5-.1-2.4-.2-4.6-.2-4.6 0-7.7 2.8-7.7 7.9v4.4h-5.2v5.8h5.2V42h6.3Z"/></svg>',
  Instagram:'<svg class="social-svg social-instagram" viewBox="0 0 48 48" aria-hidden="true"><defs><radialGradient id="igDesktopGradient" cx="30%" cy="108%" r="115%"><stop offset="0" stop-color="#FFD600"/><stop offset=".28" stop-color="#FF7A00"/><stop offset=".52" stop-color="#FF0169"/><stop offset=".76" stop-color="#D300C5"/><stop offset="1" stop-color="#7638FA"/></radialGradient></defs><circle cx="24" cy="24" r="23" fill="url(#igDesktopGradient)"/><rect x="13" y="13" width="22" height="22" rx="7" fill="none" stroke="#fff" stroke-width="3.2"/><circle cx="24" cy="24" r="5.5" fill="none" stroke="#fff" stroke-width="3.2"/><circle cx="31.4" cy="16.8" r="1.9" fill="#fff"/></svg>',
@@ -567,9 +563,9 @@ if(CFG.sponsors.length){$('#sponsorList').innerHTML=CFG.sponsors.map(x=>`<li><a 
  const groupNames=['Honours boards','Club history','Team history','Events','Teams and coaches'];
  let dialog=null,input,status,list,results=[];
  function mark(text,tokens){
-  let html=esc(text);
-  tokens.filter(t=>t.length>1).forEach(t=>{html=html.replace(new RegExp(`(${t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')})(?![^<]*>)`,'gi'),'<mark>$1</mark>')});
-  return html;
+  const ts=tokens.filter(t=>t.length>1).map(t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));
+  if(!ts.length)return esc(text);
+  return String(text).split(new RegExp(`(${ts.join('|')})`,'gi')).map((p,i)=>i%2?`<mark>${esc(p)}</mark>`:esc(p)).join('');
  }
  function render(){
   const q=norm(input.value),tokens=q.split(' ').filter(Boolean);

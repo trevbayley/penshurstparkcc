@@ -2019,7 +2019,7 @@ nav .nav-search:hover{background:var(--yel);color:var(--navy);border-color:var(-
 .np{margin:0;background:#fff;border-radius:18px;overflow:hidden;box-shadow:var(--shadow-lg);color:#14233f}
 .np-stage{position:relative;line-height:0;overflow:hidden;background:#eef1f4}
 .np-stage>img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
-.np-on .np-hot{position:absolute;width:var(--np-d,9%);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:0;padding:0;background:transparent;cursor:pointer}
+.np-hot{position:absolute;width:var(--np-d,9%);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:0;padding:0;background:transparent;cursor:pointer}
 .np-hot:focus-visible{outline:2px solid var(--yel);outline-offset:2px}
 .np-enlarge{position:absolute;right:10px;top:10px;line-height:1.2;padding:6px 10px;border:1px solid rgba(255,255,255,.8);border-radius:999px;background:rgba(8,18,38,.7);color:#fff;font:inherit;font-size:.8rem;font-weight:700;cursor:zoom-in}
 .np-foot{position:relative;background:#fff;padding:6px 10px 8px;border-top:1px solid #d9dee6}

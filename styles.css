@@ -2061,3 +2061,6 @@ nav .nav-search:hover{background:var(--yel);color:var(--navy);border-color:var(-
 .pn-lab{position:absolute;transform:translate(-50%,-50%);background:transparent;border-radius:6px}
 @media (hover:none){.pn-lab{pointer-events:none}}
 .np-hot.on{background:radial-gradient(circle,rgba(255,255,255,.34) 0,rgba(255,255,255,.22) 50%,rgba(255,255,255,0) 72%);mix-blend-mode:screen}
+
+/* Event dates on the Home page were pale grey on white (4.8:1). Darker for easier reading. */
+#recentEventCycle .mut,#upcomingEventCycle .mut{color:#3f4b63;font-weight:600}

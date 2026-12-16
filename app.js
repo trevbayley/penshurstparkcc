@@ -202,11 +202,11 @@ function photoEntry(src){
  return (typeof PHOTO_NAMES!=='undefined'?PHOTO_NAMES:[]).find(x=>safeAsset(x.image)===src&&Array.isArray(x.pins)&&x.pins.length===x.names.length)||null;
 }
 // A named photograph: the picture with invisible hot spots on each face, and a white footer that lists the
-// names roughly under where each person stands. Hovering (or tapping) a name or a face lights up that person.
+// names roughly under where each person stands. Hovering (or tapping) a face lights up that person's name.
 function namedPhoto(p,alt,{enlarge}={}){
  const fig=document.createElement('figure');fig.className='np';
- fig.innerHTML=`<div class="np-stage"><img src="${safeAsset(p.image)}" alt="${esc(alt)}" decoding="async"><span class="np-spot" aria-hidden="true"></span>${p.names.map((n,i)=>`<button type="button" class="np-hot" data-i="${i}" aria-label="${esc(n)}"></button>`).join('')}${enlarge?'<button type="button" class="np-enlarge">Enlarge</button>':''}</div><figcaption class="np-foot np-flow" aria-label="Who is in the photograph">${p.names.map((n,i)=>`<button type="button" class="np-name" data-i="${i}">${esc(n)}</button>`).join('')}</figcaption>`;
- const stage=fig.querySelector('.np-stage'),img=stage.querySelector('img'),spot=stage.querySelector('.np-spot'),foot=fig.querySelector('.np-foot');
+ fig.innerHTML=`<div class="np-stage"><img src="${safeAsset(p.image)}" alt="${esc(alt)}" decoding="async">${p.names.map((n,i)=>`<button type="button" class="np-hot" data-i="${i}" aria-label="${esc(n)}"></button>`).join('')}${enlarge?'<button type="button" class="np-enlarge">Enlarge</button>':''}</div><figcaption class="np-foot np-flow" aria-label="Who is in the photograph">${p.names.map((n,i)=>`<button type="button" class="np-name" data-i="${i}">${esc(n)}</button>`).join('')}</figcaption>`;
+ const stage=fig.querySelector('.np-stage'),img=stage.querySelector('img'),foot=fig.querySelector('.np-foot');
  const hots=[...stage.querySelectorAll('.np-hot')],names=[...foot.querySelectorAll('.np-name')];
  let pinned=-1,diameter=9;
  const placeSpot=()=>{stage.style.setProperty('--np-d',diameter+'%');hots.forEach((h,i)=>{h.style.left=p.pins[i][0]+'%';h.style.top=p.pins[i][1]+'%'})};
@@ -216,9 +216,7 @@ function namedPhoto(p,alt,{enlarge}={}){
   diameter=Math.max(4.5,Math.min(13,nn[Math.floor(nn.length/2)]*0.95));placeSpot();
  };
  const show=i=>{
-  fig.classList.toggle('np-on',i>=0);
   names.forEach((e,k)=>e.classList.toggle('on',k===i));
-  if(i>=0){spot.style.left=p.pins[i][0]+'%';spot.style.top=p.pins[i][1]+'%'}
  };
  fig.addEventListener('pointerover',e=>{const t=e.target.closest('[data-i]');if(t&&e.pointerType!=='touch')show(+t.dataset.i)});
  fig.addEventListener('pointerout',e=>{const t=e.target.closest('[data-i]');if(t&&!t.contains(e.relatedTarget))show(pinned)});

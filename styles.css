@@ -2012,3 +2012,15 @@ nav .nav-search:hover{background:var(--yel);color:var(--navy);border-color:var(-
 .search-hit{animation:searchHit 1.2s ease-in-out 3;box-shadow:inset 0 0 0 2px var(--yel),0 0 0 3px var(--yel);background-color:rgba(255,205,50,.28)!important;border-radius:8px}
 @keyframes searchHit{50%{background-color:rgba(255,205,50,.6)}}
 @media(prefers-reduced-motion:reduce){.search-hit{animation:none}}
+
+/* Names listed under team photographs */
+.photo-names{margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card,var(--bg));color:var(--fg);font-size:.9rem}
+.photo-names>summary{cursor:pointer;font-weight:800;color:var(--navy);line-height:1.3;min-height:24px}
+.photo-names-note{margin:6px 0 4px;color:var(--mut);font-size:.8rem}
+.photo-names ol{margin:6px 0 0;padding-left:1.7em;columns:3 11em;column-gap:18px}
+.photo-names li{padding:1px 0;break-inside:avoid;overflow-wrap:break-word}
+.team-directory-copy .photo-names{margin-top:12px}
+.team-directory-copy .photo-names ol{columns:2 8.5em;column-gap:14px}
+.history-rebuilt .history-visual{grid-auto-rows:auto}
+@media(min-width:761px){.history-rebuilt .history-visual{grid-template-rows:minmax(0,1fr)}.history-rebuilt .history-visual>.photo-names{margin-top:8px}}
+@media(prefers-color-scheme:dark){.photo-names>summary{color:var(--yel)}}

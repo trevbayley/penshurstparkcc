@@ -196,6 +196,18 @@ function wireHistoryZoom(dialog,onInteract){
 function historyZoomDialog({src='',alt='',closeLabel='Close enlarged image',dialogClass='history-scorebook-dialog history-image-dialog'}){
  return `<dialog class="${dialogClass}"><div class="history-dialog-tools" aria-label="Image zoom controls"><button type="button" class="history-zoom-out" aria-label="Zoom out">−</button><output class="history-zoom-level" aria-live="polite">100%</output><button type="button" class="history-zoom-in" aria-label="Zoom in">+</button><button type="button" class="history-zoom-reset">Reset</button></div><button type="button" class="history-scorebook-close" aria-label="${esc(closeLabel)}">Close</button><div class="history-dialog-viewport"><img${src?` src="${src}"`:''} alt="${esc(alt)}"></div></dialog>`;
 }
+function photoNamesFor(src){
+ const p=(typeof PHOTO_NAMES!=='undefined'?PHOTO_NAMES:[]).find(x=>safeAsset(x.image)===src);
+ return p?p.names:[];
+}
+function photoNamesHtml(src,open){
+ const names=photoNamesFor(src);if(!names.length)return '';
+ return `<details class="photo-names"${open&&names.length<=12?' open':''}><summary>Who's in the photo (${names.length})</summary><p class="photo-names-note">Listed in photo order, back row then front row, left to right.</p><ol>${names.map(n=>`<li>${esc(n)}</li>`).join('')}</ol></details>`;
+}
+function setPhotoNames(host,src,open){
+ host.querySelectorAll(':scope>.photo-names').forEach(e=>e.remove());
+ const html=photoNamesHtml(src,open);if(html)host.insertAdjacentHTML('beforeend',html);
+}
 function renderHistoryImageViewer(imageFrame,{src,alt,openLabel,onOpen}){
  imageFrame.innerHTML=`<button type="button" class="history-zoom-image" aria-label="${esc(openLabel)}"><img src="${src}" alt="${esc(alt)}"></button>${historyZoomDialog({src,alt})}`;
  const open=imageFrame.querySelector('.history-zoom-image'),dialog=imageFrame.querySelector('.history-image-dialog'),close=dialog.querySelector('.history-scorebook-close');
@@ -310,8 +322,9 @@ function historyPage(){
    caption.innerHTML=`<strong>${esc(item.season)} season</strong><span>${esc(item.caption)}</span>`;
    const src=safeAsset(item.image);
    imageFrame.classList.toggle('is-empty',!src);
-   if(!src){imageFrame.innerHTML='<img id="teamHistoryImage" alt="" hidden>';return}
+   if(!src){imageFrame.innerHTML='<img id="teamHistoryImage" alt="" hidden>';setPhotoNames(imageFrame.parentElement,'',true);return}
    renderHistoryImageViewer(imageFrame,{src,alt:item.caption,openLabel:`Open larger view of ${item.caption}`,onOpen:stopAuto});
+   setPhotoNames(imageFrame.parentElement,src,true);
   }
   bindHistoryListNavigation({items,buttons,list,panel:teamPanel,onSelect:renderImage,groups:tg.groups});
  }
@@ -350,6 +363,7 @@ function historyPage(){
   function renderClubItem(item,currentIndex,stopAuto){
    external.innerHTML=item.url?`<a class="history-entry-link btn" href="${safeHref(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.linkLabel||'View external source')} ↗</a>`:'';
    caption.innerHTML=`<strong>${esc(item.year)}</strong><span>${esc(item.description)}</span>${item.url?`<a class="history-selected-link" href="${safeHref(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.linkLabel||'View external source')} ↗</a>`:''}`;
+   setPhotoNames(imageFrame.parentElement,'',true);
    const sources=item.images.map(safeAsset).filter(Boolean);
    imageFrame.classList.toggle('is-empty',!sources.length);
    imageFrame.classList.toggle('is-scorebook',sources.length>1);
@@ -358,6 +372,7 @@ function historyPage(){
    if(sources.length===1){
     const alt=`${item.year}: ${item.description}`;
     renderHistoryImageViewer(imageFrame,{src:sources[0],alt,openLabel:`Open larger view of ${item.year} image`,onOpen:stopAuto});
+    setPhotoNames(imageFrame.parentElement,sources[0],true);
     return;
    }
    let page=0;
@@ -403,7 +418,7 @@ function teams(){
  const coaching=`<details class="teams-group coaching-group"><summary><span>Coaching team</span><span class="teams-count">${COACHING_TEAM.length} coaches</span></summary><div class="coaching-grid">${COACHING_TEAM.map(coach=>{const photo=coach.photo?`<img class="coach-photo" src="${safeAsset(coach.photo)}" loading="lazy" decoding="async" alt="${esc(coach.name)}">`:`<div class="coach-photo-placeholder"><img src="media/club/club-crest.webp" loading="lazy" decoding="async" alt=""><small>Photo to be added</small></div>`;return `<article class="coach-card">${photo}<div class="coach-copy"><h3>${esc(coach.name)}</h3><dl><div><dt>Quals.</dt><dd>${esc(coach.quals)}</dd></div><div><dt>Role(s)</dt><dd>${coach.roles.map(esc).join('<br>')}</dd></div></dl></div></article>`}).join('')}</div></details>`;
  const groups=TEAM_DIRECTORY.map(group=>`<details class="teams-group"><summary><span>${esc(group.group)}</span><span class="teams-count">${group.teams.length} ${group.teams.length===1?'team':'teams'}</span></summary><div class="teams-grid">${group.teams.map(team=>{const photo=team.photo?`<div class="team-photo-frame" data-src="${safeAsset(team.photo)}" data-name="${esc(team.name)}"></div>`:`<div class="team-photo-placeholder"><img src="media/club/club-crest.webp" loading="lazy" decoding="async" alt="Penshurst Park Cricket Club crest"><small>Team photo will be added</small></div>`;const contact=team.contact||contactFallback;const whatsapp=team.whatsapp?`<a class="btn team-whatsapp" href="${safeHref(team.whatsapp)}" target="_blank" rel="noopener noreferrer">Contact on WhatsApp ↗</a>`:`<span class="team-contact-pending">WhatsApp link will be added</span>`;return `<article class="team-directory-card">${photo}<div class="team-directory-copy"><h3>${esc(team.name)}</h3><dl><div><dt>Current league</dt><dd>${esc(team.league||'To be confirmed')}</dd></div><div><dt>Contact</dt><dd>${esc(contact)}</dd></div></dl>${whatsapp}</div></article>`}).join('')}</div></details>`).join('');
  $('#app').innerHTML=`<h1 class="page-title">Our teams</h1><p class="teams-intro">Choose a section to view our coaching or playing teams.</p><section class="teams-directory" aria-label="Penshurst Park Cricket Club teams">${coaching}${groups}</section><section class="card teams-play-cricket" aria-labelledby="play-cricket-teams-title"><h2 id="play-cricket-teams-title">Fixtures, results and statistics</h2><p>Visit Play-Cricket for published team fixtures, results, tables and player statistics.</p><a class="btn y" href="https://penshurstpark.play-cricket.com/Teams" target="_blank" rel="noopener noreferrer">View PPCC teams on Play-Cricket ↗</a></section>`;
- document.querySelectorAll('.team-photo-frame').forEach(frame=>{const name=frame.dataset.name;renderHistoryImageViewer(frame,{src:frame.dataset.src,alt:`${name} team photograph`,openLabel:`Open larger view of the ${name} team photograph`});const img=frame.querySelector('.history-zoom-image img');if(img){img.loading='lazy';img.decoding='async'}});
+ document.querySelectorAll('.team-photo-frame').forEach(frame=>{const name=frame.dataset.name;renderHistoryImageViewer(frame,{src:frame.dataset.src,alt:`${name} team photograph`,openLabel:`Open larger view of the ${name} team photograph`});const img=frame.querySelector('.history-zoom-image img');if(img){img.loading='lazy';img.decoding='async'}const copy=frame.closest('.team-directory-card')?.querySelector('.team-directory-copy');if(copy)setPhotoNames(copy,frame.dataset.src,false)});
  document.querySelectorAll('.teams-group').forEach(section=>{section.open=false;section.removeAttribute('open')});
  if(pendingJump&&pendingJump.page==='teams'){
   const j=pendingJump;pendingJump=null;

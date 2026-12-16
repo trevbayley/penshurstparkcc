@@ -14,6 +14,8 @@ Static website for Penshurst Park Cricket Club.
 ## Updating the site
 Regular content is maintained in `data.js`. Key sections include `CFG`, `CLUB_DATA`, `COACHING_TEAM`, `TEAM_DIRECTORY`, `HONOURS_ROLES`, `BATTING_RAW` and `BOWLING_RAW`.
 
+`PHOTO_NAMES` in `data.js` lists the people in team photos (image, names, and pin positions as a percentage of the photo's width and height). It powers the name search and the names shown under each photo, so names and pins must match one to one.
+
 Cache-busting is automatic. The `?v=` values on `styles.css`, `data.js` and `app.js` in `index.html` are stamped with a hash of each file when the site is deployed (`.github/workflows/deploy.yml`), so there is nothing to edit by hand. To stamp them locally, for example when previewing, run `node scripts/stamp-version.js`.
 
 Publishing: pushing to `main` deploys the site through GitHub Actions. This needs Settings > Pages > Source set to "GitHub Actions" (one-time).

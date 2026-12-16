@@ -2064,3 +2064,21 @@ nav .nav-search:hover{background:var(--yel);color:var(--navy);border-color:var(-
 
 /* Event dates on the Home page were pale grey on white (4.8:1). Darker for easier reading. */
 #recentEventCycle .mut,#upcomingEventCycle .mut{color:#3f4b63;font-weight:600}
+
+/* Phone-only jump list for History (the list itself is hidden on phones). */
+.history-jump{display:none}
+@media(max-width:760px){
+  .history-jump{display:grid;gap:6px;margin:0 0 10px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:var(--shadow);font-weight:700;color:var(--navy)}
+  .history-jump span{font-size:.85rem}
+  .history-jump select{width:100%;min-height:44px;padding:8px 36px 8px 12px;border:1px solid var(--line);border-radius:10px;background-color:var(--card);color:var(--fg);font:inherit;font-weight:600;font-size:1rem;text-overflow:ellipsis}
+  .history-jump select:focus-visible{outline:3px solid var(--yel);outline-offset:1px}
+}
+@media(prefers-color-scheme:dark) and (max-width:760px){.history-jump span{color:var(--yel)}}
+
+/* Phones: a more compact sponsors block (logos still easy to read, links still easy to tap). */
+@media (max-width: 700px) {
+  .sponsors { padding: 20px 12px 22px; }
+  .sponsors ul { gap: 10px; }
+  .sponsors a { min-width: 96px; min-height: 52px; padding: 5px 10px; border-radius: 12px; box-shadow: 0 4px 12px rgba(8, 42, 87, 0.08); }
+  .sponsors img { height: 42px; }
+}

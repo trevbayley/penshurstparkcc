@@ -367,7 +367,8 @@ function historyPage(){
   const html=keys.map((k,g)=>{const n=groups.filter(v=>v===g).length;return `<section class="history-group" data-group="${g}"><h3 class="history-group-title"><button class="history-group-head" type="button" aria-expanded="false" aria-controls="${prefix}-${g}"><span>${esc(labelOf(k))}</span> <em>${n} ${n===1?noun:noun+'s'}</em></button></h3><div class="history-group-body" id="${prefix}-${g}" hidden>${items.map((x,i)=>groups[i]===g?entryOf(x,i):'').join('')}</div></section>`}).join('');
   return {html,groups};
  }
- function bindHistoryListNavigation({items,buttons,list,panel,onSelect,ignoreClickSelector,groups}){
+ function bindHistoryListNavigation({items,buttons,list,panel,onSelect,ignoreClickSelector,groups,jump}){
+  let jumpSync=()=>{};
   const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;const mobileHistory=window.matchMedia('(max-width:760px)').matches;let current=0,timer=null,autoStopped=reduceMotion||mobileHistory;
   const syncToolbar=()=>{const controls=historyControls.get(panel);if(!panel.hidden&&controls)setHistoryToolbar(controls)};
   const stopAuto=()=>{autoStopped=true;clearTimeout(timer);syncToolbar()};
@@ -381,10 +382,22 @@ function historyPage(){
     const syncHistoryViewport=()=>requestAnimationFrame(()=>{if(!panel.hidden)scrollCurrentToTop()});
     if(historyViewport.addEventListener)historyViewport.addEventListener('change',syncHistoryViewport);else historyViewport.addListener(syncHistoryViewport);
     registerRouteCleanup(()=>{if(historyViewport.removeEventListener)historyViewport.removeEventListener('change',syncHistoryViewport);else historyViewport.removeListener(syncHistoryViewport)});
-  function select(index,{focus=false,scroll=true,user=false}={}){if(user)stopAuto();current=Math.max(0,Math.min(items.length-1,index));if(groups)openGroup(groups[current]);buttons.forEach((button,i)=>{const active=i===current;button.classList.toggle('is-active',active);if(groups)button.setAttribute('aria-current',active?'true':'false');else button.setAttribute('aria-selected',String(active));button.tabIndex=groups?0:(active?0:-1)});if(!panel.hidden){const controls=historyControls.get(panel);if(controls)setHistoryToolbar(controls)}onSelect(items[current],current,stopAuto);const active=buttons[current];if(scroll)scrollCurrentToTop();if(focus)active.focus({preventScroll:true})}
+  function select(index,{focus=false,scroll=true,user=false}={}){if(user)stopAuto();current=Math.max(0,Math.min(items.length-1,index));jumpSync();if(groups)openGroup(groups[current]);buttons.forEach((button,i)=>{const active=i===current;button.classList.toggle('is-active',active);if(groups)button.setAttribute('aria-current',active?'true':'false');else button.setAttribute('aria-selected',String(active));button.tabIndex=groups?0:(active?0:-1)});if(!panel.hidden){const controls=historyControls.get(panel);if(controls)setHistoryToolbar(controls)}onSelect(items[current],current,stopAuto);const active=buttons[current];if(scroll)scrollCurrentToTop();if(focus)active.focus({preventScroll:true})}
   buttons.forEach((button,i)=>button.addEventListener('click',e=>{if(ignoreClickSelector&&e.target.closest(ignoreClickSelector))return;select(i,{user:true})}));
   if(groups)list.querySelectorAll('.history-group-head').forEach(head=>head.addEventListener('click',()=>{const box=head.closest('.history-group'),g=Number(box.dataset.group);if(head.getAttribute('aria-expanded')==='true'){box.classList.remove('is-open');head.setAttribute('aria-expanded','false');box.querySelector('.history-group-body').hidden=true;stopAuto()}else select(groups.indexOf(g),{user:true})}));
    list.addEventListener('keydown',e=>{const keys=['ArrowDown','ArrowUp','Home','End'];if(!keys.includes(e.key)||e.target.closest('.history-group-head'))return;e.preventDefault();const target=e.key==='Home'?0:e.key==='End'?items.length-1:current+(e.key==='ArrowDown'?1:-1);select(target,{focus:true,user:true})});
+  // Phones hide the list, so a drop-down lets people jump straight to a season, year or entry.
+  if(jump&&jump.options.length>1){
+   const visual=panel.querySelector('.history-visual');
+   if(visual){
+    const wrap=document.createElement('label');wrap.className='history-jump';
+    wrap.innerHTML=`<span>${esc(jump.label)}</span><select>${jump.options.map(([t,i])=>`<option value="${i}">${esc(t)}</option>`).join('')}</select>`;
+    const sel=wrap.querySelector('select');
+    sel.addEventListener('change',()=>select(Number(sel.value),{user:true,scroll:false}));
+    visual.prepend(wrap);
+    jumpSync=()=>{let v=jump.options[0][1];jump.options.forEach(o=>{if(o[1]<=current)v=o[1]});sel.value=String(v)};
+   }
+  }
   registerRouteCleanup(()=>clearTimeout(timer));select(0,{scroll:false});restart();const controls={select,stopAuto,startAuto,isAutoPlaying,revealCurrent,autoAvailable:!reduceMotion,get current(){return current},length:items.length};historyControls.set(panel,controls);return controls;
  }
 
@@ -449,7 +462,7 @@ function historyPage(){
    renderHistoryImageViewer(imageFrame,{src,alt:item.caption,openLabel:`Open larger view of ${item.caption}`,onOpen:stopAuto});
    setNamedPhoto(imageFrame,src,`${item.caption} photograph`);
   }
-  bindHistoryListNavigation({items,buttons,list,panel:teamPanel,onSelect:renderImage,groups:tg.groups});
+  bindHistoryListNavigation({items,buttons,list,panel:teamPanel,onSelect:renderImage,groups:tg.groups,jump:{label:'Jump to a season',options:(keyOf=>{const o=[];items.forEach((x,i)=>{const k=keyOf(x);if(!o.some(e=>e[0]===k))o.push([k,i])});return o})(x=>x.season)}});
  }
  function renderEventsHistory(){
   if(eventsPanel.dataset.ready)return;
@@ -468,7 +481,7 @@ function historyPage(){
    imageFrame.hidden=false;
    renderHistoryImageViewer(imageFrame,{src,alt:`${event.title}, ${fmtLong(event.date)}`,openLabel:`Open larger view of ${event.title}`,onOpen:stopAuto});
   }
-  bindHistoryListNavigation({items,buttons,list,panel:eventsPanel,onSelect:renderEvent,groups:eg.groups});
+  bindHistoryListNavigation({items,buttons,list,panel:eventsPanel,onSelect:renderEvent,groups:eg.groups,jump:{label:'Jump to a year',options:(keyOf=>{const o=[];items.forEach((x,i)=>{const k=keyOf(x);if(!o.some(e=>e[0]===k))o.push([k,i])});return o})(x=>x.date.slice(0,4))}});
  }
  function renderClubHistory(){
   if(clubPanel.dataset.ready)return;
@@ -510,7 +523,7 @@ function historyPage(){
    dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
    showPage(0);
   }
-  bindHistoryListNavigation({items,buttons,list:timeline,panel:clubPanel,onSelect:renderClubItem});
+  bindHistoryListNavigation({items,buttons,list:timeline,panel:clubPanel,onSelect:renderClubItem,jump:{label:'Jump to an entry',options:items.map((x,i)=>[`${x.year}: ${x.description.length>46?x.description.slice(0,45).trimEnd()+'…':x.description}`,i])}});
  }
  renderClubHistory()
  const initialControls=historyControls.get(clubPanel);

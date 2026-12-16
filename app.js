@@ -184,7 +184,7 @@ function aboutus(){$('#app').innerHTML=`<h1 class="page-title">About us</h1><div
 function wireHistoryZoom(dialog,onInteract){
  const img=dialog.querySelector('.history-dialog-viewport img');if(!img)return;
  const level=dialog.querySelector('.history-zoom-level'),minus=dialog.querySelector('.history-zoom-out'),plus=dialog.querySelector('.history-zoom-in'),reset=dialog.querySelector('.history-zoom-reset');
- let zoom=1;const apply=()=>{img.style.width=`${zoom*100}%`;img.style.maxWidth='none';level.value=`${Math.round(zoom*100)}%`;level.textContent=level.value;minus.disabled=zoom<=1;plus.disabled=zoom>=4};
+ let zoom=1;const apply=()=>{const zt=img.parentElement.classList.contains('pn-wrap')?img.parentElement:img;zt.style.width=`${zoom*100}%`;zt.style.maxWidth='none';level.value=`${Math.round(zoom*100)}%`;level.textContent=level.value;minus.disabled=zoom<=1;plus.disabled=zoom>=4};
  const setZoom=value=>{zoom=Math.max(1,Math.min(4,Math.round(value*4)/4));apply()};
  minus?.addEventListener('click',()=>{onInteract?.();setZoom(zoom-.25)});plus?.addEventListener('click',()=>{onInteract?.();setZoom(zoom+.25)});reset?.addEventListener('click',()=>{onInteract?.();setZoom(1)});
  const viewport=dialog.querySelector('.history-dialog-viewport');let pinchStart=0,pinchZoom=1;
@@ -255,39 +255,55 @@ function namedPhoto(p,alt,{enlarge}={}){
  return fig;
 }
 // Old photographs with the names printed on them: hovering a face lights up that person's printed name,
-// and a name found by search is marked on arrival.
-function enablePrintedNames(frame,src){
- frame._pnSelect=null;
- const p=src&&(typeof PHOTO_NAMES!=='undefined'?PHOTO_NAMES:[]).find(x=>safeAsset(x.image)===src);
- if(!p||!p.marks||!p.faces)return;
- const btn=frame.querySelector('.history-zoom-image'),img=btn&&btn.querySelector('img');if(!img)return;
- btn.querySelectorAll('.pn-mark,.pn-tip,.pn-hot').forEach(e=>e.remove());
+// and a name found by search is marked on arrival. Works on the page picture (px, letterboxed) and in the zoomed view (% of the image).
+function attachPrintedNames(host,img,p,sel0,pct){
+ host.querySelectorAll('.pn-mark,.pn-tip,.pn-hot').forEach(e=>e.remove());
  const mark=document.createElement('span'),tip=document.createElement('span');
  mark.className='pn-mark';tip.className='pn-tip';mark.hidden=tip.hidden=true;mark.setAttribute('aria-hidden','true');tip.setAttribute('aria-hidden','true');
- btn.append(mark,tip);
- const hots=p.faces.map((f,i)=>{const h=document.createElement('span');h.className='pn-hot';h.dataset.i=i;h.setAttribute('aria-hidden','true');btn.append(h);return h});
- let cur=-1,sel=-1,box=null;
- const geom=()=>{const bw=btn.clientWidth,bh=btn.clientHeight,nw=img.naturalWidth,nh=img.naturalHeight;if(!bw||!nw)return null;const sc=Math.min(bw/nw,bh/nh),w=nw*sc,h=nh*sc;return{w,h,ox:(bw-w)/2,oy:(bh-h)/2}};
+ host.append(mark,tip);
+ const hots=p.faces.map((f,i)=>{const h=document.createElement('span');h.className='pn-hot';h.dataset.i=i;h.setAttribute('aria-hidden','true');host.append(h);return h});
+ let cur=-1,sel=sel0,box=null;
+ const U=pct?'%':'px';
+ const geom=()=>{
+  const nw=img.naturalWidth,nh=img.naturalHeight;if(!nw)return null;
+  if(pct)return{w:100,h:100,ox:0,oy:0,ar:nh/nw};
+  const bw=host.clientWidth,bh=host.clientHeight;if(!bw)return null;
+  const sc=Math.min(bw/nw,bh/nh),w=nw*sc,h=nh*sc;return{w,h,ox:(bw-w)/2,oy:(bh-h)/2,ar:h/w};
+ };
+ const px=(pt,k)=>[box.ox+pt[0]/100*box.w,box.oy+pt[1]/100*box.h].map(v=>v+U);
  const place=()=>{
   box=geom();if(!box)return;
   const nn=p.faces.map((a,k)=>Math.min(...p.faces.map((b,l)=>k===l?99:Math.hypot((a[0]-b[0])*box.w/100,(a[1]-b[1])*box.h/100)))).sort((x,y)=>x-y);
-  const d=Math.max(14,Math.min(64,nn[Math.floor(nn.length/2)]*0.9));
-  hots.forEach((h,k)=>{h.style.width=h.style.height=d+'px';h.style.left=box.ox+p.faces[k][0]/100*box.w+'px';h.style.top=box.oy+p.faces[k][1]/100*box.h+'px'});
-  show(cur);
+  const m=nn[Math.floor(nn.length/2)]*0.9,d=pct?Math.max(2.5,Math.min(8,m)):Math.max(14,Math.min(64,m));
+  hots.forEach((h,k)=>{const [l,t]=px(p.faces[k]);h.style.width=d+U;h.style.height=pct?'auto':d+'px';h.style.aspectRatio='1';h.style.left=l;h.style.top=t});
+  show(sel);
  };
  const show=i=>{
   cur=i;hots.forEach((h,k)=>h.classList.toggle('on',k===i));
   if(i<0||!box){mark.hidden=tip.hidden=true;return}
   mark.hidden=tip.hidden=false;
-  mark.style.left=box.ox+p.marks[i][0]/100*box.w+'px';mark.style.top=box.oy+p.marks[i][1]/100*box.h+'px';
-  mark.style.width=Math.max(56,box.w*0.15)+'px';mark.style.height=Math.max(18,box.h*0.045)+'px';
-  tip.textContent=p.names[i];tip.style.left=box.ox+p.faces[i][0]/100*box.w+'px';tip.style.top=box.oy+p.faces[i][1]/100*box.h+'px';
+  const [ml,mt]=px(p.marks[i]);mark.style.left=ml;mark.style.top=mt;
+  mark.style.width=pct?'15%':Math.max(56,box.w*0.15)+'px';mark.style.height=pct?'4.5%':Math.max(18,box.h*0.045)+'px';
+  const [tl,tt]=px(p.faces[i]);tip.textContent=p.names[i];tip.style.left=tl;tip.style.top=tt;
  };
- btn.addEventListener('pointerover',e=>{const h=e.target.closest('.pn-hot');if(h&&e.pointerType!=='touch')show(+h.dataset.i)});
- btn.addEventListener('pointerout',e=>{const h=e.target.closest('.pn-hot');if(h&&!h.contains(e.relatedTarget))show(sel)});
- frame._pnSelect=name=>{sel=p.names.indexOf(name);show(sel)};
+ host.addEventListener('pointerover',e=>{const h=e.target.closest('.pn-hot');if(h&&e.pointerType!=='touch')show(+h.dataset.i)});
+ host.addEventListener('pointerout',e=>{const h=e.target.closest('.pn-hot');if(h&&!h.contains(e.relatedTarget))show(sel)});
  if(img.complete)place();else img.addEventListener('load',place,{once:true});
- if(typeof ResizeObserver!=='undefined')new ResizeObserver(place).observe(btn);
+ if(!pct&&typeof ResizeObserver!=='undefined')new ResizeObserver(place).observe(host);
+ return name=>{sel=p.names.indexOf(name);show(sel)};
+}
+function enablePrintedNames(frame,src){
+ frame._pnSelect=null;
+ const p=src&&(typeof PHOTO_NAMES!=='undefined'?PHOTO_NAMES:[]).find(x=>safeAsset(x.image)===src);
+ if(!p||!p.marks||!p.faces)return;
+ const btn=frame.querySelector('.history-zoom-image'),img=btn&&btn.querySelector('img');if(!img)return;
+ const selects=[attachPrintedNames(btn,img,p,-1,false)];
+ const vp=frame.querySelector('.history-dialog-viewport'),zimg=vp&&vp.querySelector('img');
+ if(zimg){
+  const wrap=document.createElement('div');wrap.className='pn-wrap';wrap.style.width=zimg.style.width||'100%';zimg.style.width='';zimg.style.maxWidth='';
+  zimg.replaceWith(wrap);wrap.append(zimg);selects.push(attachPrintedNames(wrap,zimg,p,-1,true));
+ }
+ frame._pnSelect=name=>selects.forEach(s=>s(name));
 }
 function showPrintedMark(src,name){const f=document.querySelector('#historyImageFrame');if(f&&f._pnSelect)f._pnSelect(name)}
 function openNamedDialog(p,title){

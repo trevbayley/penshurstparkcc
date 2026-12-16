@@ -2074,3 +2074,11 @@ nav .nav-search:hover{background:var(--yel);color:var(--navy);border-color:var(-
   .history-jump select:focus-visible{outline:3px solid var(--yel);outline-offset:1px}
 }
 @media(prefers-color-scheme:dark) and (max-width:760px){.history-jump span{color:var(--yel)}}
+
+/* Phones: a more compact sponsors block (logos still easy to read, links still easy to tap). */
+@media (max-width: 700px) {
+  .sponsors { padding: 20px 12px 22px; }
+  .sponsors ul { gap: 10px; }
+  .sponsors a { min-width: 96px; min-height: 52px; padding: 5px 10px; border-radius: 12px; box-shadow: 0 4px 12px rgba(8, 42, 87, 0.08); }
+  .sponsors img { height: 42px; }
+}

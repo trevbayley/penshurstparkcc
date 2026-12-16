@@ -401,13 +401,15 @@ function historyPage(){
    list.addEventListener('keydown',e=>{const keys=['ArrowDown','ArrowUp','Home','End'];if(!keys.includes(e.key)||e.target.closest('.history-group-head'))return;e.preventDefault();const target=e.key==='Home'?0:e.key==='End'?items.length-1:current+(e.key==='ArrowDown'?1:-1);select(target,{focus:true,user:true})});
   // Phones hide the list, so a drop-down lets people jump straight to a season, year or entry.
   if(jump&&jump.options.length>1){
-   const visual=panel.querySelector('.history-visual');
-   if(visual){
-    const wrap=document.createElement('label');wrap.className='history-jump';
-    wrap.innerHTML=`<span>${esc(jump.label)}</span><select>${jump.options.map(([t,i])=>`<option value="${i}">${esc(t)}</option>`).join('')}</select>`;
-    const sel=wrap.querySelector('select');
+   const visual=panel.querySelector('.history-visual'),caption=visual&&visual.querySelector('.history-selected-caption');
+   if(visual&&caption){
+    const wrap=document.createElement('div');wrap.className='history-caption-jump';
+    caption.before(wrap);wrap.append(caption);
+    const sel=document.createElement('select');sel.className='history-jump-select';sel.setAttribute('aria-label',jump.label);
+    sel.innerHTML=jump.options.map(([t,i])=>`<option value="${i}">${esc(t)}</option>`).join('');
+    const hint=document.createElement('span');hint.className='history-jump-hint';hint.setAttribute('aria-hidden','true');hint.textContent=`Tap to choose another ${jump.label.replace(/^Jump to an? /,'')} \u25BE`;
+    wrap.append(sel,hint);
     sel.addEventListener('change',()=>select(Number(sel.value),{user:true,scroll:false}));
-    visual.prepend(wrap);
     jumpSync=()=>{let v=jump.options[0][1];jump.options.forEach(o=>{if(o[1]<=current)v=o[1]});sel.value=String(v)};
    }
   }

@@ -257,11 +257,12 @@ function namedPhoto(p,alt,{enlarge}={}){
 // Old photographs with the names printed on them: hovering a face lights up that person's printed name,
 // and a name found by search is marked on arrival. Works on the page picture (px, letterboxed) and in the zoomed view (% of the image).
 function attachPrintedNames(host,img,p,sel0,pct){
- host.querySelectorAll('.pn-mark,.pn-tip,.pn-hot').forEach(e=>e.remove());
+ host.querySelectorAll('.pn-mark,.pn-tip,.pn-hot,.pn-lab').forEach(e=>e.remove());
  const mark=document.createElement('span'),tip=document.createElement('span');
  mark.className='pn-mark';tip.className='pn-tip';mark.hidden=tip.hidden=true;mark.setAttribute('aria-hidden','true');tip.setAttribute('aria-hidden','true');
  host.append(mark,tip);
  const hots=p.faces.map((f,i)=>{const h=document.createElement('span');h.className='pn-hot';h.dataset.i=i;h.setAttribute('aria-hidden','true');host.append(h);return h});
+ const labs=p.marks.map((f,i)=>{const h=document.createElement('span');h.className='pn-lab';h.dataset.i=i;h.setAttribute('aria-hidden','true');host.append(h);return h});
  let cur=-1,sel=sel0,box=null;
  const U=pct?'%':'px';
  const geom=()=>{
@@ -276,6 +277,11 @@ function attachPrintedNames(host,img,p,sel0,pct){
   const nn=p.faces.map((a,k)=>Math.min(...p.faces.map((b,l)=>k===l?99:Math.hypot((a[0]-b[0])*box.w/100,(a[1]-b[1])*box.h/100)))).sort((x,y)=>x-y);
   const m=nn[Math.floor(nn.length/2)]*0.9,d=pct?Math.max(2.5,Math.min(8,m)):Math.max(14,Math.min(64,m));
   hots.forEach((h,k)=>{const [l,t]=px(p.faces[k]);h.style.width=d+U;h.style.height=pct?'auto':d+'px';h.style.aspectRatio='1';h.style.left=l;h.style.top=t});
+  labs.forEach((h,k)=>{
+   const m=p.marks[k],gap=Math.min(15,...p.marks.map((o,l)=>l!==k&&Math.abs(o[1]-m[1])<3?Math.abs(o[0]-m[0])*0.95:99));
+   const wp=Math.max(3,gap),[l,t]=px(m);
+   h.style.left=l;h.style.top=t;h.style.width=pct?wp+'%':Math.max(20,box.w*wp/100)+'px';h.style.height=pct?'4.5%':Math.max(18,box.h*0.045)+'px';
+  });
   show(sel);
  };
  const show=i=>{
@@ -286,8 +292,8 @@ function attachPrintedNames(host,img,p,sel0,pct){
   mark.style.width=pct?'15%':Math.max(56,box.w*0.15)+'px';mark.style.height=pct?'4.5%':Math.max(18,box.h*0.045)+'px';
   const [tl,tt]=px(p.faces[i]);tip.textContent=p.names[i];tip.style.left=tl;tip.style.top=tt;
  };
- host.addEventListener('pointerover',e=>{const h=e.target.closest('.pn-hot');if(h&&e.pointerType!=='touch')show(+h.dataset.i)});
- host.addEventListener('pointerout',e=>{const h=e.target.closest('.pn-hot');if(h&&!h.contains(e.relatedTarget))show(sel)});
+ host.addEventListener('pointerover',e=>{const h=e.target.closest('.pn-hot,.pn-lab');if(h&&e.pointerType!=='touch')show(+h.dataset.i)});
+ host.addEventListener('pointerout',e=>{const h=e.target.closest('.pn-hot,.pn-lab');if(h&&!h.contains(e.relatedTarget))show(sel)});
  if(img.complete)place();else img.addEventListener('load',place,{once:true});
  if(!pct&&typeof ResizeObserver!=='undefined')new ResizeObserver(place).observe(host);
  return name=>{sel=p.names.indexOf(name);show(sel)};

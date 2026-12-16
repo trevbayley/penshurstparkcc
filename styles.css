@@ -2058,3 +2058,5 @@ nav .nav-search:hover{background:var(--yel);color:var(--navy);border-color:var(-
 @media (hover:none){.pn-hot{pointer-events:none}}
 .pn-wrap{position:relative;display:block;max-width:none}
 .pn-wrap img{display:block;width:100%;height:auto}
+.pn-lab{position:absolute;transform:translate(-50%,-50%);background:transparent;border-radius:6px}
+@media (hover:none){.pn-lab{pointer-events:none}}

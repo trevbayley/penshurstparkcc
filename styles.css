@@ -2098,3 +2098,9 @@ nav .nav-search:hover{background:var(--yel);color:var(--navy);border-color:var(-
   .honours-board-pair .honours-performance li>strong{white-space:normal;font-size:14px;line-height:1.25;letter-spacing:0}
   .honours-board-pair .honours-board-head span{font-size:12px}
 }
+
+/* Find a name: filter drop-down at the top of the window. */
+.name-search-dialog .ns-filter{display:flex;align-items:center;gap:10px;margin:0}
+.name-search-dialog .ns-filter label{font-weight:700;font-size:.92rem}
+.name-search-dialog .ns-filter select{flex:1;min-width:0;min-height:44px;padding:8px 12px;border:2px solid var(--line,#c9d1dc);border-radius:12px;font:inherit;font-size:1rem;background:#fff;color:#1c2430}
+.name-search-dialog .ns-filter select:focus-visible{outline:3px solid var(--yel);outline-offset:1px}

@@ -627,7 +627,7 @@ if(CFG.sponsors.length){$('#sponsorList').innerHTML=CFG.sponsors.map(x=>`<li><a 
  let index=null;
  function buildIndex(){
   const out=[];
-  const add=(cat,label,sub,name,text,jump)=>out.push({cat,label,sub,name,text:norm(text||name),jump});
+  const add=(cat,label,sub,name,text,jump)=>out.push({cat,label,sub,name,text:norm(text||name),jump,f:cat===0?(/^bowling/i.test(label)?'bowling':/^batting/i.test(label)?'batting':'other'):cat===1?'club':cat===2?'team':'other'});
   HONOURS_BOARD.forEach(board=>board.entries.forEach(e=>{
    if(board.kind==='performance'){add(0,board.title,`${e.year}${e.achievement&&!board.noValue?` \u2013 ${e.achievement}`:''}`,e.name,e.name,{page:'history',tab:'honours',board:board.title,key:e.year,name:e.name})}
    else{add(0,board.title,`${e.from}\u2013${e.to}${e.title?`, ${e.title}`:''}`,e.name,`${e.name} ${e.title||''}`,{page:'history',tab:'honours',board:board.title,key:e.from,name:e.name})}
@@ -648,6 +648,8 @@ if(CFG.sponsors.length){$('#sponsorList').innerHTML=CFG.sponsors.map(x=>`<li><a 
   return out;
  }
  const groupNames=['Honours boards','Club history','Team history','Events','Teams and coaches'];
+ const FILTERS=[['all','All'],['batting','Batting'],['bowling','Bowling'],['club','Club history'],['team','Team history'],['other','Other']];
+ let filter='all',filterSel=null;
  let dialog=null,input,status,list,results=[];
  function mark(text,tokens){
   const ts=tokens.filter(t=>t.length>1).map(t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));
@@ -656,9 +658,12 @@ if(CFG.sponsors.length){$('#sponsorList').innerHTML=CFG.sponsors.map(x=>`<li><a 
  }
  function render(){
   const q=norm(input.value),tokens=q.split(' ').filter(Boolean);
-  if(q.length<2){results=[];list.innerHTML='';status.textContent='Type at least two letters of a name.';return}
-  results=(index||(index=buildIndex())).filter(r=>tokens.every(t=>r.text.includes(t)));
-  if(!results.length){list.innerHTML='';status.textContent='No matches. Try just the surname.';return}
+  const setCounts=counts=>FILTERS.forEach(([k,l],n)=>{filterSel.options[n].textContent=counts&&k!=='all'?`${l} (${counts[k]||0})`:counts?`${l} (${counts.all})`:l});
+  if(q.length<2){results=[];list.innerHTML='';setCounts(null);status.textContent='Type at least two letters of a name.';return}
+  const found=(index||(index=buildIndex())).filter(r=>tokens.every(t=>r.text.includes(t)));
+  const counts={all:found.length};found.forEach(r=>{counts[r.f]=(counts[r.f]||0)+1});setCounts(counts);
+  results=filter==='all'?found:found.filter(r=>r.f===filter);
+  if(!results.length){list.innerHTML='';status.textContent=found.length?`No matches in ${FILTERS.find(f=>f[0]===filter)[1]}, but ${found.length} ${found.length===1?'place matches':'places match'} in All.`:'No matches. Try just the surname.';return}
   status.textContent=`${results.length} ${results.length===1?'place':'places'} found. Choose one to go there.`;
   let last=-1,html='';
   results.forEach((r,i)=>{
@@ -670,9 +675,11 @@ if(CFG.sponsors.length){$('#sponsorList').innerHTML=CFG.sponsors.map(x=>`<li><a 
  }
  function build(){
   dialog=document.createElement('dialog');dialog.className='name-search-dialog';dialog.setAttribute('aria-labelledby','nsTitle');
-  dialog.innerHTML='<form method="dialog" class="ns-head"><h2 id="nsTitle">Find a name</h2><button class="ns-close" aria-label="Close search">\u00d7</button></form><label for="nsInput" class="sr-only">Name to find</label><input id="nsInput" type="search" autocomplete="off" spellcheck="false" placeholder="Type a name, for example Duke"><p class="ns-status" aria-live="polite"></p><ol class="ns-results"></ol>';
+  dialog.innerHTML='<form method="dialog" class="ns-head"><h2 id="nsTitle">Find a name</h2><button class="ns-close" aria-label="Close search">\u00d7</button></form><div class="ns-filter"><label for="nsFilter">Show</label><select id="nsFilter">'+FILTERS.map(f=>`<option value="${f[0]}">${f[1]}</option>`).join('')+'</select></div><label for="nsInput" class="sr-only">Name to find</label><input id="nsInput" type="search" autocomplete="off" spellcheck="false" placeholder="Type a name, for example Duke"><p class="ns-status" aria-live="polite"></p><ol class="ns-results"></ol>';
   document.body.appendChild(dialog);
   input=dialog.querySelector('#nsInput');status=dialog.querySelector('.ns-status');list=dialog.querySelector('.ns-results');
+  filterSel=dialog.querySelector('#nsFilter');filterSel.value=filter;
+  filterSel.addEventListener('change',()=>{filter=filterSel.value;render();input.focus()});
   input.addEventListener('input',render);
   dialog.addEventListener('click',e=>{if(e.target===dialog){dialog.close();return}const b=e.target.closest('.ns-result');if(!b)return;const r=results[Number(b.dataset.i)];if(!r)return;pendingJump=r.jump;dialog.close();goTo(r.jump.page)});
  }

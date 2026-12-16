@@ -216,6 +216,7 @@ function namedPhoto(p,alt,{enlarge}={}){
  };
  const show=i=>{
   names.forEach((e,k)=>e.classList.toggle('on',k===i));
+  hots.forEach((h,k)=>h.classList.toggle('on',k===i));
  };
  fig.addEventListener('pointerover',e=>{const t=e.target.closest('[data-i]');if(t&&e.pointerType!=='touch')show(+t.dataset.i)});
  fig.addEventListener('pointerout',e=>{const t=e.target.closest('[data-i]');if(t&&!t.contains(e.relatedTarget))show(pinned)});

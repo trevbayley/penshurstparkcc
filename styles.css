@@ -2052,3 +2052,7 @@ nav .nav-search:hover{background:var(--yel);color:var(--navy);border-color:var(-
 .pn-mark{position:absolute;transform:translate(-50%,-50%);border:3px solid #f2c200;border-radius:8px;background:rgba(255,226,74,.35);box-shadow:0 0 0 2px rgba(8,42,87,.55),0 0 18px rgba(242,194,0,.7);pointer-events:none;animation:pnPulse 1.4s ease-in-out 3}
 @keyframes pnPulse{50%{box-shadow:0 0 0 2px rgba(8,42,87,.55),0 0 30px 6px rgba(242,194,0,.95)}}
 @media (prefers-reduced-motion:reduce){.pn-mark{animation:none}}
+.pn-hot{position:absolute;transform:translate(-50%,-50%);border-radius:50%;background:transparent}
+.pn-hot.on{outline:2px solid rgba(242,194,0,.9);background:rgba(255,226,74,.18)}
+.pn-tip{position:absolute;transform:translate(-50%,calc(-100% - 16px));padding:3px 9px;border-radius:6px;background:#082a57;color:#fff;font-size:.8rem;font-weight:600;white-space:nowrap;pointer-events:none;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+@media (hover:none){.pn-hot{pointer-events:none}}

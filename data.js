@@ -375,19 +375,24 @@ const PHOTO_NAMES=[
   pins:[[28.4,47.8],[40.6,37.1],[50.1,33.3],[59.4,36.8],[67.5,37.4]]},
  {image:'media/history/1901-penshurst-park-1st-xi-team-photo-1.webp',
   names:['H. C. Pinckney','L. Martin (Umpire)','H. Willoughby','A. Duke','J. M. Farrington','H. V. Fletcher (Hon. Sec.)','J. Pocock','E. Baker (Capt.)','F. Arnold (President)','H. G. Taylor (Sub.-Capt.)','H. Duke','G. Moon','G. H. Drummond'],
-  marks:[[32.6,89.9],[42.5,90],[53.1,90],[59.7,89.9],[67.4,89.8],[28.6,91.8],[72.9,91.4],[36.7,93.4],[46.7,93.3],[56.9,93.3],[67.4,93.5],[28.5,95.3],[65.1,95.1]]},
+  marks:[[32.6,89.9],[42.5,90],[53.1,90],[59.7,89.9],[67.4,89.8],[28.6,91.8],[72.9,91.4],[36.7,93.4],[46.7,93.3],[56.9,93.3],[67.4,93.5],[28.5,95.3],[65.1,95.1]],
+  faces:[[27.5,39.2],[32.4,36.5],[41,35.9],[50,35.1],[58.2,37.3],[66.2,35.8],[71,39.4],[36.1,46.8],[44.7,45.6],[53.1,46.1],[63.3,45.8],[28.5,59.4],[62.1,58]]},
  {image:'media/history/early-1900s-penshurst-park-cricket-club.webp',
   names:['W. Fenner','G. Edwards','Rev. W. Horsley','W. L. Taylor','S. Hollingsworth','G. Chandler (Scorer)','G. Ringham','H. J. Turner','W. Taylor','C. Coleman','C. N. Edwards (Umpire)','J. Hollingsworth (Scorer)','C. H. Taylor','A. G. Edwards','W. G. Goodwin (Capt.)','S. S. Stacey (Vice-Capt.)','T. H. Turner (Hon. Sec.)','A. Minturn'],
-  marks:[[21.2,92.5],[33.4,93],[47.7,93],[62.8,93.1],[75.6,93.2],[7.9,94.2],[23.1,94.5],[34.4,95],[45.7,94.9],[56.3,94.7],[68.8,94.7],[87.3,95],[15.9,96.2],[29.8,96.2],[43.8,96.2],[62.1,96.8],[80.4,96.8],[50.2,98.4]]},
+  marks:[[21.2,92.5],[33.4,93],[47.7,93],[62.8,93.1],[75.6,93.2],[7.9,94.2],[23.1,94.5],[34.4,95],[45.7,94.9],[56.3,94.7],[68.8,94.7],[87.3,95],[15.9,96.2],[29.8,96.2],[43.8,96.2],[62.1,96.8],[80.4,96.8],[50.2,98.4]],
+  faces:[[31.2,28.4],[41.2,28.9],[49.6,28.6],[58.5,29.2],[67.1,28.4],[16.9,38.6],[27,36.9],[38.3,37],[50.3,38.2],[59.6,37.7],[73.5,40.7],[81,39.3],[29.5,45.8],[38.6,46.6],[48.3,45.1],[57.9,44.6],[68.4,44.2],[48.4,57.2]]},
  {image:'media/history/1959-penshurst-park-advertiser-shield.webp',
   names:['J. Hemsley','A. Hazeldene','P. Gillespie','A. Hill','J. Lambert','H. W. Maude','F. Coulstock','D. G. Goodwin','V. Du Buisson','H. F. Hunter','E. Meade'],
-  marks:[[25.5,92.9],[39,93],[53.4,93],[62.8,93],[75.2,92.8],[87.1,93.2],[25.2,96.2],[38.5,96.1],[54.5,96.3],[67.6,96],[81.3,96.4]]},
+  marks:[[25.5,92.9],[39,93],[53.4,93],[62.8,93],[75.2,92.8],[87.1,93.2],[25.2,96.2],[38.5,96.1],[54.5,96.3],[67.6,96],[81.3,96.4]],
+  faces:[[12.1,17.1],[29.4,18.5],[43.1,18.3],[57.7,19.4],[75.1,16.9],[89,17.7],[24.4,32.8],[37.1,34.7],[50.5,35],[64.7,32.2],[79.1,36.3]]},
  {image:'media/history/1961-australia-at-penshurst-park.webp',
   names:['Bob Simpson','John Baldock','Ron Winstone','Charlie Dadswell','Jack Walters','Charlie Miller','Peter Burge','Richie Benaud','Neil Harvey','Terry Gunn','John Wilmot','John Bennett'],
-  marks:[[40,82.1],[48,82],[53.4,82],[58.7,81.8],[42.8,83.5],[55,83.9],[40.7,86],[49.4,87.5],[56.5,87.7],[39.6,90.2],[45.8,90.4],[51,90.2]]},
+  marks:[[40,82.1],[48,82],[53.4,82],[58.7,81.8],[42.8,83.5],[55,83.9],[40.7,86],[49.4,87.5],[56.5,87.7],[39.6,90.2],[45.8,90.4],[51,90.2]],
+  faces:[[29.4,38.5],[37.6,40],[46.2,40],[50.5,38.4],[53.6,39.4],[55.8,41.5],[69,39],[28.9,51.1],[36.3,48.1],[42.5,45.9],[51.8,45.3],[61.3,46.3]]},
  {image:'media/history/1984-penshurst-linton-park.webp',
   names:['Jim Hall (Linton Park)','J. Dupree (Umpire)','Tim Theobald (Linton Park)','Ian Hammond (Linton Park)','A. Marshall (Linton Park)','A. Nichols (Linton Park)','A Johns (Scorer)','Ian Brattle (Linton Park)','Bob Lines (Linton Park)','Trevor Back (Linton Park)','Paul Bowles (Linton Park)','Mike Elworthy (Linton Park)','Jon Harris (Captain, Linton Park)','Mark Jenner (Penshurst Park)','V. Prior (Penshurst Park)','Alan Robertson (Penshurst Park)','M. Mimms (Penshurst Park)','John Boyden (Penshurst Park)','John Lambert (Captain, Penshurst Park)','Francis Manville (Penshurst Park)','M. Fowler (Penshurst Park)','Jim Littlechild (Penshurst Park)','Nick Irens (Penshurst Park)','Paul Grayland (Penshurst Park)'],
-  marks:[[5.2,88.9],[8.9,91.5],[14.6,89.2],[18.8,91.6],[24.2,89.4],[27.2,91.6],[31.3,89.4],[40,89.2],[41.9,91.6],[45.4,89.3],[34.7,92.3],[51.7,88.9],[48.3,92.8],[59.6,89.3],[66.2,89.8],[73.8,90.2],[82.2,90.6],[89.7,91],[56.1,93.6],[63.4,93.6],[69.9,93.2],[77.6,93.8],[86.2,93.6],[93.6,93.8]]}
+  marks:[[5.2,88.9],[8.9,91.5],[14.6,89.2],[18.8,91.6],[24.2,89.4],[27.2,91.6],[31.3,89.4],[40,89.2],[41.9,91.6],[45.4,89.3],[34.7,92.3],[51.7,88.9],[48.3,92.8],[59.6,89.3],[66.2,89.8],[73.8,90.2],[82.2,90.6],[89.7,91],[56.1,93.6],[63.4,93.6],[69.9,93.2],[77.6,93.8],[86.2,93.6],[93.6,93.8]],
+  faces:[[6.3,38.7],[10.5,39.8],[14.7,39.8],[19.3,38.5],[23.5,39.9],[26.7,39.4],[29.9,39.9],[33.2,39.8],[37.5,39],[40.8,39.1],[43.6,39],[47.2,40.4],[49.5,39.9],[59.6,39.2],[68.3,39.2],[74.9,38.2],[82.4,37.9],[90,38.6],[55.4,39.5],[62.4,40.1],[72.2,39.4],[79.1,40],[86.6,38.6],[92.7,40.9]]}
 ];
 const HONOURS_ROLES=[
  {title:'President',entries:[

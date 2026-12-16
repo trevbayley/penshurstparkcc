@@ -254,22 +254,42 @@ function namedPhoto(p,alt,{enlarge}={}){
  requestAnimationFrame(layout);
  return fig;
 }
-// Old photographs with the names printed on them: marks the printed name that a search found.
-function showPrintedMark(src,name){
- const p=(typeof PHOTO_NAMES!=='undefined'?PHOTO_NAMES:[]).find(x=>safeAsset(x.image)===src);
- const i=p&&p.marks?p.names.indexOf(name):-1;if(i<0||!p.marks[i])return;
- const btn=document.querySelector('#historyImageFrame .history-zoom-image'),img=btn&&btn.querySelector('img');if(!img)return;
- btn.querySelectorAll('.pn-mark').forEach(e=>e.remove());
- const m=document.createElement('span');m.className='pn-mark';m.setAttribute('aria-hidden','true');btn.append(m);
+// Old photographs with the names printed on them: hovering a face lights up that person's printed name,
+// and a name found by search is marked on arrival.
+function enablePrintedNames(frame,src){
+ frame._pnSelect=null;
+ const p=src&&(typeof PHOTO_NAMES!=='undefined'?PHOTO_NAMES:[]).find(x=>safeAsset(x.image)===src);
+ if(!p||!p.marks||!p.faces)return;
+ const btn=frame.querySelector('.history-zoom-image'),img=btn&&btn.querySelector('img');if(!img)return;
+ btn.querySelectorAll('.pn-mark,.pn-tip,.pn-hot').forEach(e=>e.remove());
+ const mark=document.createElement('span'),tip=document.createElement('span');
+ mark.className='pn-mark';tip.className='pn-tip';mark.hidden=tip.hidden=true;mark.setAttribute('aria-hidden','true');tip.setAttribute('aria-hidden','true');
+ btn.append(mark,tip);
+ const hots=p.faces.map((f,i)=>{const h=document.createElement('span');h.className='pn-hot';h.dataset.i=i;h.setAttribute('aria-hidden','true');btn.append(h);return h});
+ let cur=-1,sel=-1,box=null;
+ const geom=()=>{const bw=btn.clientWidth,bh=btn.clientHeight,nw=img.naturalWidth,nh=img.naturalHeight;if(!bw||!nw)return null;const sc=Math.min(bw/nw,bh/nh),w=nw*sc,h=nh*sc;return{w,h,ox:(bw-w)/2,oy:(bh-h)/2}};
  const place=()=>{
-  const bw=btn.clientWidth,bh=btn.clientHeight,nw=img.naturalWidth,nh=img.naturalHeight;if(!bw||!nw)return;
-  const sc=Math.min(bw/nw,bh/nh),w=nw*sc,h=nh*sc;
-  m.style.left=((bw-w)/2+p.marks[i][0]/100*w)+'px';m.style.top=((bh-h)/2+p.marks[i][1]/100*h)+'px';
-  m.style.width=Math.max(56,w*0.15)+'px';m.style.height=Math.max(18,h*0.045)+'px';
+  box=geom();if(!box)return;
+  const nn=p.faces.map((a,k)=>Math.min(...p.faces.map((b,l)=>k===l?99:Math.hypot((a[0]-b[0])*box.w/100,(a[1]-b[1])*box.h/100)))).sort((x,y)=>x-y);
+  const d=Math.max(14,Math.min(64,nn[Math.floor(nn.length/2)]*0.9));
+  hots.forEach((h,k)=>{h.style.width=h.style.height=d+'px';h.style.left=box.ox+p.faces[k][0]/100*box.w+'px';h.style.top=box.oy+p.faces[k][1]/100*box.h+'px'});
+  show(cur);
  };
+ const show=i=>{
+  cur=i;hots.forEach((h,k)=>h.classList.toggle('on',k===i));
+  if(i<0||!box){mark.hidden=tip.hidden=true;return}
+  mark.hidden=tip.hidden=false;
+  mark.style.left=box.ox+p.marks[i][0]/100*box.w+'px';mark.style.top=box.oy+p.marks[i][1]/100*box.h+'px';
+  mark.style.width=Math.max(56,box.w*0.15)+'px';mark.style.height=Math.max(18,box.h*0.045)+'px';
+  tip.textContent=p.names[i];tip.style.left=box.ox+p.faces[i][0]/100*box.w+'px';tip.style.top=box.oy+p.faces[i][1]/100*box.h+'px';
+ };
+ btn.addEventListener('pointerover',e=>{const h=e.target.closest('.pn-hot');if(h&&e.pointerType!=='touch')show(+h.dataset.i)});
+ btn.addEventListener('pointerout',e=>{const h=e.target.closest('.pn-hot');if(h&&!h.contains(e.relatedTarget))show(sel)});
+ frame._pnSelect=name=>{sel=p.names.indexOf(name);show(sel)};
  if(img.complete)place();else img.addEventListener('load',place,{once:true});
  if(typeof ResizeObserver!=='undefined')new ResizeObserver(place).observe(btn);
 }
+function showPrintedMark(src,name){const f=document.querySelector('#historyImageFrame');if(f&&f._pnSelect)f._pnSelect(name)}
 function openNamedDialog(p,title){
  const d=document.createElement('dialog');d.className='np-dialog';
  d.innerHTML=`<div class="np-dialog-bar"><h2>${esc(title)}</h2><button type="button" class="np-close">Close</button></div>`;
@@ -443,7 +463,7 @@ function historyPage(){
   function renderClubItem(item,currentIndex,stopAuto){
    external.innerHTML=item.url?`<a class="history-entry-link btn" href="${safeHref(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.linkLabel||'View external source')} ↗</a>`:'';
    caption.innerHTML=`<strong>${esc(item.year)}</strong><span>${esc(item.description)}</span>${item.url?`<a class="history-selected-link" href="${safeHref(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.linkLabel||'View external source')} ↗</a>`:''}`;
-   setNamedPhoto(imageFrame,'','');
+   setNamedPhoto(imageFrame,'','');imageFrame._pnSelect=null;
    const sources=item.images.map(safeAsset).filter(Boolean);
    imageFrame.classList.toggle('is-empty',!sources.length);
    imageFrame.classList.toggle('is-scorebook',sources.length>1);
@@ -452,7 +472,7 @@ function historyPage(){
    if(sources.length===1){
     const alt=`${item.year}: ${item.description}`;
     renderHistoryImageViewer(imageFrame,{src:sources[0],alt,openLabel:`Open larger view of ${item.year} image`,onOpen:stopAuto});
-    setNamedPhoto(imageFrame,sources[0],alt);
+    if(!setNamedPhoto(imageFrame,sources[0],alt))enablePrintedNames(imageFrame,sources[0]);
     return;
    }
    let page=0;

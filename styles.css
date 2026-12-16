@@ -2037,3 +2037,13 @@ nav .nav-search:hover{background:var(--yel);color:var(--navy);border-color:var(-
 .np-close{border:1px solid #14233f;background:#14233f;color:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer;min-height:40px}
 @media(max-width:600px){.np-name{font-size:.7rem}}
 .np-foot.np-flow .np-name{padding:6px 8px;min-height:32px}
+
+/* UX review fixes */
+/* Our teams intro sat as dark text straight on the green background: give it a card so it can be read in every season. */
+.teams-intro{display:inline-block;padding:10px 16px;background:var(--card,#fff);color:var(--navy);border:1px solid var(--line);border-radius:12px;box-shadow:0 7px 20px rgba(8,42,87,.08)}
+/* A disabled Previous or Next button on the Honours Board kept the page background showing through; keep it solid, just greyed. */
+.honours-nav:disabled{opacity:1;background:var(--card);color:color-mix(in srgb,var(--navy) 45%,var(--card));border-color:color-mix(in srgb,var(--navy) 14%,transparent);cursor:not-allowed}
+/* Very wide sponsor logos (N. S. J. Joinery) ran to the edge of a phone screen. */
+.sponsors li{max-width:100%}
+.sponsors a{max-width:100%}
+.sponsors img{max-width:100%}

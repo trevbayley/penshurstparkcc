@@ -352,7 +352,7 @@ function renderHistoryImageViewer(imageFrame,{src,alt,openLabel,onOpen}){
  dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
 }
 function historyPage(){
- $('#app').innerHTML=`<h1 class="page-title">History</h1><div class="history-toolbar"><div class="history-tabs" role="tablist" aria-label="History sections"><button type="button" role="tab" id="clubHistoryTab" aria-controls="clubHistoryPanel" aria-selected="true">Club history</button><button type="button" role="tab" id="teamHistoryTab" aria-controls="teamHistoryPanel" aria-selected="false" tabindex="-1">Team history</button><button type="button" role="tab" id="eventsHistoryTab" aria-controls="eventsHistoryPanel" aria-selected="false" tabindex="-1">Events history</button><button type="button" role="tab" id="honoursHistoryTab" aria-controls="honoursHistoryPanel" aria-selected="false" tabindex="-1">Honours Board</button></div><div class="history-toolbar-controls" aria-label="History entry controls"><span class="history-autoplay-slot"></span><button class="history-step history-toolbar-prev" type="button">&#8593;<span>Previous</span></button><output class="history-position history-toolbar-position" aria-live="polite">1 of 1</output><button class="history-step history-toolbar-next" type="button"><span>Next</span>&#8595;</button></div></div><section id="clubHistoryPanel" role="tabpanel" aria-labelledby="clubHistoryTab"></section><section id="teamHistoryPanel" role="tabpanel" aria-labelledby="teamHistoryTab" hidden></section><section id="eventsHistoryPanel" role="tabpanel" aria-labelledby="eventsHistoryTab" hidden></section><section id="honoursHistoryPanel" role="tabpanel" aria-labelledby="honoursHistoryTab" hidden></section>`;
+ $('#app').innerHTML=`<h1 class="page-title">History</h1><div class="history-toolbar"><div class="history-tabs" role="tablist" aria-label="History sections"><button type="button" role="tab" id="clubHistoryTab" aria-controls="clubHistoryPanel" aria-selected="true">Club history</button><button type="button" role="tab" id="teamHistoryTab" aria-controls="teamHistoryPanel" aria-selected="false" tabindex="-1">Team history</button><button type="button" role="tab" id="eventsHistoryTab" aria-controls="eventsHistoryPanel" aria-selected="false" tabindex="-1">Events history</button><button type="button" role="tab" id="honoursHistoryTab" aria-controls="honoursHistoryPanel" aria-selected="false" tabindex="-1">Honours Board</button></div><div class="history-toolbar-controls" aria-label="History entry controls"><span class="history-autoplay-slot"></span><button class="history-step history-toolbar-prev" type="button"><span class="history-arrow" aria-hidden="true">&#8593;</span><span class="history-step-label">Previous</span></button><output class="history-position history-toolbar-position" aria-live="polite">1 of 1</output><button class="history-step history-toolbar-next" type="button"><span class="history-step-label">Next</span><span class="history-arrow" aria-hidden="true">&#8595;</span></button></div></div><section id="clubHistoryPanel" role="tabpanel" aria-labelledby="clubHistoryTab"></section><section id="teamHistoryPanel" role="tabpanel" aria-labelledby="teamHistoryTab" hidden></section><section id="eventsHistoryPanel" role="tabpanel" aria-labelledby="eventsHistoryTab" hidden></section><section id="honoursHistoryPanel" role="tabpanel" aria-labelledby="honoursHistoryTab" hidden></section>`;
  const tabs=[...document.querySelectorAll('.history-tabs [role="tab"]')],clubPanel=$('#clubHistoryPanel'),teamPanel=$('#teamHistoryPanel'),eventsPanel=$('#eventsHistoryPanel'),honoursPanel=$('#honoursHistoryPanel');
   const autoplaySlot=$('.history-autoplay-slot'),toolbarPrevious=$('.history-toolbar-prev'),toolbarNext=$('.history-toolbar-next'),toolbarPosition=$('.history-toolbar-position');
   let toolbarAuto=null;
@@ -401,13 +401,15 @@ function historyPage(){
    list.addEventListener('keydown',e=>{const keys=['ArrowDown','ArrowUp','Home','End'];if(!keys.includes(e.key)||e.target.closest('.history-group-head'))return;e.preventDefault();const target=e.key==='Home'?0:e.key==='End'?items.length-1:current+(e.key==='ArrowDown'?1:-1);select(target,{focus:true,user:true})});
   // Phones hide the list, so a drop-down lets people jump straight to a season, year or entry.
   if(jump&&jump.options.length>1){
-   const visual=panel.querySelector('.history-visual');
-   if(visual){
-    const wrap=document.createElement('label');wrap.className='history-jump';
-    wrap.innerHTML=`<span>${esc(jump.label)}</span><select>${jump.options.map(([t,i])=>`<option value="${i}">${esc(t)}</option>`).join('')}</select>`;
-    const sel=wrap.querySelector('select');
+   const visual=panel.querySelector('.history-visual'),caption=visual&&visual.querySelector('.history-selected-caption');
+   if(visual&&caption){
+    const wrap=document.createElement('div');wrap.className='history-caption-jump';
+    caption.before(wrap);wrap.append(caption);
+    const sel=document.createElement('select');sel.className='history-jump-select';sel.setAttribute('aria-label',jump.label);
+    sel.innerHTML=jump.options.map(([t,i])=>`<option value="${i}">${esc(t)}</option>`).join('');
+    const hint=document.createElement('span');hint.className='history-jump-hint';hint.setAttribute('aria-hidden','true');hint.textContent=`Tap to choose another ${jump.label.replace(/^Jump to an? /,'')} \u25BE`;
+    wrap.append(sel,hint);
     sel.addEventListener('change',()=>select(Number(sel.value),{user:true,scroll:false}));
-    visual.prepend(wrap);
     jumpSync=()=>{let v=jump.options[0][1];jump.options.forEach(o=>{if(o[1]<=current)v=o[1]});sel.value=String(v)};
    }
   }

@@ -2055,11 +2055,9 @@ nav .nav-search:hover{background:var(--yel);color:var(--navy);border-color:var(-
 .pn-hot{position:absolute;transform:translate(-50%,-50%);border-radius:50%;background:transparent}
 .pn-hot.on{background:radial-gradient(circle,rgba(255,255,255,.34) 0,rgba(255,255,255,.22) 50%,rgba(255,255,255,0) 72%);mix-blend-mode:screen}
 .pn-tip{position:absolute;transform:translate(-50%,calc(-100% - 16px));padding:3px 9px;border-radius:6px;background:#082a57;color:#fff;font-size:.8rem;font-weight:600;white-space:nowrap;pointer-events:none;box-shadow:0 3px 10px rgba(0,0,0,.3)}
-@media (hover:none){.pn-hot{pointer-events:none}}
 .pn-wrap{position:relative;display:block;max-width:none}
 .pn-wrap img{display:block;width:100%;height:auto}
 .pn-lab{position:absolute;transform:translate(-50%,-50%);background:transparent;border-radius:6px}
-@media (hover:none){.pn-lab{pointer-events:none}}
 .np-hot.on{background:radial-gradient(circle,rgba(255,255,255,.34) 0,rgba(255,255,255,.22) 50%,rgba(255,255,255,0) 72%);mix-blend-mode:screen}
 
 /* Event dates on the Home page were pale grey on white (4.8:1). Darker for easier reading. */

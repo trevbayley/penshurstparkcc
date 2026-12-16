@@ -87,6 +87,8 @@ function cleanupRoute(){while(routeCleanups.length){try{routeCleanups.pop()()}ca
 const SITE_ORIGIN='https://penshurstparkcc.com';
 const HASH_MODE=location.protocol==='file:';
 const BASE=(()=>{try{const src=document.currentScript&&document.currentScript.src;if(src)return new URL('.',src).pathname}catch(e){}return '/'})();
+// Every page other than Home is built with a <base> tag so relative image paths resolve from the site root. Home has none, so after moving from Home to another page by menu or search, images added to the page pointed at /history/media/... and broke. Add the same <base> here.
+if(!HASH_MODE&&!document.querySelector('base')){try{const b=document.createElement('base');b.href=BASE;document.head.prepend(b)}catch(e){}}
 const ROUTE_LOOKUP={...Object.fromEntries(Object.keys(pages).map(k=>[k.toLowerCase(),k])),join:'joinus'}; // 'join' keeps old links working
 const urlFor=k=>HASH_MODE?'#'+k:(k==='home'?BASE:`${BASE}${k}/`);
 const legacyHashKey=()=>ROUTE_LOOKUP[location.hash.slice(1).toLowerCase()]||null;
@@ -195,6 +197,80 @@ function wireHistoryZoom(dialog,onInteract){
 }
 function historyZoomDialog({src='',alt='',closeLabel='Close enlarged image',dialogClass='history-scorebook-dialog history-image-dialog'}){
  return `<dialog class="${dialogClass}"><div class="history-dialog-tools" aria-label="Image zoom controls"><button type="button" class="history-zoom-out" aria-label="Zoom out">−</button><output class="history-zoom-level" aria-live="polite">100%</output><button type="button" class="history-zoom-in" aria-label="Zoom in">+</button><button type="button" class="history-zoom-reset">Reset</button></div><button type="button" class="history-scorebook-close" aria-label="${esc(closeLabel)}">Close</button><div class="history-dialog-viewport"><img${src?` src="${src}"`:''} alt="${esc(alt)}"></div></dialog>`;
+}
+function photoEntry(src){
+ return (typeof PHOTO_NAMES!=='undefined'?PHOTO_NAMES:[]).find(x=>safeAsset(x.image)===src&&Array.isArray(x.pins)&&x.pins.length===x.names.length)||null;
+}
+// A named photograph: the picture with invisible hot spots on each face, and a white footer that lists the
+// names roughly under where each person stands. Hovering (or tapping) a face lights up that person's name.
+function namedPhoto(p,alt,{enlarge}={}){
+ const fig=document.createElement('figure');fig.className='np';
+ fig.innerHTML=`<div class="np-stage"><img src="${safeAsset(p.image)}" alt="${esc(alt)}" decoding="async">${p.names.map((n,i)=>`<button type="button" class="np-hot" data-i="${i}" aria-label="${esc(n)}"></button>`).join('')}${enlarge?'<button type="button" class="np-enlarge">Enlarge</button>':''}</div><figcaption class="np-foot np-flow" aria-label="Who is in the photograph">${p.names.map((n,i)=>`<button type="button" class="np-name" data-i="${i}">${esc(n)}</button>`).join('')}</figcaption>`;
+ const stage=fig.querySelector('.np-stage'),img=stage.querySelector('img'),foot=fig.querySelector('.np-foot');
+ const hots=[...stage.querySelectorAll('.np-hot')],names=[...foot.querySelectorAll('.np-name')];
+ let pinned=-1,diameter=9;
+ const placeSpot=()=>{stage.style.setProperty('--np-d',diameter+'%');hots.forEach((h,i)=>{h.style.left=p.pins[i][0]+'%';h.style.top=p.pins[i][1]+'%'})};
+ const sizeSpot=()=>{
+  if(!img.naturalWidth||p.pins.length<2){placeSpot();return}
+  const ar=img.naturalHeight/img.naturalWidth,nn=p.pins.map((a,i)=>Math.min(...p.pins.map((b,j)=>i===j?99:Math.hypot(a[0]-b[0],(a[1]-b[1])*ar)))).sort((x,y)=>x-y);
+  diameter=Math.max(4.5,Math.min(13,nn[Math.floor(nn.length/2)]*0.95));placeSpot();
+ };
+ const show=i=>{
+  names.forEach((e,k)=>e.classList.toggle('on',k===i));
+ };
+ fig.addEventListener('pointerover',e=>{const t=e.target.closest('[data-i]');if(t&&e.pointerType!=='touch')show(+t.dataset.i)});
+ fig.addEventListener('pointerout',e=>{const t=e.target.closest('[data-i]');if(t&&!t.contains(e.relatedTarget))show(pinned)});
+ fig.addEventListener('focusin',e=>{const t=e.target.closest('[data-i]');if(t)show(+t.dataset.i)});
+ fig.addEventListener('focusout',e=>{const t=e.target.closest('[data-i]');if(t&&!t.contains(e.relatedTarget))show(pinned)});
+ fig.addEventListener('click',e=>{const t=e.target.closest('[data-i]');if(!t)return;const i=+t.dataset.i;pinned=pinned===i?-1:i;show(pinned)});
+ if(enlarge)fig.querySelector('.np-enlarge').addEventListener('click',e=>{e.stopPropagation();openNamedDialog(p,alt.replace(/ photograph$/,''))});
+ // Footer layout: names sit under their faces, one line per row of people (back row first), staggered where they would overlap.
+ const layout=()=>{
+  const W=foot.clientWidth;if(!W||!p.pins.length)return;
+  foot.classList.remove('np-flow');foot.classList.add('np-abs');
+  const ys=p.pins.map((x,i)=>i).sort((a,b)=>p.pins[a][1]-p.pins[b][1]),rows=[];let cur=[ys[0]];
+  for(let k=1;k<ys.length;k++){if(p.pins[ys[k]][1]-p.pins[ys[k-1]][1]>10){rows.push(cur);cur=[]}cur.push(ys[k])}
+  rows.push(cur);
+  const L=names[0].offsetHeight||18,gap=8;let y=6,ok=rows.length<=4;
+  for(const row of rows){
+   if(!ok)break;
+   row.sort((a,b)=>p.pins[a][0]-p.pins[b][0]);
+   const right=[-1e9,-1e9,-1e9,-1e9];let used=1;
+   for(const i of row){
+    const el=names[i],w=el.offsetWidth,want=Math.max(0,Math.min(W-w,p.pins[i][0]/100*W-w/2));
+    let s=right.findIndex(r=>want>=r+gap);
+    let left=want;
+    if(s<0){s=right.indexOf(Math.min(...right));left=right[s]+gap}
+    if(s>3||left+w>W+0.5){ok=false;break}
+    el.style.left=left+'px';el.style.top=(y+s*L)+'px';right[s]=left+w;used=Math.max(used,s+1);
+   }
+   y+=used*L+10;
+  }
+  if(!ok){foot.classList.remove('np-abs');foot.classList.add('np-flow');names.forEach(e=>{e.style.left='';e.style.top=''});foot.style.height='';return}
+  foot.style.height=(y-2)+'px';
+ };
+ img.addEventListener('load',sizeSpot);if(img.complete)sizeSpot();placeSpot();
+ if(typeof ResizeObserver!=='undefined')new ResizeObserver(layout).observe(foot);
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
+ requestAnimationFrame(layout);
+ return fig;
+}
+function openNamedDialog(p,title){
+ const d=document.createElement('dialog');d.className='np-dialog';
+ d.innerHTML=`<div class="np-dialog-bar"><h2>${esc(title)}</h2><button type="button" class="np-close">Close</button></div>`;
+ d.append(namedPhoto(p,`${title} photograph`));
+ document.body.append(d);
+ d.addEventListener('close',()=>d.remove());
+ d.addEventListener('click',e=>{if(e.target===d)d.close()});
+ d.querySelector('.np-close').addEventListener('click',()=>d.close());
+ d.showModal();
+}
+// On the History pages, a named photograph replaces the plain picture. Returns true when it did.
+function setNamedPhoto(frame,src,alt){
+ const host=frame.parentElement;
+ host.querySelectorAll(':scope>.np').forEach(e=>e.remove());host.classList.remove('has-named');
+ const p=src?photoEntry(src):null;if(!p)return false;
+ frame.hidden=true;host.classList.add('has-named');frame.after(namedPhoto(p,alt,{enlarge:true}));return true;
 }
 function renderHistoryImageViewer(imageFrame,{src,alt,openLabel,onOpen}){
  imageFrame.innerHTML=`<button type="button" class="history-zoom-image" aria-label="${esc(openLabel)}"><img src="${src}" alt="${esc(alt)}"></button>${historyZoomDialog({src,alt})}`;
@@ -309,9 +385,11 @@ function historyPage(){
   function renderImage(item,currentIndex,stopAuto){
    caption.innerHTML=`<strong>${esc(item.season)} season</strong><span>${esc(item.caption)}</span>`;
    const src=safeAsset(item.image);
+   imageFrame.hidden=false;
    imageFrame.classList.toggle('is-empty',!src);
-   if(!src){imageFrame.innerHTML='<img id="teamHistoryImage" alt="" hidden>';return}
+   if(!src){imageFrame.innerHTML='<img id="teamHistoryImage" alt="" hidden>';setNamedPhoto(imageFrame,'','');return}
    renderHistoryImageViewer(imageFrame,{src,alt:item.caption,openLabel:`Open larger view of ${item.caption}`,onOpen:stopAuto});
+   setNamedPhoto(imageFrame,src,`${item.caption} photograph`);
   }
   bindHistoryListNavigation({items,buttons,list,panel:teamPanel,onSelect:renderImage,groups:tg.groups});
  }
@@ -350,6 +428,7 @@ function historyPage(){
   function renderClubItem(item,currentIndex,stopAuto){
    external.innerHTML=item.url?`<a class="history-entry-link btn" href="${safeHref(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.linkLabel||'View external source')} ↗</a>`:'';
    caption.innerHTML=`<strong>${esc(item.year)}</strong><span>${esc(item.description)}</span>${item.url?`<a class="history-selected-link" href="${safeHref(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.linkLabel||'View external source')} ↗</a>`:''}`;
+   setNamedPhoto(imageFrame,'','');
    const sources=item.images.map(safeAsset).filter(Boolean);
    imageFrame.classList.toggle('is-empty',!sources.length);
    imageFrame.classList.toggle('is-scorebook',sources.length>1);
@@ -358,6 +437,7 @@ function historyPage(){
    if(sources.length===1){
     const alt=`${item.year}: ${item.description}`;
     renderHistoryImageViewer(imageFrame,{src:sources[0],alt,openLabel:`Open larger view of ${item.year} image`,onOpen:stopAuto});
+    setNamedPhoto(imageFrame,sources[0],alt);
     return;
    }
    let page=0;
@@ -403,7 +483,7 @@ function teams(){
  const coaching=`<details class="teams-group coaching-group"><summary><span>Coaching team</span><span class="teams-count">${COACHING_TEAM.length} coaches</span></summary><div class="coaching-grid">${COACHING_TEAM.map(coach=>{const photo=coach.photo?`<img class="coach-photo" src="${safeAsset(coach.photo)}" loading="lazy" decoding="async" alt="${esc(coach.name)}">`:`<div class="coach-photo-placeholder"><img src="media/club/club-crest.webp" loading="lazy" decoding="async" alt=""><small>Photo to be added</small></div>`;return `<article class="coach-card">${photo}<div class="coach-copy"><h3>${esc(coach.name)}</h3><dl><div><dt>Quals.</dt><dd>${esc(coach.quals)}</dd></div><div><dt>Role(s)</dt><dd>${coach.roles.map(esc).join('<br>')}</dd></div></dl></div></article>`}).join('')}</div></details>`;
  const groups=TEAM_DIRECTORY.map(group=>`<details class="teams-group"><summary><span>${esc(group.group)}</span><span class="teams-count">${group.teams.length} ${group.teams.length===1?'team':'teams'}</span></summary><div class="teams-grid">${group.teams.map(team=>{const photo=team.photo?`<div class="team-photo-frame" data-src="${safeAsset(team.photo)}" data-name="${esc(team.name)}"></div>`:`<div class="team-photo-placeholder"><img src="media/club/club-crest.webp" loading="lazy" decoding="async" alt="Penshurst Park Cricket Club crest"><small>Team photo will be added</small></div>`;const contact=team.contact||contactFallback;const whatsapp=team.whatsapp?`<a class="btn team-whatsapp" href="${safeHref(team.whatsapp)}" target="_blank" rel="noopener noreferrer">Contact on WhatsApp ↗</a>`:`<span class="team-contact-pending">WhatsApp link will be added</span>`;return `<article class="team-directory-card">${photo}<div class="team-directory-copy"><h3>${esc(team.name)}</h3><dl><div><dt>Current league</dt><dd>${esc(team.league||'To be confirmed')}</dd></div><div><dt>Contact</dt><dd>${esc(contact)}</dd></div></dl>${whatsapp}</div></article>`}).join('')}</div></details>`).join('');
  $('#app').innerHTML=`<h1 class="page-title">Our teams</h1><p class="teams-intro">Choose a section to view our coaching or playing teams.</p><section class="teams-directory" aria-label="Penshurst Park Cricket Club teams">${coaching}${groups}</section><section class="card teams-play-cricket" aria-labelledby="play-cricket-teams-title"><h2 id="play-cricket-teams-title">Fixtures, results and statistics</h2><p>Visit Play-Cricket for published team fixtures, results, tables and player statistics.</p><a class="btn y" href="https://penshurstpark.play-cricket.com/Teams" target="_blank" rel="noopener noreferrer">View PPCC teams on Play-Cricket ↗</a></section>`;
- document.querySelectorAll('.team-photo-frame').forEach(frame=>{const name=frame.dataset.name;renderHistoryImageViewer(frame,{src:frame.dataset.src,alt:`${name} team photograph`,openLabel:`Open larger view of the ${name} team photograph`});const img=frame.querySelector('.history-zoom-image img');if(img){img.loading='lazy';img.decoding='async'}});
+ document.querySelectorAll('.team-photo-frame').forEach(frame=>{const name=frame.dataset.name;renderHistoryImageViewer(frame,{src:frame.dataset.src,alt:`${name} team photograph`,openLabel:`Open larger view of the ${name} team photograph`});const img=frame.querySelector('.history-zoom-image img');if(img){img.loading='lazy';img.decoding='async'}const entry=photoEntry(frame.dataset.src);if(entry){const open=frame.querySelector('.history-zoom-image');if(open)open.setAttribute('aria-label',`Open larger view of the ${name} team photograph, with names`);frame.addEventListener('click',e=>{if(!e.target.closest('.history-zoom-image'))return;e.stopPropagation();e.preventDefault();openNamedDialog(entry,name)},true)}});
  document.querySelectorAll('.teams-group').forEach(section=>{section.open=false;section.removeAttribute('open')});
  if(pendingJump&&pendingJump.page==='teams'){
   const j=pendingJump;pendingJump=null;

@@ -184,7 +184,7 @@ function aboutus(){$('#app').innerHTML=`<h1 class="page-title">About us</h1><div
 function wireHistoryZoom(dialog,onInteract){
  const img=dialog.querySelector('.history-dialog-viewport img');if(!img)return;
  const level=dialog.querySelector('.history-zoom-level'),minus=dialog.querySelector('.history-zoom-out'),plus=dialog.querySelector('.history-zoom-in'),reset=dialog.querySelector('.history-zoom-reset');
- let zoom=1;const apply=()=>{img.style.width=`${zoom*100}%`;img.style.maxWidth='none';level.value=`${Math.round(zoom*100)}%`;level.textContent=level.value;minus.disabled=zoom<=1;plus.disabled=zoom>=4};
+ let zoom=1;const apply=()=>{const zt=img.parentElement.classList.contains('pn-wrap')?img.parentElement:img;zt.style.width=`${zoom*100}%`;zt.style.maxWidth='none';level.value=`${Math.round(zoom*100)}%`;level.textContent=level.value;minus.disabled=zoom<=1;plus.disabled=zoom>=4};
  const setZoom=value=>{zoom=Math.max(1,Math.min(4,Math.round(value*4)/4));apply()};
  minus?.addEventListener('click',()=>{onInteract?.();setZoom(zoom-.25)});plus?.addEventListener('click',()=>{onInteract?.();setZoom(zoom+.25)});reset?.addEventListener('click',()=>{onInteract?.();setZoom(1)});
  const viewport=dialog.querySelector('.history-dialog-viewport');let pinchStart=0,pinchZoom=1;
@@ -254,6 +254,64 @@ function namedPhoto(p,alt,{enlarge}={}){
  requestAnimationFrame(layout);
  return fig;
 }
+// Old photographs with the names printed on them: hovering a face lights up that person's printed name,
+// and a name found by search is marked on arrival. Works on the page picture (px, letterboxed) and in the zoomed view (% of the image).
+function attachPrintedNames(host,img,p,sel0,pct){
+ host.querySelectorAll('.pn-mark,.pn-tip,.pn-hot,.pn-lab').forEach(e=>e.remove());
+ const mark=document.createElement('span'),tip=document.createElement('span');
+ mark.className='pn-mark';tip.className='pn-tip';mark.hidden=tip.hidden=true;mark.setAttribute('aria-hidden','true');tip.setAttribute('aria-hidden','true');
+ host.append(mark,tip);
+ const hots=p.faces.map((f,i)=>{const h=document.createElement('span');h.className='pn-hot';h.dataset.i=i;h.setAttribute('aria-hidden','true');host.append(h);return h});
+ const labs=p.marks.map((f,i)=>{const h=document.createElement('span');h.className='pn-lab';h.dataset.i=i;h.setAttribute('aria-hidden','true');host.append(h);return h});
+ let cur=-1,sel=sel0,box=null;
+ const U=pct?'%':'px';
+ const geom=()=>{
+  const nw=img.naturalWidth,nh=img.naturalHeight;if(!nw)return null;
+  if(pct)return{w:100,h:100,ox:0,oy:0,ar:nh/nw};
+  const bw=host.clientWidth,bh=host.clientHeight;if(!bw)return null;
+  const sc=Math.min(bw/nw,bh/nh),w=nw*sc,h=nh*sc;return{w,h,ox:(bw-w)/2,oy:(bh-h)/2,ar:h/w};
+ };
+ const px=(pt,k)=>[box.ox+pt[0]/100*box.w,box.oy+pt[1]/100*box.h].map(v=>v+U);
+ const place=()=>{
+  box=geom();if(!box)return;
+  const nn=p.faces.map((a,k)=>Math.min(...p.faces.map((b,l)=>k===l?99:Math.hypot((a[0]-b[0])*box.w/100,(a[1]-b[1])*box.h/100)))).sort((x,y)=>x-y);
+  const m=nn[Math.floor(nn.length/2)]*0.9,d=pct?Math.max(2.5,Math.min(8,m)):Math.max(14,Math.min(64,m));
+  hots.forEach((h,k)=>{const [l,t]=px(p.faces[k]);h.style.width=d+U;h.style.height=pct?'auto':d+'px';h.style.aspectRatio='1';h.style.left=l;h.style.top=t});
+  labs.forEach((h,k)=>{
+   const m=p.marks[k],gap=Math.min(15,...p.marks.map((o,l)=>l!==k&&Math.abs(o[1]-m[1])<3?Math.abs(o[0]-m[0])*0.95:99));
+   const wp=Math.max(3,gap),[l,t]=px(m);
+   h.style.left=l;h.style.top=t;h.style.width=pct?wp+'%':Math.max(20,box.w*wp/100)+'px';h.style.height=pct?'4.5%':Math.max(18,box.h*0.045)+'px';
+  });
+  show(sel);
+ };
+ const show=i=>{
+  cur=i;hots.forEach((h,k)=>h.classList.toggle('on',k===i));
+  if(i<0||!box){mark.hidden=tip.hidden=true;return}
+  mark.hidden=tip.hidden=false;
+  const [ml,mt]=px(p.marks[i]);mark.style.left=ml;mark.style.top=mt;
+  mark.style.width=pct?'15%':Math.max(56,box.w*0.15)+'px';mark.style.height=pct?'4.5%':Math.max(18,box.h*0.045)+'px';
+  const [tl,tt]=px(p.faces[i]);tip.textContent=p.names[i];tip.style.left=tl;tip.style.top=tt;
+ };
+ host.addEventListener('pointerover',e=>{const h=e.target.closest('.pn-hot,.pn-lab');if(h&&e.pointerType!=='touch')show(+h.dataset.i)});
+ host.addEventListener('pointerout',e=>{const h=e.target.closest('.pn-hot,.pn-lab');if(h&&!h.contains(e.relatedTarget))show(sel)});
+ if(img.complete)place();else img.addEventListener('load',place,{once:true});
+ if(!pct&&typeof ResizeObserver!=='undefined')new ResizeObserver(place).observe(host);
+ return name=>{sel=p.names.indexOf(name);show(sel)};
+}
+function enablePrintedNames(frame,src){
+ frame._pnSelect=null;
+ const p=src&&(typeof PHOTO_NAMES!=='undefined'?PHOTO_NAMES:[]).find(x=>safeAsset(x.image)===src);
+ if(!p||!p.marks||!p.faces)return;
+ const btn=frame.querySelector('.history-zoom-image'),img=btn&&btn.querySelector('img');if(!img)return;
+ const selects=[attachPrintedNames(btn,img,p,-1,false)];
+ const vp=frame.querySelector('.history-dialog-viewport'),zimg=vp&&vp.querySelector('img');
+ if(zimg){
+  const wrap=document.createElement('div');wrap.className='pn-wrap';wrap.style.width=zimg.style.width||'100%';zimg.style.width='';zimg.style.maxWidth='';
+  zimg.replaceWith(wrap);wrap.append(zimg);selects.push(attachPrintedNames(wrap,zimg,p,-1,true));
+ }
+ frame._pnSelect=name=>selects.forEach(s=>s(name));
+}
+function showPrintedMark(src,name){const f=document.querySelector('#historyImageFrame');if(f&&f._pnSelect)f._pnSelect(name)}
 function openNamedDialog(p,title){
  const d=document.createElement('dialog');d.className='np-dialog';
  d.innerHTML=`<div class="np-dialog-bar"><h2>${esc(title)}</h2><button type="button" class="np-close">Close</button></div>`;
@@ -427,7 +485,7 @@ function historyPage(){
   function renderClubItem(item,currentIndex,stopAuto){
    external.innerHTML=item.url?`<a class="history-entry-link btn" href="${safeHref(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.linkLabel||'View external source')} ↗</a>`:'';
    caption.innerHTML=`<strong>${esc(item.year)}</strong><span>${esc(item.description)}</span>${item.url?`<a class="history-selected-link" href="${safeHref(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.linkLabel||'View external source')} ↗</a>`:''}`;
-   setNamedPhoto(imageFrame,'','');
+   setNamedPhoto(imageFrame,'','');imageFrame._pnSelect=null;
    const sources=item.images.map(safeAsset).filter(Boolean);
    imageFrame.classList.toggle('is-empty',!sources.length);
    imageFrame.classList.toggle('is-scorebook',sources.length>1);
@@ -436,7 +494,7 @@ function historyPage(){
    if(sources.length===1){
     const alt=`${item.year}: ${item.description}`;
     renderHistoryImageViewer(imageFrame,{src:sources[0],alt,openLabel:`Open larger view of ${item.year} image`,onOpen:stopAuto});
-    setNamedPhoto(imageFrame,sources[0],alt);
+    if(!setNamedPhoto(imageFrame,sources[0],alt))enablePrintedNames(imageFrame,sources[0]);
     return;
    }
    let page=0;
@@ -462,7 +520,7 @@ function historyPage(){
   if(tab){
    selectTab(tab,false);
    if(j.tab==='honours')honoursPanel.focusEntry?.(j.board,j.key,j.name);
-   else{const c=historyControls.get(j.tab==='club'?clubPanel:j.tab==='team'?teamPanel:eventsPanel);if(c){c.stopAuto?.();c.select(j.index,{user:true})}}
+   else{const c=historyControls.get(j.tab==='club'?clubPanel:j.tab==='team'?teamPanel:eventsPanel);if(c){c.stopAuto?.();c.select(j.index,{user:true});if(j.photo)showPrintedMark(j.photo,j.name)}}
    setTimeout(()=>document.querySelector('.history-tabs')?.scrollIntoView({block:'start'}),60);
   }
  }
@@ -549,7 +607,7 @@ if(CFG.sponsors.length){$('#sponsorList').innerHTML=CFG.sponsors.map(x=>`<li><a 
   const teamItems=teamHistoryItems();
   PHOTO_NAMES.forEach(p=>{
    const i=S.history.findIndex(x=>[].concat(x[2]||[]).includes(p.image)),t=teamItems.findIndex(x=>x.image===p.image);
-   if(i>=0){const year=String(S.history[i][0]).split('|')[0].trim();p.names.forEach(n=>add(1,'Club history',`${year} \u00b7 named on the photograph`,n,n,{page:'history',tab:'club',index:i}))}
+   if(i>=0){const year=String(S.history[i][0]).split('|')[0].trim();p.names.forEach(n=>add(1,'Club history',`${year} \u00b7 named on the photograph`,n,n,{page:'history',tab:'club',index:i,photo:p.image,name:n}))}
    else if(t>=0){p.names.forEach(n=>add(2,'Team history',`${teamItems[t].season} season \u00b7 named on the photograph`,n,n,{page:'history',tab:'team',index:t}))}
    else{const team=TEAM_DIRECTORY.flatMap(g=>g.teams).find(x=>x.photo===p.image);if(team)p.names.forEach(n=>add(4,'Our teams',`${team.name} \u00b7 named on the photograph`,n,n,{page:'teams',card:'team',title:team.name}))}
   });

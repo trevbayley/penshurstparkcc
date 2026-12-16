@@ -293,6 +293,19 @@ function attachPrintedNames(host,img,p,sel0,pct){
   mark.style.width=pct?'15%':Math.max(56,box.w*0.15)+'px';mark.style.height=pct?'4.5%':Math.max(18,box.h*0.045)+'px';
   const [tl,tt]=px(p.faces[i]);tip.textContent=p.names[i];tip.style.left=tl;tip.style.top=tt;
  };
+ // Touch screens have no hover: tapping near a face or a printed name selects it; tapping empty space still enlarges the photo.
+ if(window.matchMedia('(hover:none)').matches){
+  host.addEventListener('click',e=>{
+   let best=-1,bd=26;
+   [...hots,...labs].forEach((h,n)=>{
+    const r=h.getBoundingClientRect(),i=n%hots.length,inside=e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;
+    const d=inside?0:Math.hypot(e.clientX-(r.left+r.width/2),e.clientY-(r.top+r.height/2));
+    if(d<bd){bd=d;best=i}
+   });
+   if(best<0)return;
+   e.stopPropagation();e.preventDefault();sel=sel===best?-1:best;show(sel);
+  },true);
+ }
  host.addEventListener('pointerover',e=>{const h=e.target.closest('.pn-hot,.pn-lab');if(h&&e.pointerType!=='touch')show(+h.dataset.i)});
  host.addEventListener('pointerout',e=>{const h=e.target.closest('.pn-hot,.pn-lab');if(h&&!h.contains(e.relatedTarget))show(sel)});
  if(img.complete)place();else img.addEventListener('load',place,{once:true});

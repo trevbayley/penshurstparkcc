@@ -106,7 +106,7 @@ let initialRoute=true;
 
 function enhancePageMedia(){
  document.querySelectorAll('#app img:not(.hero-logo):not(.hero-ball-grass),#sponsorList img').forEach(img=>{img.loading='lazy';img.decoding='async'});
- document.querySelectorAll('#app iframe').forEach(frame=>{frame.loading='lazy';if(!frame.referrerPolicy)frame.referrerPolicy='no-referrer-when-downgrade'});
+ document.querySelectorAll('#app iframe').forEach(frame=>{frame.loading='lazy';if(!frame.referrerPolicy)frame.referrerPolicy='strict-origin-when-cross-origin'});
 }
 function route(){
  cleanupRoute();
@@ -567,9 +567,9 @@ if(CFG.sponsors.length){$('#sponsorList').innerHTML=CFG.sponsors.map(x=>`<li><a 
  const groupNames=['Honours boards','Club history','Team history','Events','Teams and coaches'];
  let dialog=null,input,status,list,results=[];
  function mark(text,tokens){
-  let html=esc(text);
-  tokens.filter(t=>t.length>1).forEach(t=>{html=html.replace(new RegExp(`(${t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')})(?![^<]*>)`,'gi'),'<mark>$1</mark>')});
-  return html;
+  const ts=tokens.filter(t=>t.length>1).map(t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));
+  if(!ts.length)return esc(text);
+  return String(text).split(new RegExp(`(${ts.join('|')})`,'gi')).map((p,i)=>i%2?`<mark>${esc(p)}</mark>`:esc(p)).join('');
  }
  function render(){
   const q=norm(input.value),tokens=q.split(' ').filter(Boolean);

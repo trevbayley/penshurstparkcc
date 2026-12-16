@@ -354,18 +354,39 @@ const AVERAGE_RAW=`1935: D.R.A. Hoblyn
 // Honours board: presidents, chairs and captains. Batting and bowling honours are built in app.js from the lists above.
 // Names printed or handwritten on old team photographs, so they can be found with "Find a name".
 // The names are listed in the order they appear in the photograph (back row then front row), and are also shown under the photo.
+// pins are [x,y] positions of each face as a percentage of the photo's width and height (made in the photo names review tool).
 // Each image must match an image used by Club history, Team history or an Our teams card.
 const PHOTO_NAMES=[
- {image:'media/teams/2026-saturday-1st-xi.webp',names:['Alexander Irens', 'Duncan Irens', 'Martin Semmens', 'Harry McGahn', 'Christopher Rawlins', 'Fred Griffiths', 'Kyle Heins', 'Charlie Bayley', 'Alex Banks', 'Jake Cheesman', 'Adam Ranson', 'Theo Rimmer']},
- {image:'media/teams/2026-sunday-1st-xi.webp',names:['Fred Griffiths', 'Neil Hudson', 'Kyle Heins', 'Charlie Scott', 'Alex Hanwell', 'Adam Ranson', 'James Huddy', 'Harry Scott', 'Jake Cheesman', 'Theo Rimmer', 'Christopher Rawlins']},
- {image:'media/teams/2026-sunday-2nd-xi.webp',names:['Adam Ranson', 'Charlie Scott', 'Jake Cheesman', 'Alex Hanwell', 'Theo Rimmer', 'James Huddy', 'Graham Nicholls', 'Charlie Bayley', 'Isaac Pottle', 'Ashutosh Gupta', 'Dhruven Patel']},
- {image:'media/teams/2021-saturday-2nd-xi.webp',names:['Colin Croucher', 'Adam Pooley', 'Andy Tanner', 'Harry Scott', 'Nicholas Scott', 'Theo Rimmer', 'Peter Lyddon', 'David Smith', 'Iain Jones', 'Trev Bayley', 'Simon Leegood', 'Adnan Qureshi', 'John Boyden', 'Keith Stone']},
- {image:'media/teams/2023-touring-side-boys-go-dutch.webp',names:['Nicholas Scott (Seated)', 'Jake Cheesman', 'Kyle Heins', 'John Hudson (Manager)', 'Neil Hudson']},
- {image:'media/history/1901-penshurst-park-1st-xi-team-photo-1.webp',names:['H. C. Pinckney', 'L. Martin (Umpire)', 'H. Willoughby', 'A. Duke', 'J. M. Farrington', 'H. V. Fletcher (Hon. Sec.)', 'J. Pocock', 'E. Baker (Capt.)', 'F. Arnold (President)', 'H. G. Taylor (Sub.-Capt.)', 'H. Duke', 'G. Moon', 'G. H. Drummond']},
- {image:'media/history/early-1900s-penshurst-park-cricket-club.webp',names:['W. Fenner', 'G. Edwards', 'Rev. W. Horsley', 'W. L. Taylor', 'S. Hollingsworth', 'G. Chandler (Scorer)', 'G. Ringham', 'H. J. Turner', 'W. Taylor', 'C. Coleman', 'C. N. Edwards (Umpire)', 'J. Hollingsworth (Scorer)', 'C. H. Taylor', 'A. G. Edwards', 'W. G. Goodwin (Capt.)', 'S. S. Stacey (Vice-Capt.)', 'T. H. Turner (Hon. Sec.)', 'A. Minturn']},
- {image:'media/history/1959-penshurst-park-advertiser-shield.webp',names:['J. Hemsley', 'A. Hazeldene', 'P. Gillespie', 'A. Hill', 'J. Lambert', 'H. W. Maude', 'F. Coulstock', 'D. G. Goodwin', 'V. Du Buisson', 'H. F. Hunter', 'E. Meade']},
- {image:'media/history/1961-australia-at-penshurst-park.webp',names:['Bob Simpson', 'John Baldock', 'Ron Winstone', 'Charlie Dadswell', 'Jack Walters', 'Charlie Miller', 'Peter Burge', 'Richie Benaud', 'Neil Harvey', 'Terry Gunn', 'John Wilmot', 'John Bennett']},
- {image:'media/history/1984-penshurst-linton-park.webp',names:['Jim Hall (Linton Park)', 'J. Dupree (Umpire)', 'Tim Theobald (Linton Park)', 'Ian Hammond (Linton Park)', 'A. Marshall (Linton Park)', 'A. Nichols (Linton Park)', 'A Johns (Scorer)', 'Ian Brattle (Linton Park)', 'Bob Lines (Linton Park)', 'Trevor Back (Linton Park)', 'Paul Bowles (Linton Park)', 'Mike Elworthy (Linton Park)', 'Jon Harris (Captain, Linton Park)', 'Mark Jenner (Penshurst Park)', 'V. Prior (Penshurst Park)', 'Alan Robertson (Penshurst Park)', 'M. Mimms (Penshurst Park)', 'John Boyden (Penshurst Park)', 'John Lambert (Captain, Penshurst Park)', 'Francis Manville (Penshurst Park)', 'M. Fowler (Penshurst Park)', 'Jim Littlechild (Penshurst Park)', 'Nick Irens (Penshurst Park)', 'Paul Grayland (Penshurst Park)']}
+ {image:'media/teams/2026-saturday-1st-xi.webp',
+  names:['Alexander Irens','Duncan Irens','Martin Semmens','Harry McGahn','Christopher Rawlins','Fred Griffiths','Kyle Heins','Charlie Bayley','Alex Banks','Jake Cheesman','Adam Ranson','Theo Rimmer'],
+  pins:[[20.3,31.7],[29,32.9],[38.7,30.9],[45.5,34],[54.6,34.5],[63.3,32.4],[71.6,31.4],[79.9,39.1],[23.4,48.9],[38.7,46.4],[49.2,47.4],[61.1,47.4]]},
+ {image:'media/teams/2026-sunday-1st-xi.webp',
+  names:['Fred Griffiths','Neil Hudson','Kyle Heins','Charlie Scott','Alex Hanwell','Adam Ranson','James Huddy','Harry Scott','Jake Cheesman','Theo Rimmer','Christopher Rawlins'],
+  pins:[[23.6,37.6],[30.6,38.4],[38.5,35.8],[48,37.3],[55.3,37.3],[62.7,38.1],[72.4,36.3],[81.3,37.6],[35.2,52.8],[47,51.8],[59.8,51.8]]},
+ {image:'media/teams/2026-sunday-2nd-xi.webp',
+  names:['Adam Ranson','Charlie Scott','Jake Cheesman','Alex Hanwell','Theo Rimmer','James Huddy','Graham Nicholls','Charlie Bayley','Isaac Pottle','Ashutosh Gupta','Dhruven Patel'],
+  pins:[[24.4,17.7],[35.8,21.8],[48.2,23.4],[59.6,23.7],[73.1,23.9],[87.7,24.2],[11,26.2],[25,29.6],[36.2,33.5],[52.4,31.4],[64.8,27]]},
+ {image:'media/teams/2021-saturday-2nd-xi.webp',
+  names:['Colin Croucher','Adam Pooley','Andy Tanner','Harry Scott','Nicholas Scott','Theo Rimmer','Peter Lyddon','David Smith','Iain Jones','Trev Bayley','Simon Leegood','Adnan Qureshi','John Boyden','Keith Stone'],
+  pins:[[16.1,28.3],[25.2,27],[33.9,22.6],[41.2,27.5],[48.8,23.9],[57.9,24.2],[67.1,27],[77.4,24.4],[87.3,25.7],[16.8,43],[29.2,43.8],[43,42],[56.1,40.2],[73,38.9]]},
+ {image:'media/teams/2023-touring-side-boys-go-dutch.webp',
+  names:['Nicholas Scott (Seated)','Jake Cheesman','Kyle Heins','John Hudson (Manager)','Neil Hudson'],
+  pins:[[28.4,47.8],[40.6,37.1],[50.1,33.3],[59.4,36.8],[67.5,37.4]]},
+ {image:'media/history/1901-penshurst-park-1st-xi-team-photo-1.webp',
+  names:['H. C. Pinckney','L. Martin (Umpire)','H. Willoughby','A. Duke','J. M. Farrington','H. V. Fletcher (Hon. Sec.)','J. Pocock','E. Baker (Capt.)','F. Arnold (President)','H. G. Taylor (Sub.-Capt.)','H. Duke','G. Moon','G. H. Drummond'],
+  pins:[[27.5,39.2],[32.4,36.5],[41,35.9],[50,35.1],[58.2,37.3],[66.2,35.8],[71,39.4],[36.1,46.8],[44.7,45.6],[53.1,46.1],[63.3,45.8],[28.5,59.4],[62.1,58]]},
+ {image:'media/history/early-1900s-penshurst-park-cricket-club.webp',
+  names:['W. Fenner','G. Edwards','Rev. W. Horsley','W. L. Taylor','S. Hollingsworth','G. Chandler (Scorer)','G. Ringham','H. J. Turner','W. Taylor','C. Coleman','C. N. Edwards (Umpire)','J. Hollingsworth (Scorer)','C. H. Taylor','A. G. Edwards','W. G. Goodwin (Capt.)','S. S. Stacey (Vice-Capt.)','T. H. Turner (Hon. Sec.)','A. Minturn'],
+  pins:[[31.2,28.4],[41.2,28.9],[49.6,28.6],[58.5,29.2],[67.1,28.4],[16.9,38.6],[27,36.9],[38.3,37],[50.3,38.2],[59.6,37.7],[73.5,40.7],[81,39.3],[29.5,45.8],[38.6,46.6],[48.3,45.1],[57.9,44.6],[68.4,44.2],[48.4,57.2]]},
+ {image:'media/history/1959-penshurst-park-advertiser-shield.webp',
+  names:['J. Hemsley','A. Hazeldene','P. Gillespie','A. Hill','J. Lambert','H. W. Maude','F. Coulstock','D. G. Goodwin','V. Du Buisson','H. F. Hunter','E. Meade'],
+  pins:[[12.1,17.1],[29.4,18.5],[43.1,18.3],[57.7,19.4],[75.1,16.9],[89,17.7],[24.4,32.8],[37.1,34.7],[50.5,35],[64.7,32.2],[79.1,36.3]]},
+ {image:'media/history/1961-australia-at-penshurst-park.webp',
+  names:['Bob Simpson','John Baldock','Ron Winstone','Charlie Dadswell','Jack Walters','Charlie Miller','Peter Burge','Richie Benaud','Neil Harvey','Terry Gunn','John Wilmot','John Bennett'],
+  pins:[[29.4,38.5],[37.6,40],[46.2,40],[50.5,38.4],[53.6,39.4],[55.8,41.5],[69,39],[28.9,51.1],[36.3,48.1],[42.5,45.9],[51.8,45.3],[61.3,46.3]]},
+ {image:'media/history/1984-penshurst-linton-park.webp',
+  names:['Jim Hall (Linton Park)','J. Dupree (Umpire)','Tim Theobald (Linton Park)','Ian Hammond (Linton Park)','A. Marshall (Linton Park)','A. Nichols (Linton Park)','A Johns (Scorer)','Ian Brattle (Linton Park)','Bob Lines (Linton Park)','Trevor Back (Linton Park)','Paul Bowles (Linton Park)','Mike Elworthy (Linton Park)','Jon Harris (Captain, Linton Park)','Mark Jenner (Penshurst Park)','V. Prior (Penshurst Park)','Alan Robertson (Penshurst Park)','M. Mimms (Penshurst Park)','John Boyden (Penshurst Park)','John Lambert (Captain, Penshurst Park)','Francis Manville (Penshurst Park)','M. Fowler (Penshurst Park)','Jim Littlechild (Penshurst Park)','Nick Irens (Penshurst Park)','Paul Grayland (Penshurst Park)'],
+  pins:[[6.3,38.7],[10.5,39.8],[14.7,39.8],[19.3,38.5],[23.5,39.9],[26.7,39.4],[29.9,39.9],[33.2,39.8],[37.5,39],[40.8,39.1],[43.6,39],[47.2,40.4],[49.5,39.9],[59.6,39.2],[68.3,39.2],[74.9,38.2],[82.4,37.9],[90,38.6],[55.4,39.5],[62.4,40.1],[72.2,39.4],[79.1,40],[86.6,38.6],[92.7,40.9]]}
 ];
 const HONOURS_ROLES=[
  {title:'President',entries:[

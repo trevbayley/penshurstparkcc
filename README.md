@@ -20,6 +20,20 @@ Cache-busting is automatic. The `?v=` values on `styles.css`, `data.js` and `app
 
 Publishing: pushing to `main` deploys the site through GitHub Actions. This needs Settings > Pages > Source set to "GitHub Actions" (one-time).
 
+## Dates and seasons
+What changes with the date, and what does not (all in `app.js` unless noted). Dates use the visitor's own device clock, not the server's.
+
+| What | When it changes | How |
+|---|---|---|
+| Christmas theme | 12 December to 6 January | Automatic |
+| Easter theme | Good Friday to Easter Monday (England and Wales bank holiday weekend) | Automatic; Easter is calculated each year |
+| Halloween theme | 31 October to 5 November | Automatic |
+| Normal theme | All other dates | Automatic |
+| Members area training schedules | Winter schedule opens by default 1 October to 14 April; summer schedule 15 April to 30 September | Automatic; visitors can open either one |
+| Team history photos | When `teamPhotos` in `data.js` gains a photo with a newer `season` | Automatic; the previous newest season then appears in Team history |
+
+A visitor can tap the club crest on the Home page to preview another theme. This lasts only for that browser session and is never stored. To change the theme dates, edit the `automatic=` line near the top of `app.js`; to change the training season dates, edit `winterOpen` in the Members area code.
+
 ## Page addresses
 Pages use clean addresses without a `#`: `/history/`, `/teams/`, `/aboutus/` and so on (home is `/`). Old links such as `/#history` still work and are converted automatically. Because this is a single-page site, the deploy step (`scripts/build-pages.js`) creates a small folder for each page listed in `const pages={...}` in `app.js`, plus `404.html`. If you add a page, add it to that list and to `sitemap.xml`; nothing else is needed.
 

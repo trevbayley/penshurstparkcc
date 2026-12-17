@@ -83,13 +83,11 @@ button,
   display: inline-block;
 }
 .follow {
-  text-align: center;
   margin-top: 20px;
   border-radius: 20px;
   background: linear-gradient(135deg, var(--navy), var(--navy-2));
   color: #fff;
   box-shadow: var(--shadow-lg);
-  padding: 24px;
   border: 1mm solid #f5c518;
   box-sizing: border-box;
 }
@@ -173,14 +171,10 @@ footer {
     height: auto;
   }
   .menu-toggle {
-    display: inline-flex;
     align-items: center;
     justify-content: center;
   }
   header nav {
-    display: none;
-    width: 100%;
-    flex-direction: column;
     order: 3;
   }
   header nav.open {
@@ -192,15 +186,13 @@ footer {
     min-height: 44px;
   }
   .navsoon {
-    border-radius: 6px;
     background: rgba(255, 255, 255, 0.08);
   }
 }
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
-select:focus-visible,
-textarea:focus-visible {
+select:focus-visible {
   outline: 3px solid var(--yel);
   outline-offset: 3px;
 }
@@ -209,8 +201,7 @@ textarea:focus-visible {
   outline-width: 3px;
   outline-offset: 3px;
 }
-#app h1[tabindex="-1"]:focus,
-#app h2[tabindex="-1"]:focus {
+#app h1[tabindex="-1"]:focus {
   outline: none;
 }
 
@@ -242,16 +233,8 @@ textarea:focus-visible {
   /* ==========================================================
    4. EVENTS & EVENT MEDIA
    ========================================================== */
-  .event-media {
-    aspect-ratio: auto;
-    background: transparent;
-    overflow: visible;
-  }
   .event-media img {
-    width: 100%;
-    height: auto;
     max-height: none;
-    object-fit: contain;
   }
 }
 .event-media img {
@@ -311,11 +294,6 @@ caption {
 .follow .btn {
   margin: 4px;
 }
-.btn[aria-disabled] {
-  opacity: 0.65;
-  cursor: default;
-  border-style: dashed;
-}
 .navsoon {
   color: #fff;
   opacity: 0.6;
@@ -350,10 +328,6 @@ caption {
   .members-layout {
     grid-template-columns: 1fr;
   }
-  .members-side-stack {
-    position: static;
-    width: 100%;
-  }
 }
 /* ==========================================================
    8. JOIN US & RECRUITMENT POSTERS
@@ -365,16 +339,12 @@ caption {
   margin-top: 16px;
 }
 .poster-card {
-  background: var(--card);
-  border-radius: 10px;
   padding: 14px;
-  border-left: 5px solid var(--yel);
 }
 .poster-card img {
   width: 100%;
   height: auto;
   display: block;
-  border-radius: 8px;
 }
 .poster-actions {
   display: flex;
@@ -556,8 +526,7 @@ nav a.on {
   box-shadow: inset 0 0 0 1px var(--line);
 }
 input,
-select,
-textarea {
+select {
   background: var(--card);
   color: var(--fg);
   border: 1px solid var(--line);
@@ -591,9 +560,6 @@ th {
   box-shadow: var(--shadow);
 }
 @media (max-width: 760px) {
-  header {
-    padding: 9px 12px;
-  }
   .brand {
     font-size: 1rem;
   }
@@ -823,15 +789,9 @@ th {
 
 .sponsors img {
   max-height: none;
-  max-width: none;
   width: auto;
   height: 56px;
   object-fit: contain;
-}
-@media (max-width: 700px) {
-  .sponsors img {
-    height: 52px;
-  }
 }
 /* ==========================================================
    11. WELCOME / HERO BANNER
@@ -911,9 +871,6 @@ th {
   line-height: 1.02;
   text-align: center;
   text-wrap: balance;
-}
-.hero p {
-  font-size: 1.05rem;
 }
 .hero-marks {
   position: absolute;
@@ -1258,7 +1215,7 @@ footer {
 @media(prefers-color-scheme:dark){.about-contact h2{color:var(--yel)}}
 
 /* Members right panel stack */
-.members-side-stack>.card,.members-side-stack>.members-side-panel{margin:0;width:100%}
+.members-side-stack>.card{margin:0;width:100%}
 .members-side-stack h2{margin:0 0 12px;font-size:1.2rem;line-height:1.2}
 .members-side-stack h4{margin:10px 0 6px;font-size:1rem;line-height:1.25}
 .members-side-stack .link-list{display:block;width:100%;margin:6px 0 0;padding:0;list-style:none}
@@ -1283,7 +1240,7 @@ footer {
 .teams-count{margin-left:auto;color:var(--mut);font-size:.86rem;font-weight:700}
 .teams-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:0 16px 18px}
 .team-directory-card{display:grid;grid-template-columns:minmax(150px,.85fr) minmax(0,1.15fr);min-width:0;border:1px solid var(--line);border-radius:15px;overflow:hidden;background:var(--bg)}
-.team-directory-card>img,.team-photo-placeholder{display:block;width:100%;height:100%;min-height:210px;aspect-ratio:4/3;object-fit:cover;background:linear-gradient(135deg,var(--navy),var(--navy-2))}
+.team-photo-placeholder{width:100%;height:100%;min-height:210px;aspect-ratio:4/3;object-fit:cover;background:linear-gradient(135deg,var(--navy),var(--navy-2))}
 .team-photo-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:18px;color:#fff;text-align:center}
 .team-photo-placeholder img{width:min(112px,48%);height:auto;aspect-ratio:auto;object-fit:contain;filter:drop-shadow(0 4px 10px rgba(0,0,0,.18))}
 .team-photo-placeholder small{font-size:.84rem}
@@ -1296,7 +1253,7 @@ footer {
 .team-contact-pending{display:inline-block;align-self:flex-start;margin-top:auto;padding:8px 10px;border:1px dashed var(--mut);border-radius:9px;color:var(--mut);font-size:.84rem;font-weight:700}
 .teams-play-cricket{margin-top:20px}.teams-play-cricket h2{margin-top:0}
 @media(max-width:980px){.teams-grid{grid-template-columns:1fr}}
-@media(max-width:600px){.teams-group>summary{padding:13px 14px}.teams-count{display:none}.teams-grid{padding:0 10px 12px}.team-directory-card{grid-template-columns:1fr}.team-directory-card>img,.team-photo-placeholder{min-height:0;aspect-ratio:16/10}.team-directory-copy{padding:14px}}
+@media(max-width:600px){.teams-group>summary{padding:13px 14px}.teams-count{display:none}.teams-grid{padding:0 10px 12px}.team-directory-card{grid-template-columns:1fr}.team-photo-placeholder{min-height:0;aspect-ratio:16/10}.team-directory-copy{padding:14px}}
 @media(prefers-color-scheme:dark){.teams-group>summary,.team-directory-copy h3{color:var(--yel)}}
 
 
@@ -1318,7 +1275,7 @@ footer {
 @media(prefers-color-scheme:dark){.coach-copy h3{color:var(--yel)}}
 
 /* Discourage casual saving of club photographs. */
-.history-image-frame img,.team-history-card img,.team-directory-card>img,.event-media img{-webkit-user-drag:none;user-select:none}
+.history-image-frame img,.event-media img{-webkit-user-drag:none;user-select:none}
 
 /* Members training season accordions */
 .training-season{padding:0;overflow:hidden}
@@ -1367,14 +1324,13 @@ footer {
 .history-rebuilt .history-year.is-active strong,.history-rebuilt .history-year.is-active span{color:var(--navy)}
 
 @media(min-width:761px){.history-rebuilt{--history-desktop-height:min(60vh,540px);align-items:stretch}.history-rebuilt .history-visual,.history-rebuilt .history-timeline-shell{height:var(--history-desktop-height)}.history-rebuilt .history-image-frame{height:100%;aspect-ratio:auto}.history-rebuilt .history-timeline-shell{display:grid;grid-template-rows:minmax(0,1fr)}.history-rebuilt .history-timeline{height:auto;min-height:0}}
-@media(max-width:760px){.history-toolbar{flex-wrap:wrap;gap:8px;margin-bottom:10px}.history-tabs{width:100%}.history-tabs [role="tab"]{flex:1;min-height:44px;padding:7px 10px}.history-toolbar-controls{width:100%;grid-template-columns:auto auto minmax(54px,1fr) auto;margin-left:0}.history-toolbar-controls .history-step{min-height:44px;padding:8px 10px}.history-toolbar-controls .history-step span{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.history-rebuilt{grid-template-columns:1fr;gap:14px}.history-rebuilt .history-visual{position:relative;top:auto}.history-rebuilt .history-image-frame{aspect-ratio:16/9}.history-rebuilt .history-timeline{height:min(58vh,460px);min-height:300px;padding:8px}.history-rebuilt .history-year{padding:12px}}
+@media(max-width:760px){.history-toolbar{flex-wrap:wrap;gap:8px;margin-bottom:10px}.history-tabs{width:100%}.history-tabs [role="tab"]{flex:1;min-height:44px;padding:7px 10px}.history-toolbar-controls{width:100%;margin-left:0}.history-toolbar-controls .history-step{padding:8px 10px}.history-toolbar-controls .history-step span{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.history-rebuilt{grid-template-columns:1fr;gap:14px}.history-rebuilt .history-visual{position:relative;top:auto}.history-rebuilt .history-image-frame{aspect-ratio:16/9}.history-rebuilt .history-year{padding:12px}}
 @media(max-width:390px){.history-rebuilt .history-timeline{height:min(55vh,400px)}}
 @media(prefers-reduced-motion:reduce){.history-rebuilt .history-year{transition:none}.history-rebuilt .history-timeline{scroll-behavior:auto}}
 @media(prefers-color-scheme:dark){.history-tabs [role="tab"]{color:var(--yel)}.history-tabs [role="tab"][aria-selected="true"]{background:var(--yel);color:var(--navy)}.history-rebuilt .history-timeline-shell{border-color:rgba(255,255,255,.15)}.history-step{border-color:rgba(255,255,255,.2);color:var(--yel)}.history-step:hover:not(:disabled){background:var(--yel);color:var(--navy)}.history-rebuilt .history-year strong{color:var(--yel)}.history-rebuilt .history-year.is-active strong,.history-rebuilt .history-year.is-active span{color:var(--navy)}}
 
 /* Team History uses the same explicit selection pattern as Club History. */
 .team-history-rebuilt .history-image-frame img{object-fit:cover}
-.team-history-rebuilt .history-year strong{font-size:1rem}
 .team-history-rebuilt .history-year span{font-size:.92rem}
 
 /* Fundraising sponsor call-to-action */
@@ -1418,19 +1374,16 @@ html[class$="-mode"] main{background:transparent!important}
 html[class$="-mode"] .home-grid{align-items:start!important}
 
 /* Standard seasonal content surfaces. Wallpaper remains visible between panels. */
-html[class$="-mode"] .home-panel.home-about,
-html[class$="-mode"] .home-panel.home-teams{
+html[class$="-mode"] .home-panel.home-about{
   align-self:start!important;height:auto!important;min-height:0!important;
   padding:18px!important;background:var(--season-panel-bg)!important;background-image:none!important;
   color:var(--season-panel-text)!important;border:0!important;outline:0!important;
   border-radius:var(--season-panel-radius)!important;box-shadow:var(--season-panel-shadow)
 }
-html[class$="-mode"] .home-panel.home-about :is(h1,h2,h3,h4,p,li,span,strong),
-html[class$="-mode"] .home-panel.home-teams :is(h1,h2,h3,h4,p,li,span,strong){
+html[class$="-mode"] .home-panel.home-about :is(h1,h2,h3,h4,p,li,span,strong){
   color:inherit!important;opacity:1!important;visibility:visible;text-shadow:none
 }
-html[class$="-mode"] .home-panel.home-about>:is(h1,h2,h3,p),
-html[class$="-mode"] .home-panel.home-teams>:is(h1,h2,h3,p){
+html[class$="-mode"] .home-panel.home-about>:is(h1,h2,h3,p){
   margin-top:0;background:transparent!important;border:0!important;box-shadow:none;padding:0!important
 }
 
@@ -1442,10 +1395,7 @@ html[class$="-mode"] .home-panel.home-upcoming{
 }
 html[class$="-mode"] .home-panel.home-recent>h2,
 html[class$="-mode"] .home-panel.home-upcoming>h2{
-  display:table!important;width:auto!important;max-width:100%;margin:0 0 12px!important;padding:7px 12px!important;
-  background:rgba(255,255,255,.96)!important;color:var(--season-panel-text)!important;
-  border:0!important;border-radius:12px;box-shadow:0 2px 8px rgba(20,34,52,.12);
-  opacity:1!important;visibility:visible;text-shadow:none
+  opacity:1!important;visibility:visible
 }
 html[class$="-mode"] #recentEventCycle,
 html[class$="-mode"] #upcomingEventCycle,
@@ -1456,7 +1406,7 @@ html[class$="-mode"] #upcomingEventCycle .event-cycle-content{
 html[class$="-mode"] #recentEventCycle .event-cycle-content>.card,
 html[class$="-mode"] #upcomingEventCycle .event-cycle-content>.card{
   position:relative;background:var(--card,#fff)!important;color:var(--season-panel-text)!important;
-  border:0!important;outline:0!important;border-radius:18px;box-shadow:var(--shadow)
+  border:0!important;outline:0!important;box-shadow:var(--shadow)
 }
 html[class$="-mode"] #recentEventCycle .event-cycle-content>.card::before,
 html[class$="-mode"] #upcomingEventCycle .event-cycle-content>.card::before{
@@ -1469,7 +1419,6 @@ html[class$="-mode"] #upcomingEventCycle .event-cycle-content>.card::before{
    Christmas implementation: 20 December to 1 January
    ========================================================== */
 html.christmas-mode body{
-  --season-page-bg:#0d3a20;
   background-color:#0d3a20!important;
   background-image:url('media/seasonal/christmas-wrapping-paper.webp')!important;
   background-size:450px 450px!important;background-repeat:repeat!important;background-attachment:fixed!important;
@@ -1505,7 +1454,6 @@ html.christmas-mode .home-grid>*{position:relative;z-index:2}
    Uses the same reusable panel/readability foundation as Christmas.
    ========================================================== */
 html.easter-mode body{
-  --season-page-bg:#cfeeff;
   background-color:#cfeeff!important;
   background-image:url('media/seasonal/easter-wrapping-paper.webp')!important;
   background-size:450px 450px!important;
@@ -1580,16 +1528,11 @@ html.halloween-mode .seasonal-right{background-image:url('media/seasonal/hallowe
 @keyframes redPumpkinFlicker{0%{filter:drop-shadow(0 4px 4px rgba(0,0,0,.22)) brightness(.96)}48%{filter:drop-shadow(0 0 10px rgba(230,35,22,.48)) brightness(1.09)}100%{filter:drop-shadow(0 0 15px rgba(230,35,22,.28)) brightness(1.02)}}
 
 /* Halloween page background: see "Consolidated seasonal presentation" below (single authoritative rule). */
-html.halloween-mode .home-grid::before{
-  content:"";position:fixed;inset:0;z-index:1;pointer-events:none;
-  background:linear-gradient(135deg,rgba(210,210,210,.13),transparent 10%) top left/190px 190px no-repeat,
-             linear-gradient(225deg,rgba(210,210,210,.1),transparent 10%) top right/170px 170px no-repeat;
+html.halloween-mode .home-grid::before{position:fixed;inset:0;z-index:1;pointer-events:none;
   opacity:.55
 }
 html.halloween-mode .home-grid>*{position:relative;z-index:2}
-html.halloween-mode body::after{
-  content:"";position:fixed;left:4%;bottom:5%;z-index:0;width:110px;height:150px;pointer-events:none;
-  background:radial-gradient(ellipse at 50% 80%,rgba(255,119,24,.2),transparent 62%);
+html.halloween-mode body::after{position:fixed;left:4%;bottom:5%;z-index:0;width:110px;height:150px;pointer-events:none;
   animation:halloweenFlicker 2.4s ease-in-out infinite alternate
 }
 @keyframes halloweenFlicker{0%{opacity:.45;transform:scale(.97)}45%{opacity:.8}100%{opacity:.55;transform:scale(1.04)}}
@@ -1723,8 +1666,6 @@ html:is(.christmas-mode,.easter-mode,.halloween-mode) .follow{
   position:relative!important;
   isolation:auto;
   overflow:visible!important;
-  min-height:0!important;
-  padding:24px!important;
   background:transparent!important;
   background-image:none!important;
   border:1mm solid #f5c518!important;
@@ -1740,14 +1681,7 @@ html:is(.christmas-mode,.easter-mode,.halloween-mode) .follow::after{
 }
 html:is(.christmas-mode,.easter-mode,.halloween-mode) .follow>h3,
 html:is(.christmas-mode,.easter-mode,.halloween-mode) .follow>#soc{
-  position:static!important;
-  inset:auto;
-  display:block!important;
-  width:auto!important;
   max-width:none;
-  margin:0!important;
-  padding:0!important;
-  transform:none;
   background:transparent!important;
   border:0!important;
   box-shadow:none;
@@ -1755,16 +1689,6 @@ html:is(.christmas-mode,.easter-mode,.halloween-mode) .follow>#soc{
 }
 html:is(.christmas-mode,.easter-mode,.halloween-mode) .follow>h3{
   margin-bottom:10px!important;
-  color:#fff!important;
-  white-space:normal;
-  text-shadow:0 2px 4px rgba(0,0,0,.8);
-}
-html:is(.christmas-mode,.easter-mode,.halloween-mode) .follow>#soc{
-  display:flex!important;
-  flex-flow:row wrap;
-  align-items:center!important;
-  justify-content:center;
-  gap:8px;
 }
 html:is(.christmas-mode,.easter-mode,.halloween-mode) .follow>#soc .social-btn{
   position:relative!important;
@@ -1876,16 +1800,14 @@ html[class$="-mode"] .home-panel.home-recent{
 }
 
 /* History: Honours Board tab */
-.honours-board-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,28px);align-items:start}.honours-board{position:relative;min-height:430px;padding:28px 24px 30px;border:10px solid #2a1208;border-radius:8px;color:#f6d36a;background:linear-gradient(90deg,rgba(255,255,255,.035),transparent 16%,rgba(0,0,0,.12) 48%,rgba(255,255,255,.025) 76%,transparent),repeating-linear-gradient(3deg,#3b1b0d 0,#4b2512 12px,#321408 25px,#522914 39px,#351609 55px);box-shadow:inset 0 0 0 2px #6c3a1c,inset 0 0 26px rgba(0,0,0,.75),0 12px 30px rgba(0,0,0,.28)}.honours-board h2{position:relative;margin:0;text-align:center;color:#ffdf75;font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.45rem,2.5vw,2rem);letter-spacing:.055em;text-transform:uppercase;text-shadow:0 1px 0 #fff2ae,0 2px 2px #2b1408}.honours-board-rule{width:72%;height:2px;margin:15px auto 20px;background:linear-gradient(90deg,transparent,#f4c951 15%,#fff0a0 50%,#f4c951 85%,transparent)}.honours-board-head,.honours-board li{display:grid;grid-template-columns:58px 58px minmax(0,1fr);gap:8px;align-items:baseline}.honours-board-head{padding:0 7px 8px;color:#d9b955;font:700 .69rem system-ui;text-transform:uppercase;letter-spacing:.1em;border-bottom:1px solid rgba(246,211,106,.36)}.honours-board ol{margin:0;padding:0;list-style:none}.honours-board li{padding:11px 7px;border-bottom:1px solid rgba(246,211,106,.18);font-family:Georgia,"Times New Roman",serif}.honours-board li span{color:#e7c65d}.honours-board li strong{color:#ffe28a}@media(max-width:980px){.honours-board-grid{grid-template-columns:1fr}.honours-board{min-height:280px}}@media(max-width:760px){.history-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.honours-board-head,.honours-board li{grid-template-columns:52px 52px minmax(0,1fr)}}
+.honours-board{position:relative;min-height:430px;padding:28px 24px 30px;border:10px solid #2a1208;border-radius:8px;color:#f6d36a;background:linear-gradient(90deg,rgba(255,255,255,.035),transparent 16%,rgba(0,0,0,.12) 48%,rgba(255,255,255,.025) 76%,transparent),repeating-linear-gradient(3deg,#3b1b0d 0,#4b2512 12px,#321408 25px,#522914 39px,#351609 55px);box-shadow:inset 0 0 0 2px #6c3a1c,inset 0 0 26px rgba(0,0,0,.75),0 12px 30px rgba(0,0,0,.28)}.honours-board h2{position:relative;margin:0;text-align:center;color:#ffdf75;font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.45rem,2.5vw,2rem);letter-spacing:.055em;text-transform:uppercase;text-shadow:0 1px 0 #fff2ae,0 2px 2px #2b1408}.honours-board-rule{width:72%;height:2px;margin:15px auto 20px;background:linear-gradient(90deg,transparent,#f4c951 15%,#fff0a0 50%,#f4c951 85%,transparent)}.honours-board-head,.honours-board li{display:grid;grid-template-columns:58px 58px minmax(0,1fr);gap:8px;align-items:baseline}.honours-board-head{padding:0 7px 8px;color:#d9b955;font:700 .69rem system-ui;text-transform:uppercase;letter-spacing:.1em;border-bottom:1px solid rgba(246,211,106,.36)}.honours-board ol{margin:0;padding:0;list-style:none}.honours-board li{padding:11px 7px;border-bottom:1px solid rgba(246,211,106,.18);font-family:Georgia,"Times New Roman",serif}.honours-board li span{color:#e7c65d}.honours-board li strong{color:#ffe28a}@media(max-width:980px){.honours-board{min-height:280px}}@media(max-width:760px){.history-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.honours-board-head,.honours-board li{grid-template-columns:52px 52px minmax(0,1fr)}}
 
 
 /* Honours Board: wide two-board navigator and polished dark-oak finish */
-.honours-carousel-bar{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;margin:0 0 15px}.honours-nav{min-height:40px;padding:7px 14px;border:1px solid color-mix(in srgb,var(--navy) 24%,transparent);border-radius:12px;background:var(--card);color:var(--navy);font:inherit;font-weight:800;box-shadow:0 3px 10px rgba(8,42,87,.08)}.honours-nav:hover:not(:disabled),.honours-nav:focus-visible{background:var(--navy);color:var(--yel)}.honours-nav:disabled{opacity:.38;cursor:not-allowed}.honours-position{text-align:center;color:var(--mut);font-weight:800;font-variant-numeric:tabular-nums}.honours-board-window{overflow:hidden;padding:3px 3px 20px}.honours-board-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(22px,3vw,42px)}
+.honours-carousel-bar{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;margin:0 0 15px}.honours-nav{min-height:40px;padding:7px 14px;border:1px solid color-mix(in srgb,var(--navy) 24%,transparent);border-radius:12px;background:var(--card);color:var(--navy);font:inherit;font-weight:800;box-shadow:0 3px 10px rgba(8,42,87,.08)}.honours-nav:hover:not(:disabled),.honours-nav:focus-visible{background:var(--navy);color:var(--yel)}.honours-position{text-align:center;font-weight:800;font-variant-numeric:tabular-nums}.honours-board-window{overflow:hidden;padding:3px 3px 20px}.honours-board-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(22px,3vw,42px)}
 .honours-board-pair .honours-board{position:relative;min-width:0;min-height:535px;padding:34px 32px 38px;border:12px solid #1f0d05;border-radius:8px;background-color:#3b1a0b;background-image:linear-gradient(100deg,rgba(255,255,255,.075),transparent 12%,rgba(0,0,0,.16) 28%,rgba(255,255,255,.035) 42%,rgba(0,0,0,.2) 63%,rgba(255,255,255,.04) 78%,rgba(0,0,0,.16)),repeating-linear-gradient(2deg,transparent 0 9px,rgba(112,56,21,.28) 10px,rgba(24,8,2,.23) 11px,transparent 13px 25px),linear-gradient(105deg,#2a1006,#5a2e13 19%,#331407 37%,#693719 54%,#2a1006 72%,#50260f 88%,#241006);box-shadow:inset 0 0 0 2px #77411e,inset 0 0 0 5px rgba(8,3,1,.55),inset 0 0 38px rgba(0,0,0,.77),0 13px 30px rgba(0,0,0,.27)}.honours-board-pair .honours-board::before{content:"";position:absolute;inset:10px;border:1px solid rgba(240,196,79,.36);box-shadow:inset 0 0 14px rgba(255,214,108,.07);pointer-events:none}.honours-board-pair .honours-board::after{content:"";position:absolute;inset:0;border-radius:5px;background:linear-gradient(118deg,rgba(255,255,255,.11),transparent 16%,transparent 67%,rgba(255,255,255,.035) 78%,transparent);mix-blend-mode:screen;pointer-events:none}.honours-board-pair .honours-board h2{font-size:clamp(1.65rem,2.4vw,2.2rem);color:#ffe58a;text-shadow:0 1px 0 #fff4b2,0 2px 0 #9b701d,0 3px 3px #160803}.honours-board-pair .honours-board-head,.honours-board-pair .honours-board li{grid-template-columns:58px 58px minmax(0,1fr);gap:13px}.honours-board-pair .honours-board li{font-size:1.03rem;padding:12px 8px}.honours-board-pair .honours-board li span,.honours-board-pair .honours-board li strong{text-shadow:0 1px 0 rgba(255,244,170,.38),0 2px 2px #160803}.honours-board-pair .honours-board li strong{color:#f6d879}.honours-empty{position:relative;margin:44px 0 0;text-align:center;color:#debE5d;font:italic 1rem Georgia,"Times New Roman",serif}
-@media(max-width:760px){.honours-carousel-bar{grid-template-columns:1fr auto 1fr}.honours-nav{min-height:44px;padding:8px 10px}.honours-board-pair{grid-template-columns:1fr}.honours-board-pair .honours-board{min-height:420px;padding:28px 20px 30px}.honours-board-pair .honours-board-head,.honours-board-pair .honours-board li{grid-template-columns:52px 46px minmax(0,1fr);gap:8px}}
+@media(max-width:760px){.honours-carousel-bar{grid-template-columns:1fr auto 1fr}.honours-nav{min-height:44px;padding:8px 10px}.honours-board-pair{grid-template-columns:1fr}.honours-board-pair .honours-board{min-height:420px;padding:28px 20px 30px}.honours-board-pair .honours-board-head,.honours-board-pair .honours-board li{gap:8px}}
 /* Batting/Bowling honours use Year, Performance, Name rather than From/To/Name. */
-.honours-board-pair .honours-performance .honours-board-head,.honours-board-pair .honours-performance li{grid-template-columns:56px 105px minmax(0,1fr)}
-@media(max-width:760px){.honours-board-pair .honours-performance .honours-board-head,.honours-board-pair .honours-performance li{grid-template-columns:46px 86px minmax(0,1fr)}}
 
 /* Mobile History simplification: keep selected text with its visual and avoid nested scroll regions. */
 .history-selected-caption{display:none}
@@ -1895,7 +1817,6 @@ html[class$="-mode"] .home-panel.home-recent{
   .history-selected-caption span{font-size:.93rem;line-height:1.4}
   .history-selected-link{margin-top:4px;font-weight:800;color:var(--navy);text-underline-offset:3px}
   .history-image-frame[hidden]{display:none!important}
-  .history-toolbar-controls{grid-template-columns:auto minmax(54px,1fr) auto}
   .history-rebuilt .history-timeline{height:auto!important;min-height:0!important;max-height:none!important;overflow-y:visible!important;scrollbar-gutter:auto;padding:8px}
   .history-rebuilt .history-timeline-shell{overflow:visible}
 }
@@ -1908,7 +1829,6 @@ html[class$="-mode"] .home-panel.home-recent{
 @media(max-width:760px){.honours-board-pair .honours-board-head,.honours-board-pair .honours-board li{grid-template-columns:52px 46px minmax(0,1fr)}}
 
 /* Bowling honours: best of each year, with + to reveal the rest of that year. */
-.honours-board-pair .honours-grouped .honours-board-head,.honours-board-pair .honours-grouped li{grid-template-columns:56px 105px minmax(0,1fr) 34px}
 .honours-board li[hidden]{display:none}
 .honours-board-pair .honours-grouped li.honours-extra{background:rgba(0,0,0,.22);padding-top:8px;padding-bottom:8px;font-size:.95rem}
 .honours-board-pair .honours-grouped li.honours-extra strong{color:#e8cb7a;font-weight:600}
@@ -1922,7 +1842,6 @@ html[class$="-mode"] .home-panel.home-recent{
 .honours-more:hover,.honours-tools button:hover{background:rgba(246,211,106,.22)}
 .honours-more:focus-visible,.honours-tools button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .honours-count{position:relative;margin:0 0 12px;color:#d9b955;font:italic .82rem/1.35 Georgia,"Times New Roman",serif}
-@media(max-width:760px){.honours-board-pair .honours-grouped .honours-board-head,.honours-board-pair .honours-grouped li{grid-template-columns:46px 86px minmax(0,1fr) 40px}.honours-more{width:36px;height:36px}.honours-tools button{min-height:40px}}
 
 /* Club, Team and Events History on mobile: the caption card under the image shows the selected description, so the list is hidden (the arrows step through entries). */
 @media(max-width:760px){
@@ -1943,7 +1862,7 @@ html[class$="-mode"] .home-panel.home-recent{
 .honours-board-pair .honours-performance{container-type:inline-size}
 .honours-board-pair .honours-performance li>strong{white-space:nowrap;font-size:clamp(9px,calc((100cqw - 180px)/12),16px);letter-spacing:-.01em}
 .honours-board-pair .honours-performance li>span:nth-child(2){white-space:nowrap;font-variant-numeric:tabular-nums}
-@media(max-width:760px){.honours-board-pair .honours-performance .honours-board-head,.honours-board-pair .honours-performance li{grid-template-columns:44px 58px minmax(0,1fr);gap:8px}.honours-board-pair .honours-grouped .honours-board-head,.honours-board-pair .honours-grouped li{grid-template-columns:44px 58px minmax(0,1fr) 40px;gap:8px}.honours-board-pair .honours-performance li>strong{font-size:clamp(8.5px,calc((100cqw - 170px)/12),15px)}}
+@media(max-width:760px){.honours-board-pair .honours-performance .honours-board-head,.honours-board-pair .honours-performance li{grid-template-columns:44px 58px minmax(0,1fr);gap:8px}.honours-board-pair .honours-grouped .honours-board-head,.honours-board-pair .honours-grouped li{gap:8px}}
 @media(min-width:761px) and (max-width:1050px){.honours-board-pair .honours-performance{padding-left:20px;padding-right:20px}.honours-board-pair .honours-performance .honours-board-head,.honours-board-pair .honours-performance li{column-gap:6px}}
 
 /* Honours Board counter ("1-2 of 5"): sits on a card so it stays readable on every seasonal background. */

@@ -9,7 +9,7 @@
 const CFG={w3w:'https://what3words.com/crisp.dates.daily',
  form:'https://forms.cloud.microsoft/r/4ELsii0BbM',
  taster:'https://forms.cloud.microsoft/r/KKpWD1TPC1',camp:'https://forms.cloud.microsoft/r/3DTM6zih0w',
- /* Team photos: Home shows the newest season that has photos. Older seasons appear in Team history automatically. */
+ /* Team photos by season, for History > Team history. The newest season is held back until a later season is added; current photos for the Our teams page are set in TEAM_DIRECTORY below. */
  teamPhotos:[
     {image:'media/teams/2021-saturday-2nd-xi.webp',caption:'2021 Saturday 2nd XI win Division 6 and are promoted to Division 5',season:2021},  
     {image:'media/teams/2026-saturday-1st-xi.webp',caption:'Saturday 1st XI 2026',season:2026},  
@@ -18,6 +18,7 @@ const CFG={w3w:'https://what3words.com/crisp.dates.daily',
   {image:'media/teams/2026-sunday-1st-xi.webp',caption:'Sunday 1st XI 2026',season:2026},
   {image:'media/teams/2026-sunday-2nd-xi.webp',caption:'Sunday 2nd XI 2026',season:2026},
   {image:'media/teams/2026-midweek-friendly-xi.webp',caption:'Midweek Friendly XI 2026',season:2026},
+  {image:'media/teams/2026-u13-girls-team.webp',caption:'2026 U13 Girls Team',season:2026},
   {image:'media/teams/2024-u13-girls-kent-champions.webp',caption:'2024 U13 Girls Kent Champions',season:2024},
   {image:'media/teams/2024-ladies-softball-team-lords.webp',caption:"2024 Ladies Softball team go to Lord's",season:2024},
   {image:'media/teams/2023-touring-side-boys-go-dutch.webp',caption:'2023 Touring side - Boys go Dutch',season:2023},
@@ -36,12 +37,12 @@ const CFG={w3w:'https://what3words.com/crisp.dates.daily',
 // ===== CLUB DATA: edit these entries in this file, then republish =====
 const CLUB_DATA={
  ev:[
-  {id:'event-christmas-raffle-results-2026',type:'event',date:'2026-12-13',time:'18:00',title:'2026 Christmas Raffle Results',detail:'',photo:'media/events/christmas-raffle-results-2026.webp'},
-  {id:'event-batting-demonstration-episode-1-2026',type:'event',date:'2026-12-03',time:'',title:'Batting demonstration Episode 1. Missing the straight ball.',detail:'',photo:'media/events/2026-12-03-batting-demonstration-episode-1-missing-the-straight-ball.webp'},
-  {id:'event-winter-training-2026',type:'event',date:'2026-11-14',time:'',title:'Winter training',detail:'',photo:'media/events/winter-training-2026.webp'},
-  {id:'event-1',type:'event',date:'2026-10-03',time:'18:00',title:'2026 Club dinner and awards',detail:'Venue: Penshurst Place',photo:'media/events/club-dinner-awards-2026.webp'},
-  {id:'event-3',type:'event',date:'2027-01-07',time:'19:30',title:'2027 Club AGM',detail:'Venue: The Leicester Arms'},
-  {id:'event-4',type:'event',date:'2027-02-06',time:'18:30',title:'2027 Club quiz',detail:'Venue: Penshurst Village Hall',url:'https://wa.me/447917730761?text=I%20would%20like%20to%20book%20a%20table%20for%20a%20quiz%20team%20on%20the%206th%20Feb.%20Our%20team%20has%206%20members%20and%20our%20Team%20name%20is%3A',action:'Book a quiz table on WhatsApp',photo:'media/events/quiz-night.webp'}
+  {date:'2026-12-13',time:'18:00',title:'2026 Christmas Raffle Results',detail:'',photo:'media/events/christmas-raffle-results-2026.webp'},
+  {date:'2026-12-03',time:'',title:'Batting demonstration Episode 1. Missing the straight ball.',detail:'',photo:'media/events/2026-12-03-batting-demonstration-episode-1-missing-the-straight-ball.webp'},
+  {date:'2026-11-14',time:'',title:'Winter training',detail:'',photo:'media/events/winter-training-2026.webp'},
+  {date:'2026-10-03',time:'18:00',title:'2026 Club dinner and awards',detail:'Venue: Penshurst Place',photo:'media/events/club-dinner-awards-2026.webp'},
+  {date:'2027-01-07',time:'19:30',title:'2027 Club AGM',detail:'Venue: The Leicester Arms'},
+  {date:'2027-02-06',time:'18:30',title:'2027 Club quiz',detail:'Venue: Penshurst Village Hall',url:'https://wa.me/447917730761?text=I%20would%20like%20to%20book%20a%20table%20for%20a%20quiz%20team%20on%20the%206th%20Feb.%20Our%20team%20has%206%20members%20and%20our%20Team%20name%20is%3A',action:'Book a quiz table on WhatsApp',photo:'media/events/quiz-night.webp'}
  ],
 history:[
   ['1719','An illustration records Penshurst cricketers practising their bowling in 1719.','media/history/1719.webp'],
@@ -83,7 +84,7 @@ history:[
   ['2024 | Division 4 West winners','Penshurst Park CC Sunday 1st XI won Division 4 West of the Kent Village Cricket League in 2024.','media/history/2024-kent-village-league-div4-west-winners.webp'],
   ['2024 | Under 13 Girls Club: The Eighty winners','Penshurst Park CC Under 13 Girls won The Eighty (Under 13 Girls Club) in 2024.',['media/teams/2024-u13-girls-kent-champions.webp','media/history/2024-u13-girls-club-the-eighty-winners.webp']],
   ['2025',"Great Estates from Above: a film crew visits the estate on President's Match Day.",'media/history/2025-great-estates-from-above.webp','https://www.channel4.com/programmes/great-estates-from-above/on-demand/77687-003','Watch on Channel 4'],
-  ['2026',"The Women’s 1st XI won the Kent Women’s Championship title.",'media/history/2026-ladies-1st-xi.webp'],
+  ['2026',"The Women’s 1st XI won the Kent Women’s Championship title.",'media/teams/2026-ladies-1st-xi.webp'],
   ['2026 | Division Three West winners','Penshurst Park CC Sunday 1st XI won Division Three West of the Kent Village Cricket League in 2026.','media/history/2026-kent-village-league-div3-west-winners.webp']
  ],
 links:[
@@ -404,8 +405,11 @@ const PHOTO_NAMES=[
  {image:'media/teams/2024-u13-girls-kent-champions.webp',
   names:['Rayana MacDonald-Gay','Kaitlyn','Imogen','Tilly','Grace','Flo','Alice','Milly','Erin'],
   pins:[[14.1,21.6],[24.6,25.9],[38.4,27],[47.7,26.9],[55,26.5],[65,27],[73.6,28.3],[81.1,28],[88.2,27.5]]},
+ {image:'media/teams/2026-u13-girls-team.webp',
+  names:['Emily','Martha','Peggy','Tess','Phoebe','Flobo','Evelyn'],
+  pins:[[31.7,47.3],[38.1,46.8],[52.6,47.8],[56.9,49.9],[61.3,49.4],[58.8,72.8],[63.7,72.6]]},
  {image:'media/teams/2026-ladies-1st-xi.webp',
-  names:['Saskia','Alice','Bibi','Erin','Charlie','Mekah','Imogen','Flomo','Georgia','Thea','Kaitlyn','Felicity'],
+  names:['Saskia','Alice','Bibi','Erin','Charlie','Mekah','Imogen','Flobo','Georgia','Thea','Kaitlyn','Felicity'],
   pins:[[10.9,47.1],[18.7,47.6],[26.5,45.9],[35.3,46.9],[42.9,46.6],[48.4,48.5],[54.3,45.6],[59.1,47.6],[67.2,47.2],[74,46],[82.6,44.4],[90.2,47.2]]},
  {image:'media/history/1876-penshurst-park-team.webp',
   names:['F. Arnold (President)'],
@@ -477,7 +481,7 @@ const TEAM_DIRECTORY=[
   {name:'U13 Boys A',league:'To be confirmed'},
   {name:'U13 Boys B',league:'To be confirmed'},
   {name:'U13 Boys C',league:'To be confirmed'},
-  {name:'U13 Girls A',league:'To be confirmed',photo:'media/teams/2024-u13-girls-kent-champions.webp'},
+  {name:'U13 Girls A',league:'To be confirmed',photo:'media/teams/2026-u13-girls-team.webp'},
   {name:'U11 Boys A',league:'To be confirmed'},
   {name:'U11 Girls A',league:'To be confirmed'},
   {name:'U9 Boys A',league:'To be confirmed'},

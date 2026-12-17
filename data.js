@@ -191,10 +191,10 @@ const BOWLING_RAW=`1850: 7-0 J. Duke
 2018: 7-11 Colin Croucher; 5-5 Martin Semmens; 5-25 Cosmo Warner; 5-28 Nicholas Scott; 5-48 Jake Cheesman
 2019: 6-9 Adnan Qureshi; 6-23 Jake Cheesman; 6-26 John Boyden; 5-25 Muhammed Farooqui; 5-33 Luke McAvoy; 5-49 James Beeny
 2020: 6-21 Nicholas Scott; 6-26 Jake Cheesman
-2021: 5-3 Christopher Rawlins; 5-5 Jake Cheesman; 5-18 Andrew Tanner; 5-26 Harry Scott; 5-31 John Elliott; 5-53 Martin Semmens
+2021: 5-3 Kit Rawlins; 5-5 Jake Cheesman; 5-18 Andrew Tanner; 5-26 Harry Scott; 5-31 John Elliott; 5-53 Martin Semmens
 2022: 5-11 Jake Cheesman; 5-1 Charlie Bayley (Junior)
-2024: 6-17 Nicholas Scott; 6-19 Jake Cheesman; 5-6 Isaac Pottle (Junior); 5-10 Ashutosh Gupta; 5-17 Suraj de Silva; 5-21 Neil Hudson; 5-42 Christopher Rawlins
-2025: 7-18 Jake Cheesman; 5-21 Michael Houghton; 5-29 Sam Martin (Junior); 5-61 Christopher Rawlins
+2024: 6-17 Nicholas Scott; 6-19 Jake Cheesman; 5-6 Isaac Pottle (Junior); 5-10 Ashutosh Gupta; 5-17 Suraj de Silva; 5-21 Neil Hudson; 5-42 Kit Rawlins
+2025: 7-18 Jake Cheesman; 5-21 Michael Houghton; 5-29 Sam Martin (Junior); 5-61 Kit Rawlins
 2026: 8-17 Jake Cheesman; 5-18 Freddie Mulder; 5-21 Zach Gillespie; 5-22 Tom Fordyce; 5-29 Martin Semmens; 5-33 Ashutosh Gupta; 5-36 Colin Croucher`;
 // Batting honours: one line per year, "score Name" separated by ";" (* after the score means not out).
 const BATTING_RAW=`1873: 43 Hon. C. Hardinge
@@ -263,7 +263,7 @@ const BATTING_RAW=`1873: 43 Hon. C. Hardinge
 2022: 187* Adam Ranson; 177 James Beeny; 139* Theo Rimmer; 113 Martin Semmens; 107* Ashraf Chaudhry; 100* Jake Cheesman
 2023: 184* Adam Ranson; 148 James Beeny; 101* Neil Hudson; 101* Theo Rimmer
 2024: 182* Adam Ranson; 164 James Beeny; 126* Ashraf Chaudhry; 101* Neil Hudson; 100* Ashutosh Gupta
-2025: 184* Adam Ranson; 132* Theo Rimmer; 131 Joe Bradley; 102* Kyle Heins; 100* Christopher Rawlins; 100* Martin Semmens; 100 Neil Hudson
+2025: 184* Adam Ranson; 132* Theo Rimmer; 131 Joe Bradley; 102* Kyle Heins; 100* Kit Rawlins; 100* Martin Semmens; 100 Neil Hudson
 2026: 196* Duncan Irens; 175* Adam Ranson; 170 Neil Hudson; 153* Jake Cheesman; 125* Graham Nicholls; 110 Ashutosh Gupta; 101 Jules Bass-Gaulbert; 101 Tom Fordyce; 100* Ashraf Chaudhry; 100 Theo Rimmer`;
 
 // Batting average honours: one line per year, "Year: Name".
@@ -359,10 +359,10 @@ const AVERAGE_RAW=`1935: D.R.A. Hoblyn
 // Each image must match an image used by Club history, Team history or an Our teams card.
 const PHOTO_NAMES=[
  {image:'media/teams/2026-saturday-1st-xi.webp',
-  names:['Alexander Irens','Duncan Irens','Martin Semmens','Harry McGahn','Christopher Rawlins','Fred Griffiths','Kyle Heins','Charlie Bayley','Alex Banks','Jake Cheesman','Adam Ranson','Theo Rimmer'],
+  names:['Alexander Irens','Duncan Irens','Martin Semmens','Harry McGahn','Kit Rawlins','Fred Griffiths','Kyle Heins','Charlie Bayley','Alex Banks','Jake Cheesman','Adam Ranson','Theo Rimmer'],
   pins:[[20.3,31.7],[29,32.9],[38.7,30.9],[45.5,34],[54.6,34.5],[63.3,32.4],[71.6,31.4],[79.9,39.1],[23.4,48.9],[38.7,46.4],[49.2,47.4],[61.1,47.4]]},
  {image:'media/teams/2026-sunday-1st-xi.webp',
-  names:['Fred Griffiths','Neil Hudson','Kyle Heins','Charlie Scott','Alex Hanwell','Adam Ranson','James Huddy','Harry Scott','Jake Cheesman','Theo Rimmer','Christopher Rawlins'],
+  names:['Fred Griffiths','Neil Hudson','Kyle Heins','Charlie Scott','Alex Hanwell','Adam Ranson','James Huddy','Harry Scott','Jake Cheesman','Theo Rimmer','Kit Rawlins'],
   pins:[[23.6,37.6],[30.6,38.4],[38.5,35.8],[48,37.3],[55.3,37.3],[62.7,38.1],[72.4,36.3],[81.3,37.6],[35.2,52.8],[47,51.8],[59.8,51.8]]},
  {image:'media/teams/2026-sunday-2nd-xi.webp',
   names:['Adam Ranson','Charlie Scott','Jake Cheesman','Alex Hanwell','Theo Rimmer','James Huddy','Graham Nicholls','Charlie Bayley','Isaac Pottle','Ashutosh Gupta','Dhruven Patel'],

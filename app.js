@@ -344,7 +344,10 @@ function openNamedDialog(p,title){
   const w=Math.max(160,Math.min(d.clientWidth,room/ar));
   fig.style.width=w+'px';fig.style.marginInline='auto';
  };
- const refit=()=>{fit();requestAnimationFrame(fit)};
+ // The names can wrap onto more lines as the photo narrows, so fit again when their height settles (capped so it can't loop).
+ let passes=0;
+ const refit=()=>{passes=0;fit();requestAnimationFrame(fit)};
+ if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>{if(passes++<6)fit()}).observe(fig.querySelector('.np-foot'));
  pic.addEventListener('load',refit);if(pic.complete)refit();
  window.addEventListener('resize',refit);d.addEventListener('close',()=>window.removeEventListener('resize',refit));
 }

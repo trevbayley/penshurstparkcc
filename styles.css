@@ -1250,7 +1250,6 @@ footer {
 .team-directory-copy dt{color:var(--mut);font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
 .team-directory-copy dd{margin:2px 0 0;font-weight:700;overflow-wrap:break-word}
 .team-directory-copy .team-whatsapp{align-self:flex-start;margin-top:auto}
-.team-contact-pending{display:inline-block;align-self:flex-start;margin-top:auto;padding:8px 10px;border:1px dashed var(--mut);border-radius:9px;color:var(--mut);font-size:.84rem;font-weight:700}
 .teams-play-cricket{margin-top:20px}.teams-play-cricket h2{margin-top:0}
 @media(max-width:980px){.teams-grid{grid-template-columns:1fr}}
 @media(max-width:600px){.teams-group>summary{padding:13px 14px}.teams-count{display:none}.teams-grid{padding:0 10px 12px}.team-directory-card{grid-template-columns:1fr}.team-photo-placeholder{min-height:0;aspect-ratio:16/10}.team-directory-copy{padding:14px}}

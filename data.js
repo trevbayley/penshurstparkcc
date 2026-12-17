@@ -388,6 +388,21 @@ const PHOTO_NAMES=[
  {image:'media/history/2024-presidents-day.webp',
   names:['Joe Mylod', 'Zane Khaleeque', 'Trev Bayley', 'James Huddy', 'Kyle Heins', 'Theo Calvocoressi', 'Ben Thomas', 'Theo Rimmer', 'Jake Cheesman', 'Hon. Philip Sidney', 'Martin Semmens', 'David Smith', 'Kit Rawlins', 'Adam Ranson', 'Peter Lyddon', 'Joachim Bradley'],
   pins:[[11.7,36.4],[18.8,36],[23.8,49.4],[23.9,36.4],[29.5,35.9],[31.9,38.7],[33.1,47.8],[36.1,36.7],[40.3,36.1],[41.2,46.6],[45.9,35.7],[50.5,46.1],[53.8,37],[59.4,35.8],[67.1,37.6],[76.2,35.6]]},
+ {image:'media/teams/2023-ladies-softball-three-time-winners.webp',
+  names:['Alice Lawrence',"Liz O'Shea","Jess O'Shea"],
+  pins:[[25.7,31.1],[35.5,32],[76.1,31.8]]},
+ {image:'media/teams/2024-ladies-softball-team-lords.webp',
+  names:["Liz O'Shea","Jess O'Shea",'Peter Lyddon'],
+  pins:[[18.4,24.2],[78.3,22.3],[45.6,39.5]]},
+ {image:'media/teams/2026-midweek-friendly-xi.webp',
+  names:['Rory Calvocoressi','Mekah Owens','Peter Lyddon','Harry Scott','Charlie Scott','Neil Hudson','Charlie Bayley','David Smith','Jake Cheesman','Simon Leegood','James Huddy'],
+  pins:[[8.9,37.9],[14.3,43.2],[20.3,40.2],[27.8,37.5],[33.3,38.2],[39.7,39.5],[31.5,49.4],[38.6,47.9],[47.3,48.5],[55.5,47.9],[87,36.3]]},
+ {image:'media/teams/2026-ladies-softball-team.webp',
+  names:['Georgie Stober','Charlotte Imison'],
+  pins:[[13.3,35.7],[42.1,36.2]]},
+ {image:'media/history/1876-penshurst-park-team.webp',
+  names:['F. Arnold (President)'],
+  pins:[[58.2,44.2]]},
  {image:'media/history/1901-penshurst-park-1st-xi-team-photo-1.webp',
   names:['H. C. Pinckney','L. Martin (Umpire)','H. Willoughby','A. Duke','J. M. Farrington','H. V. Fletcher (Hon. Sec.)','J. Pocock','E. Baker (Capt.)','F. Arnold (President)','H. G. Taylor (Sub.-Capt.)','H. Duke','G. Moon','G. H. Drummond'],
   marks:[[32.6,89.9],[42.5,90],[53.1,90],[59.7,89.9],[67.4,89.8],[28.6,91.8],[72.9,91.4],[36.7,93.4],[46.7,93.3],[56.9,93.3],[67.4,93.5],[28.5,95.3],[65.1,95.1]],
@@ -405,9 +420,9 @@ const PHOTO_NAMES=[
   marks:[[40,82.1],[48,82],[53.4,82],[58.7,81.8],[42.8,83.5],[55,83.9],[40.7,86],[49.4,87.5],[56.5,87.7],[39.6,90.2],[45.8,90.4],[51,90.2]],
   faces:[[29.4,38.5],[37.6,40],[46.2,40],[50.5,38.4],[53.6,39.4],[55.8,41.5],[69,39],[28.9,51.1],[36.3,48.1],[42.5,45.9],[51.8,45.3],[61.3,46.3]]},
  {image:'media/history/1984-penshurst-linton-park.webp',
-  names:['Jim Hall (Linton Park)','J. Dupree (Umpire)','Tim Theobald (Linton Park)','Ian Hammond (Linton Park)','A. Marshall (Linton Park)','A. Nichols (Linton Park)','A Johns (Scorer)','Ian Brattle (Linton Park)','Bob Lines (Linton Park)','Trevor Back (Linton Park)','Paul Bowles (Linton Park)','Mike Elworthy (Linton Park)','Jon Harris (Captain, Linton Park)','Mark Jenner (Penshurst Park)','V. Prior (Penshurst Park)','Alan Robertson (Penshurst Park)','M. Mimms (Penshurst Park)','John Boyden (Penshurst Park)','John Lambert (Captain, Penshurst Park)','Francis Manville (Penshurst Park)','M. Fowler (Penshurst Park)','Jim Littlechild (Penshurst Park)','Nick Irens (Penshurst Park)','Paul Grayland (Penshurst Park)'],
-  marks:[[5.2,88.9],[8.9,91.5],[14.6,89.2],[18.8,91.6],[24.2,89.4],[27.2,91.6],[31.3,89.4],[40,89.2],[41.9,91.6],[45.4,89.3],[34.7,92.3],[51.7,88.9],[48.3,92.8],[59.6,89.3],[66.2,89.8],[73.8,90.2],[82.2,90.6],[89.7,91],[56.1,93.6],[63.4,93.6],[69.9,93.2],[77.6,93.8],[86.2,93.6],[93.6,93.8]],
-  faces:[[6.3,38.7],[10.5,39.8],[14.7,39.8],[19.3,38.5],[23.5,39.9],[26.7,39.4],[29.9,39.9],[33.2,39.8],[37.5,39],[40.8,39.1],[43.6,39],[47.2,40.4],[49.5,39.9],[59.6,39.2],[68.3,39.2],[74.9,38.2],[82.4,37.9],[90,38.6],[55.4,39.5],[62.4,40.1],[72.2,39.4],[79.1,40],[86.6,38.6],[92.7,40.9]]}
+  names:['Jim Hall (Linton Park)','J. Dupree (Umpire)','Tim Theobald (Linton Park)','Ian Hammond (Linton Park)','A. Marshall (Linton Park)','A. Nichols (Linton Park)','A Johns (Scorer)','Paul Bowles (Linton Park)','Ian Brattle (Linton Park)','Bob Lines (Linton Park)','Trevor Back (Linton Park)','Jon Harris (Captain, Linton Park)','Mike Elworthy (Linton Park)','John Lambert (Captain, Penshurst Park)','Mark Jenner (Penshurst Park)','Francis Manville (Penshurst Park)','V. Prior (Penshurst Park)','Alan Robertson (Penshurst Park)','M. Mimms (Penshurst Park)','John Boyden (Penshurst Park)','M. Fowler (Penshurst Park)','Jim Littlechild (Penshurst Park)','Nick Irens (Penshurst Park)','Paul Grayland (Penshurst Park)'],
+  marks:[[5.2,88.9],[8.9,91.5],[14.6,89.2],[18.8,91.6],[24.2,89.4],[27.2,91.6],[31.3,89.4],[34.7,92.3],[40,89.2],[41.9,91.6],[45.4,89.3],[48.3,92.8],[51.7,88.9],[56.1,93.6],[59.6,89.3],[63.4,93.6],[66.2,89.8],[73.8,90.2],[82.2,90.6],[89.7,91],[69.9,93.2],[77.6,93.8],[86.2,93.6],[93.6,93.8]],
+  faces:[[6.3,38.7],[10.5,39.8],[14.7,39.8],[19.3,38.5],[23.5,39.9],[26.7,39.4],[29.9,39.9],[43.6,39],[33.2,39.8],[37.5,39],[40.8,39.1],[49.5,39.9],[47.2,40.4],[55.4,39.5],[59.6,39.2],[62.4,40.1],[68.3,39.2],[74.9,38.2],[82.4,37.9],[90,38.6],[72.2,39.4],[79.1,40],[86.6,38.6],[92.7,40.9]]}
 ];
 const HONOURS_ROLES=[
  {title:'President',entries:[

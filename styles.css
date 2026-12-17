@@ -1229,7 +1229,6 @@ footer {
 @media(max-width:900px){.members-side-stack{position:static;width:100%}}
 
 /* Our teams directory */
-.teams-intro{max-width:76ch;margin:0 0 20px}
 .teams-directory{display:grid;gap:16px}
 .teams-group{border:1px solid var(--line);border-radius:18px;background:var(--card);box-shadow:var(--shadow);overflow:hidden}
 .teams-group>summary{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:56px;padding:14px 18px;color:var(--navy);font-weight:800;font-size:1.08rem;cursor:pointer;list-style:none}
@@ -1958,7 +1957,6 @@ nav .nav-search:hover{background:var(--yel);color:var(--navy);border-color:var(-
 
 /* UX review fixes */
 /* Our teams intro sat as dark text straight on the green background: give it a card so it can be read in every season. */
-.teams-intro{display:inline-block;padding:10px 16px;background:var(--card,#fff);color:var(--navy);border:1px solid var(--line);border-radius:12px;box-shadow:0 7px 20px rgba(8,42,87,.08)}
 /* A disabled Previous or Next button on the Honours Board kept the page background showing through; keep it solid, just greyed. */
 .honours-nav:disabled{opacity:1;background:var(--card);color:color-mix(in srgb,var(--navy) 45%,var(--card));border-color:color-mix(in srgb,var(--navy) 14%,transparent);cursor:not-allowed}
 /* Very wide sponsor logos (N. S. J. Joinery) ran to the edge of a phone screen. */

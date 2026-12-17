@@ -2099,8 +2099,10 @@ nav .nav-search:hover{background:var(--yel);color:var(--navy);border-color:var(-
   .honours-board-pair .honours-board-head span{font-size:12px}
 }
 
-/* Find a name: filter drop-down at the top of the window. */
-.name-search-dialog .ns-filter{display:flex;align-items:center;gap:10px;margin:0}
-.name-search-dialog .ns-filter label{font-weight:700;font-size:.92rem}
-.name-search-dialog .ns-filter select{flex:1;min-width:0;min-height:44px;padding:8px 12px;border:2px solid var(--line,#c9d1dc);border-radius:12px;font:inherit;font-size:1rem;background:#fff;color:#1c2430}
+/* Find a name: the name box and the filter drop-down share one row to save height. */
+.name-search-dialog .ns-bar{display:flex;gap:8px;align-items:stretch}
+.name-search-dialog .ns-bar input[type=search]{flex:1 1 0;width:auto;min-width:0}
+.name-search-dialog .ns-filter{flex:0 0 auto;width:clamp(160px,44%,190px);margin:0;display:flex}
+.name-search-dialog .ns-filter select{width:100%;min-width:0;min-height:48px;padding:8px 4px 8px 10px;border:2px solid var(--line,#c9d1dc);border-radius:12px;font:inherit;font-size:.95rem;background:#fff;color:#1c2430;text-overflow:ellipsis}
 .name-search-dialog .ns-filter select:focus-visible{outline:3px solid var(--yel);outline-offset:1px}
+@media (max-width:359px){.name-search-dialog .ns-bar{flex-wrap:wrap}.name-search-dialog .ns-bar input[type=search]{flex:1 1 100%}.name-search-dialog .ns-filter{flex:1 1 100%;width:100%}}

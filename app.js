@@ -335,6 +335,18 @@ function openNamedDialog(p,title){
  d.addEventListener('click',e=>{if(e.target===d)d.close()});
  d.querySelector('.np-close').addEventListener('click',()=>d.close());
  d.showModal();
+ // Size the photo so the picture and the list of names under it both fit on screen without scrolling.
+ const fig=d.querySelector('.np'),pic=fig.querySelector('img');
+ const fit=()=>{
+  const ar=pic.naturalHeight/pic.naturalWidth;if(!ar||!d.isConnected)return;
+  const foot=fig.querySelector('.np-foot'),bar=d.querySelector('.np-dialog-bar').offsetHeight;
+  const room=window.innerHeight*0.94-bar-(foot.offsetHeight||110)-4;
+  const w=Math.max(160,Math.min(d.clientWidth,room/ar));
+  fig.style.width=w+'px';fig.style.marginInline='auto';
+ };
+ const refit=()=>{fit();requestAnimationFrame(fit)};
+ pic.addEventListener('load',refit);if(pic.complete)refit();
+ window.addEventListener('resize',refit);d.addEventListener('close',()=>window.removeEventListener('resize',refit));
 }
 // On the History pages, a named photograph replaces the plain picture. Returns true when it did.
 function setNamedPhoto(frame,src,alt){

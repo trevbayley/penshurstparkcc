@@ -627,7 +627,7 @@ if(CFG.sponsors.length){$('#sponsorList').innerHTML=CFG.sponsors.map(x=>`<li><a 
  let index=null;
  function buildIndex(){
   const out=[];
-  const add=(cat,label,sub,name,text,jump)=>out.push({cat,label,sub,name,text:norm(text||name),jump,f:cat===0?(/^bowling/i.test(label)?'bowling':/^batting/i.test(label)?'batting':'other'):cat===1?'club':cat===2?'team':'other'});
+  const add=(cat,label,sub,name,text,jump)=>out.push({cat,label,sub,name,text:norm(text||name),jump,f:cat===0?(/^bowling/i.test(label)?'bowling':/^batting/i.test(label)?'batting':'officials'):cat===1?'club':(cat===2||cat===4)?'teams':'other'});
   HONOURS_BOARD.forEach(board=>board.entries.forEach(e=>{
    if(board.kind==='performance'){add(0,board.title,`${e.year}${e.achievement&&!board.noValue?` \u2013 ${e.achievement}`:''}`,e.name,e.name,{page:'history',tab:'honours',board:board.title,key:e.year,name:e.name})}
    else{add(0,board.title,`${e.from}\u2013${e.to}${e.title?`, ${e.title}`:''}`,e.name,`${e.name} ${e.title||''}`,{page:'history',tab:'honours',board:board.title,key:e.from,name:e.name})}
@@ -648,7 +648,7 @@ if(CFG.sponsors.length){$('#sponsorList').innerHTML=CFG.sponsors.map(x=>`<li><a 
   return out;
  }
  const groupNames=['Honours boards','Club history','Team history','Events','Teams and coaches'];
- const FILTERS=[['all','All'],['batting','Batting'],['bowling','Bowling'],['club','Club history'],['team','Team history'],['other','Other']];
+ const FILTERS=[['all','All'],['batting','Batting'],['bowling','Bowling'],['club','Club history'],['teams','Teams'],['officials','Officials'],['other','Other']];
  let filter='all',filterSel=null;
  let dialog=null,input,status,list,results=[];
  function mark(text,tokens){

@@ -627,7 +627,7 @@ if(CFG.sponsors.length){$('#sponsorList').innerHTML=CFG.sponsors.map(x=>`<li><a 
  let index=null;
  function buildIndex(){
   const out=[];
-  const add=(cat,label,sub,name,text,jump)=>out.push({cat,label,sub,name,text:norm(text||name),jump,f:cat===0?(/^bowling/i.test(label)?'bowling':/^batting/i.test(label)?'batting':'other'):cat===1?'club':cat===2?'team':'other'});
+  const add=(cat,label,sub,name,text,jump)=>out.push({cat,label,sub,name,text:norm(text||name),jump,f:cat===0?(/^bowling/i.test(label)?'bowling':/^batting/i.test(label)?'batting':'officials'):cat===1?'club':(cat===2||cat===4)?'teams':'other'});
   HONOURS_BOARD.forEach(board=>board.entries.forEach(e=>{
    if(board.kind==='performance'){add(0,board.title,`${e.year}${e.achievement&&!board.noValue?` \u2013 ${e.achievement}`:''}`,e.name,e.name,{page:'history',tab:'honours',board:board.title,key:e.year,name:e.name})}
    else{add(0,board.title,`${e.from}\u2013${e.to}${e.title?`, ${e.title}`:''}`,e.name,`${e.name} ${e.title||''}`,{page:'history',tab:'honours',board:board.title,key:e.from,name:e.name})}
@@ -648,7 +648,7 @@ if(CFG.sponsors.length){$('#sponsorList').innerHTML=CFG.sponsors.map(x=>`<li><a 
   return out;
  }
  const groupNames=['Honours boards','Club history','Team history','Events','Teams and coaches'];
- const FILTERS=[['all','All'],['batting','Batting'],['bowling','Bowling'],['club','Club history'],['team','Team history'],['other','Other']];
+ const FILTERS=[['all','All'],['batting','Batting'],['bowling','Bowling'],['club','Club history'],['teams','Teams'],['officials','Officials'],['other','Other']];
  let filter='all',filterSel=null;
  let dialog=null,input,status,list,results=[];
  function mark(text,tokens){
@@ -675,9 +675,10 @@ if(CFG.sponsors.length){$('#sponsorList').innerHTML=CFG.sponsors.map(x=>`<li><a 
  }
  function build(){
   dialog=document.createElement('dialog');dialog.className='name-search-dialog';dialog.setAttribute('aria-labelledby','nsTitle');
-  dialog.innerHTML='<form method="dialog" class="ns-head"><h2 id="nsTitle">Find a name</h2><button class="ns-close" aria-label="Close search">\u00d7</button></form><div class="ns-filter"><label for="nsFilter">Show</label><select id="nsFilter">'+FILTERS.map(f=>`<option value="${f[0]}">${f[1]}</option>`).join('')+'</select></div><label for="nsInput" class="sr-only">Name to find</label><input id="nsInput" type="search" autocomplete="off" spellcheck="false" placeholder="Type a name, for example Duke"><p class="ns-status" aria-live="polite"></p><ol class="ns-results"></ol>';
+  dialog.innerHTML='<form method="dialog" class="ns-head"><h2 id="nsTitle">Find a name</h2><button class="ns-close" aria-label="Close search">\u00d7</button></form><label for="nsInput" class="sr-only">Name to find</label><div class="ns-bar"><input id="nsInput" type="search" autocomplete="off" spellcheck="false" placeholder="Type a name, for example Duke"><div class="ns-filter"><label for="nsFilter" class="sr-only">Show</label><select id="nsFilter">'+FILTERS.map(f=>`<option value="${f[0]}">${f[1]}</option>`).join('')+'</select></div></div><p class="ns-status" aria-live="polite"></p><ol class="ns-results"></ol>';
   document.body.appendChild(dialog);
   input=dialog.querySelector('#nsInput');status=dialog.querySelector('.ns-status');list=dialog.querySelector('.ns-results');
+  const narrow=window.matchMedia('(max-width:480px)'),setPh=()=>{input.placeholder=narrow.matches?'Name, e.g. Duke':'Type a name, for example Duke'};setPh();narrow.addEventListener('change',setPh);
   filterSel=dialog.querySelector('#nsFilter');filterSel.value=filter;
   filterSel.addEventListener('change',()=>{filter=filterSel.value;render();input.focus()});
   input.addEventListener('input',render);

@@ -356,6 +356,7 @@ const AVERAGE_RAW=`1935: D.R.A. Hoblyn
 // The names are listed in the order they appear in the photograph (back row then front row), and are also shown under the photo.
 // pins are [x,y] positions of each face as a percentage of the photo's width and height (made in the photo names review tool).
 // Photos that already have names printed or written on them have no pins: they keep the names for search only and show no extra footer.
+// Juniors are listed by first name only (with parental consent): never add a junior's surname.
 // Each image must match an image used by Club history, Team history or an Our teams card.
 const PHOTO_NAMES=[
  {image:'media/teams/2026-saturday-1st-xi.webp',
@@ -395,11 +396,17 @@ const PHOTO_NAMES=[
   names:["Liz O'Shea",'Sian Brink','Katherine Wells','Tilly Wells','Lisa Silander',"Jess O'Shea",'Nicola Collyer','Peter Lyddon','Caroline Sharp'],
   pins:[[18.4,24.2],[31.6,22],[42.2,20.8],[53.4,20.9],[63.5,21.9],[78.3,22.3],[25.7,29.9],[45.6,39.5],[69.3,32.4]]},
  {image:'media/teams/2026-midweek-friendly-xi.webp',
-  names:['Rory Calvocoressi','Mekah Owens','Peter Lyddon','Harry Scott','Charlie Scott','Neil Hudson','Charlie Bayley','David Smith','Jake Cheesman','Simon Leegood','James Huddy'],
+  names:['Rory Calvocoressi','Mekah','Peter Lyddon','Harry Scott','Charlie Scott','Neil Hudson','Charlie Bayley','David Smith','Jake Cheesman','Simon Leegood','James Huddy'],
   pins:[[8.9,37.9],[14.3,43.2],[20.3,40.2],[27.8,37.5],[33.3,38.2],[39.7,39.5],[31.5,49.4],[38.6,47.9],[47.3,48.5],[55.5,47.9],[87,36.3]]},
  {image:'media/teams/2026-ladies-softball-team.webp',
-  names:['Georgie Stober','Charlotte Imison','Lucy Harper-Field','Teena Field','Helen Peerless','Katherine Wells','Sophie Curra','Tilly Wells','Deborah Butcher'],
-  pins:[[13.3,35.7],[42.1,36.2],[22.7,35.5],[28.4,35.4],[36.3,35.2],[48.9,35],[56.6,35.7],[65,35.6],[71.8,35.2]]},
+  names:['Georgie Stober','Charlotte Imison','Lucy Harper-Field','Teena Field','Helen Peerless','Katherine Wells','Sophie Curra','Tilly Wells','Deborah Butcher','Emily','Boris'],
+  pins:[[13.3,35.7],[42.1,36.2],[22.7,35.5],[28.4,35.4],[36.3,35.2],[48.9,35],[56.6,35.7],[65,35.6],[71.8,35.2],[77.7,39.2],[78.2,46]]},
+ {image:'media/teams/2024-u13-girls-kent-champions.webp',
+  names:['Rayana MacDonald-Gay','Kaitlyn','Imogen','Tilly','Grace','Flo','Alice','Milly','Erin'],
+  pins:[[14.1,21.6],[24.6,25.9],[38.4,27],[47.7,26.9],[55,26.5],[65,27],[73.6,28.3],[81.1,28],[88.2,27.5]]},
+ {image:'media/teams/2026-ladies-1st-xi.webp',
+  names:['Saskia','Alice','Bibi','Erin','Charlie','Mekah','Imogen','Flomo','Georgia','Thea','Kaitlyn','Felicity'],
+  pins:[[10.9,47.1],[18.7,47.6],[26.5,45.9],[35.3,46.9],[42.9,46.6],[48.4,48.5],[54.3,45.6],[59.1,47.6],[67.2,47.2],[74,46],[82.6,44.4],[90.2,47.2]]},
  {image:'media/history/1876-penshurst-park-team.webp',
   names:['F. Arnold (President)'],
   pins:[[58.2,44.2]]},

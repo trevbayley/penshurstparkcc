@@ -143,7 +143,7 @@ const BOWLING_RAW=`1850: 7-0 J. Duke
 1928: 8-17 J. Pocock; 6-26 S. Stacey; 6-32 F. Coulstock; 5-36 W. Towner
 1929: 8-24 S. Stacey; 6-17 C. Chapman; 6-21 C. Dawes; 6-30 L. Goater; 5-12 A. Edwards; 5-14 W. Towner; 5-18 T. Simmons
 1933: 10-21 W. Towner; 7-28 Eddie Meade; 7-52 K. Little; 6-38 F. Coulstock; 6-40 L. Goater; 5-15 H. Wright; 5-38 S. Stacey
-1934: 7-16 K. Little; 7-36 W. Ashley; 7-39 E. Meade; 6-15 F. Coulstock; 6-16 D. Goodwin; 6-28 Orpea; 6-35 E. Orpin; 6-36 S. Stacey; 6-42 W. Towner; 5-29 E. Wood
+1934: 7-16 K. Little; 7-36 W. Ashley; 7-39 Eddie Meade; 6-15 F. Coulstock; 6-16 D. Goodwin; 6-28 Orpea; 6-35 E. Orpin; 6-36 S. Stacey; 6-42 W. Towner; 5-29 E. Wood
 1935: 8-19 E. Wood; 8-32 K. Harman; 6-18 F. Coulstock; 6-28 L. Goater; 6-29 C. Theobald; 6-59 D. Goodwin; 5-22 W. Towner; 5-66 C. Hake
 1936: 6-11 Eddie Meade; 6-15 S. Stacey; 6-16 F. Coulstock; 5-3 L. Goater; 5-22 H. Pawson; 5-26 C. Hake; 5-53 P. Goates
 1937: 8-10 D. Goodwin; 8-22 Eddie Meade; 7-26 F. Coulstock; 6-25 Bush
@@ -387,16 +387,16 @@ const FIELDING_RAW=`2026: Adam Ranson 20 1; Imogen Mace 12 1
 1967: K. Mills 9 0
 1965: J. Lambert 11 0; K. Mills 11 0
 1964: H. Hunter 10 0; Ken Watters 10 0
-1956: E. Meade 3 0
-1953: E. Meade 3 0
-1952: D. Goodwin 13 0; D. Lambert 11 0; E. Meade 11 0
-1950: E. Meade 10 0
+1956: Eddie Meade 3 0
+1953: Eddie Meade 3 0
+1952: D. Goodwin 13 0; D. Lambert 11 0; Eddie Meade 11 0
+1950: Eddie Meade 10 0
 1948: F. Coulstock 3 0; D. Tippitt 3 0
 1947: F. Coulstock 14 0; D. Goodwin 10 0
 1939: Viscount Hardinge 3 0; D.R. Hoblyn 3 0
-1938: A.G. Pawson 12 0; E. Meade 11 0
+1938: A.G. Pawson 12 0; Eddie Meade 11 0
 1937: F. Coulstock 12 0; W.G. Goodwin 12 0
-1936: E. Meade 9 1
+1936: Eddie Meade 9 1
 1935: W.G. Goodwin 10 0
 1934: H.H. Corley 18 0; W.G. Goodwin 18 0; D. Goodwin 14 0
 1933: W.G. Goodwin 22 0; Will Faircloth 15 0; D. Goodwin 10 0

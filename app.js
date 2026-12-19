@@ -480,8 +480,7 @@ function historyPage(){
   const filterBox=honoursPanel.querySelector('#honoursFilter'),clearBtn=honoursPanel.querySelector('.honours-search-clear'),result=honoursPanel.querySelector('.honours-search-result');
   const visibleCount=()=>window.matchMedia('(max-width:760px)').matches?1:Math.min(2,HONOURS_BOARD.length);
   function show(index){const list=boardsShown(),count=Math.min(visibleCount(),Math.max(1,list.length)),max=Math.max(0,list.length-count);first=Math.max(0,Math.min(max,index));pair.innerHTML=list.slice(first,first+count).map(boardMarkup).join('');prev.disabled=first===0;next.disabled=first===max;position.value=list.length?(count===1?`${first+1} of ${list.length}`:`${first+1}-${Math.min(first+count,list.length)} of ${list.length}`):'0 of 0';position.textContent=position.value}
-  function describe(){if(!query){result.textContent='';return}const found=boardsShown(),missing=HONOURS_BOARD.filter(b=>!found.includes(b)).map(b=>b.title);
-   result.textContent=found.length?`\u201c${queryText}\u201d is on ${found.length===1?'1 board':`${found.length} boards`}: ${found.map(b=>b.title).join(', ')}.${missing.length?` No entries on: ${missing.join(', ')}.`:''}`:`No honours board entries for \u201c${queryText}\u201d.`}
+  function describe(){result.textContent=query&&!boardsShown().length?`No honours board entries for \u201c${queryText}\u201d.`:''}
   function setQuery(text){queryText=String(text||'').trim();query=norm(queryText);clearBtn.hidden=!queryText;describe();show(0)}
   let typing;filterBox.addEventListener('input',()=>{clearTimeout(typing);typing=setTimeout(()=>setQuery(filterBox.value),150)});
   filterBox.addEventListener('keydown',e=>{if(e.key==='Escape'&&filterBox.value){e.preventDefault();filterBox.value='';setQuery('')}});

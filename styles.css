@@ -2050,3 +2050,13 @@ nav .nav-search:hover{background:var(--yel);color:var(--navy);border-color:var(-
 .honours-fielding .honours-board-head>button{width:100%}
 .honours-board-pair .honours-fielding .honours-more{width:28px;height:28px;font-size:1rem}
 @media(max-width:760px){.honours-board-pair .honours-fielding .honours-board-head,.honours-board-pair .honours-fielding li{grid-template-columns:36px minmax(0,1fr) 24px 24px 30px 36px;gap:5px}.honours-board-pair .honours-fielding .honours-more{width:36px;height:36px;min-width:0;min-height:0}.honours-fielding .honours-sort{letter-spacing:.03em}.honours-board-pair .honours-fielding li{font-size:.95rem}}
+
+/* Honours name filter: label and box on one line to save height. */
+.honours-search{padding:10px 14px;margin-bottom:12px}
+.honours-search-row{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}
+.honours-search label{margin:0;white-space:nowrap}
+.honours-search-field{flex:1 1 220px}
+.honours-search input{min-height:40px;padding-top:7px;padding-bottom:7px}
+.honours-search-result{margin-top:6px}
+@media(max-width:760px){.honours-search label{font-size:.9rem}}
+@media(max-width:520px){.honours-search-more{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.honours-search-field{flex-basis:150px}}

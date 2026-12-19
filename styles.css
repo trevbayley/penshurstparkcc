@@ -2022,3 +2022,17 @@ nav .nav-search:hover{background:var(--yel);color:var(--navy);border-color:var(-
 .name-search-dialog .ns-filter select{width:100%;min-width:0;min-height:48px;padding:8px 4px 8px 10px;border:2px solid var(--line,#c9d1dc);border-radius:12px;font:inherit;font-size:.95rem;background:#fff;color:#1c2430;text-overflow:ellipsis}
 .name-search-dialog .ns-filter select:focus-visible{outline:3px solid var(--yel);outline-offset:1px}
 @media (max-width:359px){.name-search-dialog .ns-bar{flex-wrap:wrap}.name-search-dialog .ns-bar input[type=search]{flex:1 1 100%}.name-search-dialog .ns-filter{flex:1 1 100%;width:100%}}
+
+/* Honours Board name filter: one box filters every board at once. */
+.honours-search{margin:0 0 16px;padding:14px 16px;border:1px solid color-mix(in srgb,var(--navy) 20%,transparent);border-radius:14px;background:var(--card);box-shadow:0 3px 10px rgba(8,42,87,.08)}
+.honours-search label{display:block;margin:0 0 7px;font-weight:800;color:var(--navy)}
+.honours-search-field{position:relative;max-width:460px}
+.honours-search input{width:100%;min-height:44px;padding:9px 44px 9px 13px;border:1px solid color-mix(in srgb,var(--navy) 35%,transparent);border-radius:10px;background:#fff;color:#14213d;font:inherit;font-size:16px;box-sizing:border-box}
+.honours-search input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+.honours-search input:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.honours-search-clear{position:absolute;top:50%;right:6px;transform:translateY(-50%);width:34px;height:34px;border:0;border-radius:50%;background:transparent;color:#14213d;font-size:1rem;cursor:pointer}
+.honours-search-clear:hover,.honours-search-clear:focus-visible{background:rgba(8,42,87,.1)}
+.honours-search-clear[hidden]{display:none}
+.honours-search-result{margin:8px 0 0;font-size:.92rem;line-height:1.4}
+.honours-search-result:empty{display:none}
+@media(prefers-color-scheme:dark){.honours-search label{color:var(--yel)}}

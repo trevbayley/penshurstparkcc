@@ -268,7 +268,7 @@ const BATTING_RAW=`1873: 43 Hon. C. Hardinge
 2023: 184* Adam Ranson; 148 James Beeny; 101* Neil Hudson; 101* Theo Rimmer
 2024: 182* Adam Ranson; 164 James Beeny; 126* Ashraf Chaudhry; 101* Neil Hudson; 100* Ashutosh Gupta
 2025: 184* Adam Ranson; 132* Theo Rimmer; 131 Joe Bradley; 102* Kyle Heins; 100* Kit Rawlins; 100* Martin Semmens; 100 Neil Hudson
-2026: 196* Duncan Irens; 175* Adam Ranson; 170 Neil Hudson; 153* Jake Cheesman; 125* Graham Nicholls; 110 Ashutosh Gupta; 101 Jules Bass-Gaulbert; 101 Tom Fordyce; 100* Ashraf Chaudhry; 100 Theo Rimmer`;
+2026: 196* Duncan Irens; 175* Adam Ranson; 170 Neil Hudson; 153* Jake Cheesman; 125* Graham Nicholls; 110 Ashutosh Gupta; 101 Jules Bass-Gualbert; 101 Tom Fordyce; 100* Ashraf Chaudhry; 100 Theo Rimmer`;
 
 // Batting average honours: one line per year, "Year: Name".
 const AVERAGE_RAW=`1935: D.R.A. Hoblyn

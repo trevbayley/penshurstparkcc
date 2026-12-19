@@ -355,6 +355,86 @@ const AVERAGE_RAW=`1935: D.R.A. Hoblyn
 2025: A.W. Ranson; E.S. Matthews (Junior)
 2026: A.W. Ranson`;
 
+// Fielding honours: one line per year, "Name catches run-outs" separated by ";". Total is worked out on the site.
+// Fielders only: wicket-keeping catches go on the keepers' board. Add (Junior) after a junior's name.
+const FIELDING_RAW=`2026: Adam Ranson 20 1; Imogen Mace 12 1
+2025: Adam Ranson 27 3; Theo Rimmer 11 0
+2024: Adam Ranson 29 0; Charlie Scott 15 0; Theo Rimmer 11 0
+2023: Adam Ranson 16 2; Jake Cheesman 12 2; James Beeny 12 0; Kit Rawlins 10 1
+2022: Adam Ranson 23 2; Andre Tanner 11 2
+2021: Adam Ranson 19 2; Jake Cheesman 17 1; James Beeny 11 1
+2020: James Beeny 15 1; Jake Cheesman 15 0; Steven Alexander 9 1; Tom Fordyce 8 2
+2019: Jake Cheesman 14 5; Steven Alexander 16 0; Graham Nicholls 12 0; Nicholas Scott 12 0; James Beeny 7 4
+2018: Simon Williams 15 0; Jake Cheesman 11 0; Muhammed Farooqui 10 0
+2017: Jake Cheesman 7 5; Nicholas Scott 12 0; Steven Alexander 9 2; Ben Browning 10 1; Graham Nicholls 10 0
+2016: Jake Cheesman 18 1; Ben Browning 11 1; David Smith 10 0
+2015: Cameron Sturrock 17 1; Iqbal Sidhu 10 0
+2014: Ben Browning 14 2
+2013: Michael Koster 12 1
+2012: Kashka Crampton 12 0
+2011: Richie Rudden 9 1; Nicholas Scott 8 2
+2010: Michael Koster 14 1; John Boyden 10 1; Graham Nicholls 10 0; Matthew Te Water Naude 9 1
+2009: Michael Koster 22 1; Craig Dargie 17 1; John Boyden 10 0
+2008: Bas Simpson 10 0
+2007: Mike Smith 8 0
+2003: Richard Watters 3 0
+1999: Cliff Mitchell 3 0
+1993: John Hicks 2 1
+1985: John Littlechild 17 0
+1983: J. Jenner 10 0
+1981: Alan Robertson 9 0
+1977: David Beater 3 0
+1967: K. Mills 9 0
+1965: J. Lambert 11 0; K. Mills 11 0
+1964: H. Hunter 10 0; Ken Watters 10 0
+1956: E. Meade 3 0
+1953: E. Meade 3 0
+1952: D. Goodwin 13 0; D. Lambert 11 0; E. Meade 11 0
+1950: E. Meade 10 0
+1948: F. Coulstock 3 0; D. Tippitt 3 0
+1947: F. Coulstock 14 0; D. Goodwin 10 0
+1939: Viscount Hardinge 3 0; D.R. Hoblyn 3 0
+1938: A.G. Pawson 12 0; E. Meade 11 0
+1937: F. Coulstock 12 0; W.G. Goodwin 12 0
+1936: E. Meade 9 1
+1935: W.G. Goodwin 10 0
+1934: H.H. Corley 18 0; W.G. Goodwin 18 0; D. Goodwin 14 0
+1933: W.G. Goodwin 22 0; Will Faircloth 15 0; D. Goodwin 10 0
+1929: W.G. Goodwin 15 0
+1928: C. Harris 8 0
+1926: W.G. Goodwin 8 0
+1925: W.G. Goodwin 15 0
+1924: W.G. Goodwin 12 0
+1922: Hon. A. Hardinge 4 0; A. Minturn 4 0
+1921: W.G. Goodwin 4 0
+1912: J.M. Farrington 6 0; R. Yeoman 6 0
+1907: R. Yeoman 7 0
+1906: A. Izzard 9 0
+1905: J.M. Farrington 8 0
+1904: S. Burchett 5 0
+1902: G. Ashmore 6 0
+1901: J.M. Farrington 15 0; E. Baker 12 0
+1900: A. Izzard 10 0
+1899: E. Baker 7 0
+1898: R. Baggellay 7 0
+1897: E. Baker 7 0
+1896: G. Edwards 6 0; A. Page 6 0; J. Tate 6 0; H. Taylor 6 0
+1895: E. Baker 8 0; A.A. Farrington 8 0
+1894: E. Baker 8 0; J.M. Farrington 8 0
+1893: A. Hayward 7 0
+1892: E. Baker 7 0
+1887: A. Skyes 7 0
+1885: W. Duke 4 0; T. Duke 4 0
+1884: H. Foster 3 2; H. Taylor 5 0
+1883: A. Constable 4 0; J. Sturgess 4 0
+1882: G. Faircloth 3 0
+1881: C. Draper 3 0
+1876: Hon. A. Hardinge 4 0
+1875: E.H. Hills 10 0
+1874: Hon. H. Hardinge 4 0; H. Taylor 4 0; Wickham 4 0; H. Foster 4 0
+1873: E. Ovenden 3 1
+1855: A. Bartholomew 5 0`;
+
 // Honours board: presidents, chairs and captains. Batting and bowling honours are built in app.js from the lists above.
 // Names printed or handwritten on old team photographs, so they can be found with "Find a name".
 // The names are listed in the order they appear in the photograph (back row then front row), and are also shown under the photo.

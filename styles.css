@@ -2036,3 +2036,17 @@ nav .nav-search:hover{background:var(--yel);color:var(--navy);border-color:var(-
 .honours-search-result{margin:8px 0 0;font-size:.92rem;line-height:1.4}
 .honours-search-result:empty{display:none}
 @media(prefers-color-scheme:dark){.honours-search label{color:var(--yel)}}
+
+/* Fielding honours: Year, Name, Catches, Run outs, Total, with sortable headings. */
+.honours-board-pair .honours-fielding .honours-board-head,.honours-board-pair .honours-fielding li{grid-template-columns:44px minmax(0,1fr) 34px 34px 38px 30px;gap:8px}
+.honours-fielding .honours-board-head{padding-bottom:6px}
+.honours-sort{display:inline-flex;align-items:center;gap:2px;min-height:30px;padding:0;border:0;background:none;color:#d9b955;font:700 .69rem system-ui;text-transform:uppercase;letter-spacing:.08em;text-align:left;cursor:pointer;white-space:nowrap}
+.honours-sort:hover{color:#fff0a0}.honours-sort:focus-visible{outline:2px solid #ffe58a;outline-offset:2px}
+.honours-sort.is-sorted{color:#ffe58a}.honours-sort span{font-size:.62rem}
+.honours-fielding li>span:nth-child(n+3){text-align:right;font-variant-numeric:tabular-nums}
+.honours-fielding .honours-board-head>button:nth-child(n+3){justify-content:flex-end}
+.honours-fielding li>span.honours-total{color:#ffe28a;font-weight:700}
+.honours-board-pair .honours-fielding li>strong{font-size:clamp(12px,calc((100cqw - 190px)/9),16px)}
+.honours-fielding .honours-board-head>button{width:100%}
+.honours-board-pair .honours-fielding .honours-more{width:28px;height:28px;font-size:1rem}
+@media(max-width:760px){.honours-board-pair .honours-fielding .honours-board-head,.honours-board-pair .honours-fielding li{grid-template-columns:36px minmax(0,1fr) 24px 24px 30px 36px;gap:5px}.honours-board-pair .honours-fielding .honours-more{width:36px;height:36px;min-width:0;min-height:0}.honours-fielding .honours-sort{letter-spacing:.03em}.honours-board-pair .honours-fielding li{font-size:.95rem}}

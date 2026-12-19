@@ -435,6 +435,48 @@ const FIELDING_RAW=`2026: Adam Ranson 20 1; Imogen Mace 12 1
 1873: E. Ovenden 3 1
 1855: A. Bartholomew 5 0`;
 
+// Wicket-keeping honours: one line per year, "Name catches stumpings" separated by ";". Total is worked out on the site.
+const KEEPING_RAW=`2026: Alex Banks 8 5
+2025: Alex Banks 14 7; Jules Bass-Gualbert 13 2
+2024: Alex Banks 13 7; Graham Nicholls 9 4
+2023: Alex Banks 14 11
+2022: Alex Banks 19 9; Keith Stone 10 4
+2021: Alex Banks 9 12; Keith Stone 12 9
+2020: Keith Stone 16 5; Alex Banks 6 6
+2019: Keith Stone 7 6
+2018: Sean Alexander 14 3; Alex Banks 5 11
+2017: Alex Banks 9 9
+2016: Eltheo Vandermeulan 8 6
+2015: Peter Lyddon 7 3
+2014: Richard Banks 13 10; Alex Banks 13 10
+2013: Richard Banks 9 4; Joe Drown 12 0
+2012: Graham Nicholls 6 10; Richard Banks 7 8
+2011: Richard Banks 12 3; Joe Drown 12 2; Graham Nicholls 2 8
+2010: Richard Banks 21 8; Joe Drown 11 0
+2009: Richard Banks 19 8; Michael Koster 16 6
+2008: Richard Banks 6 5
+2005: Richard Banks 5 0
+1989: Richard Watters 3 0
+1988: Jim Littlechild 4 0
+1983: Dave Dixon 5 1
+1981: Richard Watters 1 2
+1967: D. Goodwin 7 0; Richard Watters 5 2
+1965: Dave Dixon 3 9
+1964: D. Goodwin 5 4
+1959: D. Goodwin 1 3
+1952: D. Goodwin 9 5
+1950: A.G. Pawson 4 15
+1947: A.G. Pawson 0 8
+1938: A.S. Pawson 0 11
+1937: A.G. Pawson 4 1
+1936: A.S. Pawson 0 7
+1935: A.G. Pawson 1 7
+1934: H.H. Corley 0 7
+1933: Will Faircloth 0 5
+1925: C. Harris 0 3
+1898: H. Taylor 11 4
+1897: H. Taylor 1 2`;
+
 // Honours board: presidents, chairs and captains. Batting and bowling honours are built in app.js from the lists above.
 // Names printed or handwritten on old team photographs, so they can be found with "Find a name".
 // The names are listed in the order they appear in the photograph (back row then front row), and are also shown under the photo.

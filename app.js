@@ -41,13 +41,15 @@ const iso=d=>{const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),d
 const BOWLING_ENTRIES=BOWLING_RAW.split('\n').flatMap(line=>{const i=line.indexOf(':'),year=line.slice(0,i).trim();return line.slice(i+1).split(';').map(part=>/^\s*(\d+)-(\d+)\s+(.+?)\s*$/.exec(part)).filter(Boolean).map(m=>({year,achievement:`${m[1]}/${+m[2]?m[2]:'?'}`,name:m[3]}))});
 const BATTING_ENTRIES=BATTING_RAW.split('\n').flatMap(line=>{const i=line.indexOf(':'),year=line.slice(0,i).trim();return line.slice(i+1).split(';').map(part=>/^\s*(\d+\*?)\s+(.+?)\s*$/.exec(part)).filter(Boolean).map(m=>({year,achievement:m[1],name:m[2]}))});
 const AVERAGE_ENTRIES=AVERAGE_RAW.split('\n').flatMap(line=>{const i=line.indexOf(':'),year=line.slice(0,i).trim();return line.slice(i+1).split(';').map(part=>/^\s*(?:(\d+(?:\.\d+)?)\s+)?(\S.*?)\s*$/.exec(part)).filter(Boolean).map(m=>({year,achievement:m[1]||'',name:m[2]}))});
-const FIELDING_ENTRIES=FIELDING_RAW.split('\n').flatMap(line=>{const i=line.indexOf(':'),year=line.slice(0,i).trim();return line.slice(i+1).split(';').map(part=>/^\s*(\S.*?)\s+(\d+)\s+(\d+)\s*$/.exec(part)).filter(Boolean).map(m=>({year,name:m[1],ct:+m[2],ro:+m[3],total:+m[2]+ +m[3]}))});
+const statEntries=raw=>raw.split('\n').flatMap(line=>{const i=line.indexOf(':'),year=line.slice(0,i).trim();return line.slice(i+1).split(';').map(part=>/^\s*(\S.*?)\s+(\d+)\s+(\d+)\s*$/.exec(part)).filter(Boolean).map(m=>({year,name:m[1],ct:+m[2],x:+m[3],total:+m[2]+ +m[3]}))});
+const FIELDING_ENTRIES=statEntries(FIELDING_RAW),KEEPING_ENTRIES=statEntries(KEEPING_RAW);
 const HONOURS_BOARD=[
 ...HONOURS_ROLES,
  {title:'Bowling Honours',kind:'performance',grouped:true,metric:'wickets',entries:BOWLING_ENTRIES},
  {title:'Batting - Top Scores',kind:'performance',grouped:true,metric:'score',entries:BATTING_ENTRIES},
  {title:'Batting - Average',kind:'performance',grouped:true,metric:'score',noValue:true,note:'Top batting average of each year.',entries:AVERAGE_ENTRIES},
- {title:'Fielding Honours',kind:'fielding',entries:FIELDING_ENTRIES}
+ {title:'Fielding Honours',kind:'fielding',second:['Run outs','RO','ro'],who:'fielder',entries:FIELDING_ENTRIES},
+ {title:'Wicket-Keeping Honours',kind:'fielding',second:['Stumpings','St','st'],who:'wicket-keeper',entries:KEEPING_ENTRIES}
 ];
 const S=CLUB_DATA;
 const $=s=>document.querySelector(s);
@@ -452,10 +454,10 @@ function historyPage(){
    return `<article class="honours-board honours-performance honours-grouped${board.noValue?' honours-no-value':''}"><h2>${esc(board.title)}</h2><div class="honours-board-rule" aria-hidden="true"></div><div class="honours-tools">${board.noValue||query?'':`<button type="button" data-board="${bd}" data-act="all">Expand all</button><button type="button" data-board="${bd}" data-act="none">Collapse all</button>`}<button type="button" data-board="${bd}" data-act="sort" aria-pressed="${st.newest}">Newest first</button></div><p class="honours-count">${query?esc(`${hits.length} ${hits.length===1?'entry':'entries'} for \u201c${queryText}\u201d.`):esc(board.note||'Best of each year shown. Press + for the rest.')}</p><div class="honours-board-head" aria-hidden="true"><span>Year</span>${board.noValue?'':`<span>${esc(board.valueLabel||(batting?'Score':'Figures'))}</span>`}<span>Name</span><span></span></div><div class="honours-scroll" tabindex="0" role="region" aria-label="${esc(board.title)} by year"><ol>${rows}</ol></div></article>`};
   const fieldOrder=(a,b)=>b.total-a.total||(isJunior(a)!==isJunior(b)?(isJunior(a)?1:-1):0)||b.ct-a.ct;
   const surname=e=>e.name.replace(/\(junior\)/i,'').trim().split(/\s+/).pop();
-  const FIELD_COLS=[['year','Year'],['name','Name'],['ct','Catches','Ct'],['ro','Run outs','RO'],['total','Total','Tot']];
+  const fieldCols=board=>[['year','Year'],['name','Name'],['ct','Catches','Ct'],['x',board.second[0],board.second[1]],['total','Total','Tot']];
   const fieldingMarkup=board=>{
    const st=stateOf(board.title),bd=esc(board.title),hits=board.entries.filter(matches),sortKey=st.sortKey||'year',dir=st.dir||(sortKey==='name'?'asc':'desc');
-   const cells=(e,showYear)=>`<span>${showYear?esc(e.year):`<span class="sr-only">${esc(e.year)}</span>`}</span><strong>${esc(e.name)}</strong><span>${e.ct}</span><span>${e.ro}</span><span class="honours-total">${e.total}</span>`;
+   const cells=(e,showYear)=>`<span>${showYear?esc(e.year):`<span class="sr-only">${esc(e.year)}</span>`}</span><strong>${esc(e.name)}</strong><span>${e.ct}</span><span>${e.x}</span><span class="honours-total">${e.total}</span>`;
    let rows;
    if(sortKey==='year'){
     const map=new Map();hits.forEach(e=>{if(!map.has(e.year))map.set(e.year,[]);map.get(e.year).push(e)});
@@ -467,8 +469,8 @@ function historyPage(){
     const sign=dir==='asc'?1:-1,list=hits.slice().sort(sortKey==='name'?(a,b)=>sign*(surname(a).localeCompare(surname(b))||a.name.localeCompare(b.name))||parseInt(b.year,10)-parseInt(a.year,10):(a,b)=>sign*(a[sortKey]-b[sortKey])||fieldOrder(a,b)||parseInt(b.year,10)-parseInt(a.year,10));
     rows=list.map(e=>`<li>${cells(e,true)}<span></span></li>`).join('');
    }
-   const head=FIELD_COLS.map(([key,label,short])=>{const on=key===sortKey,sort=on?(dir==='asc'?'ascending':'descending'):'none';return `<button type="button" class="honours-sort${on?' is-sorted':''}" data-board="${bd}" data-sort="${key}" aria-sort="${sort}" aria-label="Sort by ${label}${on?`, now ${sort}`:''}">${esc(short||label)}${on?`<span aria-hidden="true">${dir==='asc'?'\u25b2':'\u25bc'}</span>`:''}</button>`}).join('');
-   const note=query?`${hits.length} ${hits.length===1?'entry':'entries'} for \u201c${queryText}\u201d.`:sortKey==='year'?'Best fielder of each season shown. Press + for the rest. Press a heading to sort.':'All seasons ranked. Press Year to return to seasons.';
+   const head=fieldCols(board).map(([key,label,short])=>{const on=key===sortKey,sort=on?(dir==='asc'?'ascending':'descending'):'none';return `<button type="button" class="honours-sort${on?' is-sorted':''}" data-board="${bd}" data-sort="${key}" aria-sort="${sort}" aria-label="Sort by ${label}${on?`, now ${sort}`:''}">${esc(short||label)}${on?`<span aria-hidden="true">${dir==='asc'?'\u25b2':'\u25bc'}</span>`:''}</button>`}).join('');
+   const note=query?`${hits.length} ${hits.length===1?'entry':'entries'} for \u201c${queryText}\u201d.`:sortKey==='year'?`Best ${board.who} of each season shown. Press + for the rest. Press a heading to sort.`:'All seasons ranked. Press Year to return to seasons.';
    const tools=sortKey==='year'&&!query?`<div class="honours-tools"><button type="button" data-board="${bd}" data-act="all">Expand all</button><button type="button" data-board="${bd}" data-act="none">Collapse all</button></div>`:'';
    return `<article class="honours-board honours-performance honours-grouped honours-fielding"><h2>${esc(board.title)}</h2><div class="honours-board-rule" aria-hidden="true"></div>${tools}<p class="honours-count">${esc(note)}</p><div class="honours-board-head">${head}<span></span></div><div class="honours-scroll" tabindex="0" role="region" aria-label="${esc(board.title)}"><ol>${rows}</ol></div></article>`};
   const boardMarkup=board=>{if(board.kind==='fielding')return fieldingMarkup(board);if(board.grouped)return groupedMarkup(board);const performance=board.kind==='performance';return `<article class="honours-board${performance?' honours-performance':''}"><h2>${esc(board.title)}</h2><div class="honours-board-rule" aria-hidden="true"></div><div class="honours-board-head" aria-hidden="true">${performance?'<span>Year</span><span>Figures</span><span>Name</span>':'<span>From</span><span>To</span><span>Name</span>'}</div>${board.entries.length?`<ol>${board.entries.filter(matches).map(entry=>performance?`<li><span>${esc(entry.year)}</span><span>${esc(entry.achievement)}</span><strong>${esc(entry.name)}</strong></li>`:`<li><span>${esc(entry.from)}</span><span>${esc(entry.to)}</span><strong><span class="honours-name">${esc(entry.name)}</span>${entry.title?`<small class="honours-title">${esc(entry.title)}</small>`:''}</strong></li>`).join('')}</ol>`:`<p class="honours-empty">Entries to be added</p>`}</article>`};
@@ -488,7 +490,7 @@ function historyPage(){
   pair.addEventListener('click',e=>{const b=e.target.closest('button[data-year],button[data-act],button[data-sort]');if(!b)return;
    const board=HONOURS_BOARD.find(item=>item.title===b.dataset.board);if(!board)return;const st=stateOf(board.title);
    if(b.dataset.year){const y=b.dataset.year,open=!st.open.has(y);if(open)st.open.add(y);else st.open.delete(y);b.setAttribute('aria-expanded',String(open));b.setAttribute('aria-label',moreLabel(y,open));b.firstElementChild.textContent=open?'\u2212':'+';b.closest('.honours-board').querySelectorAll('li.honours-extra').forEach(li=>{if(li.dataset.year===y)li.hidden=!open});return}
-   if(b.dataset.sort){const k=b.dataset.sort,cur=st.sortKey||'year';if(k===cur)st.dir=(st.dir||(k==='name'?'asc':'desc'))==='asc'?'desc':'asc';else{st.sortKey=k;st.dir=k==='name'?'asc':'desc'}show(first);const again=pair.querySelector(`button[data-sort="${k}"]`);if(again)again.focus();return}
+   if(b.dataset.sort){const k=b.dataset.sort,cur=st.sortKey||'year';if(k===cur)st.dir=(st.dir||(k==='name'?'asc':'desc'))==='asc'?'desc':'asc';else{st.sortKey=k;st.dir=k==='name'?'asc':'desc'}show(first);const again=[...pair.querySelectorAll('button[data-sort]')].find(x=>x.dataset.sort===k&&x.dataset.board===board.title);if(again)again.focus();return}
    const act=b.dataset.act,tops=[...pair.querySelectorAll('.honours-scroll')].map(box=>box.scrollTop);
    if(act==='all')board.entries.forEach(en=>st.open.add(en.year));else if(act==='none')st.open.clear();else st.newest=!st.newest;
    show(first);if(act!=='sort')pair.querySelectorAll('.honours-scroll').forEach((box,i)=>{box.scrollTop=tops[i]||0});
@@ -685,9 +687,9 @@ if(CFG.sponsors.length){$('#sponsorList').innerHTML=CFG.sponsors.map(x=>`<li><a 
  let index=null;
  function buildIndex(){
   const out=[];
-  const add=(cat,label,sub,name,text,jump)=>out.push({cat,label,sub,name,text:norm(text||name),jump,f:cat===0?(/^bowling/i.test(label)?'bowling':/^batting/i.test(label)?'batting':/^fielding/i.test(label)?'fielding':'officials'):cat===1?'club':(cat===2||cat===4)?'teams':'other'});
+  const add=(cat,label,sub,name,text,jump)=>out.push({cat,label,sub,name,text:norm(text||name),jump,f:cat===0?(/^bowling/i.test(label)?'bowling':/^batting/i.test(label)?'batting':/^(fielding|wicket)/i.test(label)?'fielding':'officials'):cat===1?'club':(cat===2||cat===4)?'teams':'other'});
   HONOURS_BOARD.forEach(board=>board.entries.forEach(e=>{
-   if(board.kind==='fielding'){add(0,board.title,`${e.year} \u2013 ${e.ct} ct, ${e.ro} ro (total ${e.total})`,e.name,e.name,{page:'history',tab:'honours',board:board.title,key:e.year,name:e.name})}
+   if(board.kind==='fielding'){add(0,board.title,`${e.year} \u2013 ${e.ct} ct, ${e.x} ${board.second[2]} (total ${e.total})`,e.name,e.name,{page:'history',tab:'honours',board:board.title,key:e.year,name:e.name})}
    else if(board.kind==='performance'){add(0,board.title,`${e.year}${e.achievement&&!board.noValue?` \u2013 ${e.achievement}`:''}`,e.name,e.name,{page:'history',tab:'honours',board:board.title,key:e.year,name:e.name})}
    else{add(0,board.title,`${e.from}\u2013${e.to}${e.title?`, ${e.title}`:''}`,e.name,`${e.name} ${e.title||''}`,{page:'history',tab:'honours',board:board.title,key:e.from,name:e.name})}
   }));
@@ -707,7 +709,7 @@ if(CFG.sponsors.length){$('#sponsorList').innerHTML=CFG.sponsors.map(x=>`<li><a 
   return out;
  }
  const groupNames=['Honours boards','Club history','Team history','Events','Teams and coaches'];
- const FILTERS=[['all','All'],['batting','Batting'],['bowling','Bowling'],['fielding','Fielding'],['club','Club history'],['teams','Teams'],['officials','Officials'],['other','Other']];
+ const FILTERS=[['all','All'],['batting','Batting'],['bowling','Bowling'],['fielding','Fielding & keeping'],['club','Club history'],['teams','Teams'],['officials','Officials'],['other','Other']];
  let filter='all',filterSel=null;
  let dialog=null,input,status,list,results=[];
  function mark(text,tokens){

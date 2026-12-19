@@ -2049,6 +2049,11 @@ nav .nav-search:hover{background:var(--yel);color:var(--navy);border-color:var(-
 .honours-board-pair .honours-fielding li>strong{font-size:clamp(12px,calc((100cqw - 190px)/9),16px)}
 .honours-fielding .honours-board-head>button{width:100%}
 .honours-board-pair .honours-fielding .honours-more{width:28px;height:28px;font-size:1rem}
+.honours-board-pair .honours-ranked .honours-board-head,.honours-board-pair .honours-ranked li{grid-template-columns:30px 44px minmax(0,1fr) 34px 34px 38px;gap:8px}
+.honours-ranked .honours-board-head>button:nth-child(3){justify-content:flex-start}
+.honours-ranked .honours-board-head>button:nth-child(n+4){justify-content:flex-end}
+.honours-ranked li>span.honours-rank{text-align:left;color:#d9b955;font-weight:700;font-variant-numeric:tabular-nums}
+.honours-rank-head{align-self:center;color:#d9b955;font:700 .69rem system-ui;letter-spacing:.08em}
 @media(max-width:760px){.honours-board-pair .honours-fielding .honours-board-head,.honours-board-pair .honours-fielding li{grid-template-columns:36px minmax(0,1fr) 24px 24px 30px 36px;gap:5px}.honours-board-pair .honours-fielding .honours-more{width:36px;height:36px;min-width:0;min-height:0}.honours-fielding .honours-sort{letter-spacing:.03em}.honours-board-pair .honours-fielding li{font-size:.95rem}}
 
 /* Honours name filter: label and box on one line to save height. */
@@ -2060,3 +2065,4 @@ nav .nav-search:hover{background:var(--yel);color:var(--navy);border-color:var(-
 .honours-search-result{margin-top:6px}
 @media(max-width:760px){.honours-search label{font-size:.9rem}}
 @media(max-width:520px){.honours-search-more{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.honours-search-field{flex-basis:150px}}
+@media(max-width:760px){.honours-board-pair .honours-ranked .honours-board-head,.honours-board-pair .honours-ranked li{grid-template-columns:24px 34px minmax(0,1fr) 22px 24px 40px;gap:4px}.honours-ranked .honours-sort{letter-spacing:0}}

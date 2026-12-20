@@ -2135,3 +2135,7 @@ nav .nav-search:hover{background:var(--yel);color:var(--navy);border-color:var(-
 @media(min-width:1021px) and (max-width:1199px){.honours-sort .hs-long{display:none}.honours-sort .hs-short{display:inline}.honours-board-pair .honours-totals .honours-board-head,.honours-board-pair .honours-totals li{grid-template-columns:38px minmax(0,1fr) 44px 34px 34px 38px}}
 @media(max-width:760px){.honours-sort .hs-long{display:none}.honours-sort .hs-short{display:inline}.honours-board-pair .honours-totals .honours-board-head,.honours-board-pair .honours-totals li{grid-template-columns:34px minmax(0,1fr) 34px 30px 24px 40px}}
 @media(max-width:380px){.honours-board-pair .honours-totals .honours-board-head,.honours-board-pair .honours-totals li{grid-template-columns:30px minmax(0,1fr) 28px 24px 38px}}
+/* Keep column headings over their columns when the list shows a scrollbar (Windows, some Linux) */
+.honours-board-pair .honours-grouped .honours-scroll{scrollbar-gutter:stable}
+.honours-board-pair .honours-grouped .honours-board-head{overflow:hidden;scrollbar-gutter:stable}
+.honours-board-pair .honours-fielding li>strong{white-space:normal}

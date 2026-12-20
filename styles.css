@@ -2125,3 +2125,13 @@ nav .nav-search:hover{background:var(--yel);color:var(--navy);border-color:var(-
 .honours-tools button[aria-pressed="true"]:hover{background:#f7d978}
 @media(max-width:480px){.player-dialog .pd-table th,.player-dialog .pd-table td{padding:6px 5px}}
 .honours-player .honours-name{overflow-wrap:anywhere}
+/* Fielding and keeping boards: all column headings and figures left aligned */
+.honours-board-pair .honours-fielding .honours-board-head>button,.honours-board-pair .honours-fielding .honours-board-head>button:nth-child(n){justify-content:flex-start;text-align:left}
+.honours-board-pair .honours-fielding li>span,.honours-board-pair .honours-fielding li>span:nth-child(n){text-align:left}
+.player-dialog .pd-table th,.player-dialog .pd-table td{text-align:left}
+@media(max-width:380px){.honours-board-pair .honours-totals .honours-board-head,.honours-board-pair .honours-totals li{grid-template-columns:30px minmax(0,1fr) 28px 24px 38px}.honours-board-pair .honours-ranked .honours-board-head,.honours-board-pair .honours-ranked li{grid-template-columns:34px 32px minmax(0,1fr) 20px 22px 38px}.honours-board-pair .honours-season .honours-board-head,.honours-board-pair .honours-season li{grid-template-columns:30px minmax(0,1fr) 22px 24px 38px}}
+.honours-sort .hs-short{display:none}
+.honours-board-pair .honours-totals .honours-board-head,.honours-board-pair .honours-totals li{grid-template-columns:38px minmax(0,1fr) 66px 34px 34px 38px}
+@media(min-width:1021px) and (max-width:1199px){.honours-sort .hs-long{display:none}.honours-sort .hs-short{display:inline}.honours-board-pair .honours-totals .honours-board-head,.honours-board-pair .honours-totals li{grid-template-columns:38px minmax(0,1fr) 44px 34px 34px 38px}}
+@media(max-width:760px){.honours-sort .hs-long{display:none}.honours-sort .hs-short{display:inline}.honours-board-pair .honours-totals .honours-board-head,.honours-board-pair .honours-totals li{grid-template-columns:34px minmax(0,1fr) 34px 30px 24px 40px}}
+@media(max-width:380px){.honours-board-pair .honours-totals .honours-board-head,.honours-board-pair .honours-totals li{grid-template-columns:30px minmax(0,1fr) 28px 24px 38px}}

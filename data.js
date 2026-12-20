@@ -145,7 +145,7 @@ const BOWLING_RAW=`1850: 7-0 J. Duke
 1933: 10-21 W. Towner; 7-28 Eddie Meade; 7-52 K. Little; 6-38 F. Coulstock; 6-40 L. Goater; 5-15 H. Wright; 5-38 S. Stacey
 1934: 7-16 K. Little; 7-36 W. Ashley; 7-39 Eddie Meade; 6-15 F. Coulstock; 6-16 D. Goodwin; 6-28 Orpea; 6-35 E. Orpin; 6-36 S. Stacey; 6-42 W. Towner; 5-29 E. Wood
 1935: 8-19 E. Wood; 8-32 K. Harman; 6-18 F. Coulstock; 6-28 L. Goater; 6-29 C. Theobald; 6-59 D. Goodwin; 5-22 W. Towner; 5-66 C. Hake
-1936: 6-11 Eddie Meade; 6-15 S. Stacey; 6-16 F. Coulstock; 5-3 L. Goater; 5-22 H. Pawson; 5-26 C. Hake; 5-53 P. Goates
+1936: 6-11 Eddie Meade; 6-15 S. Stacey; 6-16 F. Coulstock; 5-3 L. Goater; 5-22 H. Pawson; 5-26 C. Hake; 5-53 P. Goater
 1937: 8-10 D. Goodwin; 8-22 Eddie Meade; 7-26 F. Coulstock; 6-25 Bush
 1938: 8-25 Eddie Meade; 8-60 F. Coulstock; 7-48 S. Stacey; 6-9 R. Hawkins; 6-43 L. Goater; 6-48 R. Phillips; 5-32 D. Goodwin
 1939: 5-138 P. Kann
@@ -201,7 +201,7 @@ const BOWLING_RAW=`1850: 7-0 J. Duke
 2025: 7-18 Jake Cheesman; 5-21 Michael Houghton; 5-29 Sam Martin (Junior); 5-61 Kit Rawlins
 2026: 8-17 Jake Cheesman; 5-18 Freddie Mulder; 5-21 Zach Gillespie; 5-22 Tom Fordyce; 5-29 Martin Semmens; 5-33 Ashutosh Gupta; 5-36 Colin Croucher`;
 // Batting honours: one line per year, "score Name" separated by ";" (* after the score means not out).
-const BATTING_RAW=`1873: 43 Hon. C. Hardinge
+const BATTING_RAW=`1873: 43 Hon. Charles Hardinge
 1874: 60 Hon. A. Sidney
 1875: 73* A.F. Hills
 1876: 30 H. Taylor
@@ -356,126 +356,224 @@ const AVERAGE_RAW=`1935: D.R.A. Hoblyn
 2026: A.W. Ranson`;
 
 // Fielding honours: one line per year, "Name catches run-outs" separated by ";". Total is worked out on the site.
-// Fielders only: wicket-keeping catches go on the keepers' board. Add (Junior) after a junior's name.
-const FIELDING_RAW=`2026: Adam Ranson 20 1; Imogen Mace 12 1
-2025: Adam Ranson 27 3; Theo Rimmer 11 0
-2024: Adam Ranson 29 0; Charlie Scott 15 0; Theo Rimmer 11 0
-2023: Adam Ranson 16 2; Jake Cheesman 12 2; James Beeny 12 0; Kit Rawlins 10 1
-2022: Adam Ranson 23 2; Andre Tanner 11 2
-2021: Adam Ranson 19 2; Jake Cheesman 17 1; James Beeny 11 1
-2020: James Beeny 15 1; Jake Cheesman 15 0; Steven Alexander 9 1; Tom Fordyce 8 2
-2019: Jake Cheesman 14 5; Steven Alexander 16 0; Graham Nicholls 12 0; Nicholas Scott 12 0; James Beeny 7 4
-2018: Simon Williams 15 0; Jake Cheesman 11 0; Muhammed Farooqui 10 0
-2017: Jake Cheesman 7 5; Nicholas Scott 12 0; Steven Alexander 9 2; Ben Browning 10 1; Graham Nicholls 10 0
-2016: Jake Cheesman 18 1; Ben Browning 11 1; David Smith 10 0
-2015: Cameron Sturrock 17 1; Iqbal Sidhu 10 0
-2014: Ben Browning 14 2
-2013: Michael Koster 12 1
-2012: Kashka Crampton 12 0
-2011: Richie Rudden 9 1; Nicholas Scott 8 2
-2010: Michael Koster 14 1; John Boyden 10 1; Graham Nicholls 10 0; Matthew Te Water Naude 9 1
-2009: Michael Koster 22 1; Craig Dargie 17 1; John Boyden 10 0
-2008: Bas Simpson 10 0
-2007: Mike Smith 8 0
-2003: Richard Watters 3 0
-1999: Cliff Mitchell 3 0
-1993: John Hicks 2 1
-1985: John Littlechild 17 0
-1983: J. Jenner 10 0
-1981: Alan Robertson 9 0
-1977: David Beater 3 0
-1967: K. Mills 9 0
-1965: J. Lambert 11 0; K. Mills 11 0
-1964: H. Hunter 10 0; Ken Watters 10 0
-1956: Eddie Meade 3 0
+// Every player with a fielding catch or run out each season (club season stats files, Dec 2026). Wicket-keeping catches go on the keepers' board.
+// Add (Junior) after a junior's name. Spell a player's name the same way every season: Club totals add up by name.
+const FIELDING_RAW=`2026: Adam Ranson 20 1; Imogen Mace 12 1; Jake Cheesman 9 0; James Huddy 6 3; Theo Rimmer 8 0; Kit Rawlins 8 0; Freddie Mulder 7 0; David Smith 7 0; Harry Scott 6 1; Martin Semmens 6 1; Elaine Ducklin 5 2; Charlie Bayley 4 3; Dhruvin Patel 6 0; Charlie Scott 6 0; Ashutosh Gupta 5 0; Neil Hudson 5 0; Evo Boscowen 4 1; Saskia Imison 4 1; Erin Matthews 3 2; Jules Bass-Gualbert 4 0; Joe Bradley 4 0; Rory Calvocoressi 4 0; Mike Houghton 4 0; Alexander Irens 4 0; Duncan Irens 4 0; Peter Lyddon 4 0; Nicholas Scott 4 0; Andrew Tanner 4 0; Charlie Wilcher 4 0; Oliver Bellchambers 3 1; Oskar Sandfield 2 2; Alex Banks 3 0; Felicity Edwards 3 0; Tom Fordyce 3 0; Zac Howes 2 1; Lucas Howes 2 1; Florence Sandfield 2 1; Mekah Owens 2 1; Georgia Boutland 1 2; Ollie Warner 1 2; Benedict Allen 2 0; Matthew Berry 2 0; Max Collinson 2 0; Mike Cooper 2 0; Shivaan De Silva 2 0; Zach Gillespie 2 0; Alex Hanwell 2 0; Kyle Heins 2 0; William Huddy 2 0; Graham Nicholls 2 0; Stanley Nicholson 2 0; Alice O'Shea 2 0; Fred Parton 2 0; Charlie Rowe 2 0; Henry Taylor 2 0; Henry Whatling 2 0; Charlie Imison 1 1; Charlotte Imison 0 2; Georgie Stober 0 2; Henry Aldridge 1 0; Thomas Allen 1 0; Dhruv Arora 1 0; Daniel Beamish 1 0; Daniel Blake 1 0; Henry Brown 1 0; Charlie Cairns 1 0; Bibi Calvocoressi 1 0; Ashraf Chaudhry 1 0; Colin Croucher 1 0; Suraj de Silva 1 0; Isaac Findley 1 0; Jonathan Gillespie 1 0; Chris Goodwin 1 0; Robin Hall 1 0; Jack Heath 1 0; Hannah Humphreys 1 0; Dan Jansz 1 0; Zane Khaleeque 1 0; Nael Khan 1 0; Mukesh Khatain 1 0; Jesse Kritzinger 1 0; Simon Leegood 1 0; Carl Mace 1 0; Ollie Nicholl 1 0; Oliver Nickoll 1 0; Rob Noss 1 0; Edward O'Gorman 1 0; Artie Patrick 1 0; Emilia Porter 1 0; Oscar Pottle 1 0; Harriet Raynor 1 0; Jamie Rowe 1 0; Gaurav Shanker 1 0; Kaitlyn Spiers 1 0; Rosie Taylor 1 0; Yusuf Thanawala 1 0; Charles Walker 1 0; Tilly Wells 1 0; Andy Zaltzman 1 0; Susie Cooper 0 1; Rory Jansz 0 1; Alice Lawrence 0 1; Phoebe Mace 0 1; Thea Matthewman 0 1; Isaac Pottle 0 1; Caroline Sharp 0 1; Rocky Whatling 0 1; Tess Wilkinson 0 1
+2025: Adam Ranson 27 3; Theo Rimmer 11 0; Jules Bass-Gualbert 9 0; Oliver Bellchambers 7 2; Alex Hanwell 8 0; Jake Cheesman 7 0; Oliver Nickoll 7 0; Alice O'Shea 6 1; Kit Rawlins 6 0; Charlie Scott 6 0; Nicholas Scott 6 0; Rory Calvocoressi 5 1; Isaac Pottle 5 1; James Huddy 5 0; James Mullender 4 1; Ashutosh Gupta 3 2; Charlie Imison 3 2; Andrew Tanner 2 3; Charlie Bayley 4 0; Joe Bradley 4 0; Jasper Bridger-Wood 4 0; Zac Howes 4 0; Neil Hudson 4 0; Harry Mcgahn 4 0; Graham Nicholls 4 0; O. Pottle 4 0; Dhruvin Patel 3 1; Alex Banks 3 0; Otto Bates 3 0; Trev Bayley 3 0; Ashraf Chaudhry 3 0; Suraj de Silva 3 0; Tom Fordyce 3 0; Imogen Mace 3 0; Megan Phillips 3 0; Gavin Richardson 3 0; Martin Semmens 3 0; Thomas Allen 2 1; Bibi Calvocoressi 2 1; Max Collinson 2 1; Lucas Howes 2 1; Charlie Rowe 1 2; Avyaya Arora 2 0; Dhruv Arora 2 0; Tom Conlon 2 0; Fred Griffiths 2 0; Robin Hall 2 0; Kyle Heins 2 0; Duncan Irens 2 0; Harry Scott 2 0; Grace Brincat 1 1; James Bristow 1 1; Mike Cooper 1 1; Daniel Imison 1 1; Erin Matthews 1 1; Henry Whatling 1 1; Elizabeth Woolman 1 1; Andy Zaltzman 1 1; Martha Kewell 0 2; Henry Aldridge 1 0; C. Bailey 1 0; James Beeny 1 0; Edward Brincat 1 0; Charlie Cairns 1 0; Charlie Christmas 1 0; Da Silva 1 0; Shivaan De Silva 1 0; Elaine Ducklin 1 0; Rufus Fletcher 1 0; Zach Gillespie 1 0; M. Graham 1 0; Grant Gray 1 0; Angus Hay 1 0; Rory Jansz 1 0; Simon Leegood 1 0; Peter Lyddon 1 0; Will Lyddon 1 0; Phoebe Mace 1 0; Archie May 1 0; Freddie Mulder 1 0; Stanley Nicholson 1 0; Hinesh Pandya 1 0; Oscar Pottle 1 0; Ben Powell 1 0; Billail Rasheed 1 0; Joe Rawlins 1 0; Milly Rowe 1 0; Kaitlyn Spiers 1 0; Georgie Stober 1 0; Eamon Tighe 1 0; Charles Walker 1 0; Ethan White 1 0; Simon Williams 1 0; Matilda Cross 0 1; Alice Lawrence 0 1; Oscar May 0 1; Beth Smart 0 1; Eddie Spiers 0 1
+2024: Adam Ranson 29 0; Charlie Scott 15 0; Theo Rimmer 11 0; Jake Cheesman 9 0; Alice O'Shea 3 6; James Mullender 8 0; Oliver Bellchambers 6 2; Andrew Tanner 7 0; Maggie York 4 3; James Beeny 6 0; Ashraf Chaudhry 6 0; Saskia Imison 6 0; Kit Rawlins 6 0; Grace Brincat 5 1; Bibi Calvocoressi 3 3; Peter Lyddon 5 0; Charlie Rowe 5 0; James Huddy 4 1; Neil Hudson 4 1; Aydin Turner 4 1; Grant Gray 4 0; Alex Hanwell 4 0; Graham Nicholls 4 0; Dhruvin Patel 4 0; Harry Scott 4 0; Erin Matthews 3 1; Rory Calvocoressi 2 2; Ben Browning 3 0; Colin Croucher 3 0; Suraj de Silva 3 0; Chandeera Dewayalage 3 0; Tom Fordyce 3 0; Ashutosh Gupta 3 0; Mike Houghton 3 0; Will Lyddon 3 0; Nicholas Scott 3 0; Roderick Wickens 3 0; Shivaan De Silva 2 1; Florence York 2 1; Steven Alexander 2 0; Avyaya Arora 2 0; James Bentley 2 0; Theo Calvocoressi 2 0; Robin Hall 2 0; Kyle Heins 2 0; Charlie Imison 2 0; Nick Labuschagne 2 0; Stanley Nicholson 2 0; Hinesh Pandya 2 0; Isaac Pottle 2 0; Joe Rawlins 2 0; Martin Semmens 2 0; David Smith 2 0; Thomas Allen 2 0; Alex Banks 1 1; Mike Cooper 1 1; Imogen Mace 1 1; Kaitlyn Spiers 1 1; Tilly Bridger-Wood 0 2; Dhruv Arora 1 0; Richard Banks 1 0; Trev Bayley 1 0; Joe Bradley 1 0; Jasper Bridger-Wood 1 0; Edward Brincat 1 0; Alix Calvocoressi 1 0; Milo Curra 1 0; Zac Howes 1 0; Alister Keeler 1 0; Zane Khaleeque 1 0; Sam Martin 1 0; Henry Mayne 1 0; Edward O'Gorman 1 0; Joshua Raynor 1 0; Jamie Rowe 1 0; Jay Singh 1 0; Olivia Walker 1 0; Henry Whatling 1 0; Simon Williams 1 0; Charlie Bayley 0 1; Milly Rowe 0 1; Charlie Smith 0 1; Ethan White 0 1
+2023: Adam Ranson 16 2; Jake Cheesman 12 2; James Beeny 12 0; Kit Rawlins 10 1; Kyle Heins 7 1; Neil Hudson 7 0; Theo Rimmer 7 0; Andrew Tanner 7 0; Sam Hunt 6 0; Graham Nicholls 6 0; Billail Rasheed 6 0; Bibi Calvocoressi 4 2; Nicholas Scott 5 0; David Smith 4 1; Alexander O'Shea 3 2; Charlie Rowe 3 2; John Boyden 4 0; Trev Bayley 3 0; Mike Houghton 3 0; Simon Leegood 3 0; Adnan Qureshi 3 0; Harry Scott 3 0; Maggie York 3 0; Ben Powell 2 1; Rory Calvocoressi 1 2; Zac Howes 1 2; Richard Banks 2 0; Edward Brincat 2 0; Saskia Imison 2 0; Dan Momemont 2 0; Martin Semmens 2 0; Henry Smith 2 0; Chris Young-Wootton 2 0; Daniel Imison 1 1; Charlie Scott 1 1; Aydin Turner 1 1; Erin Matthews 0 2; Steven Alexander 1 0; Rashid Aslam 1 0; Jules Bass-Gualbert 1 0; James Bentley 1 0; Grace Brincat 1 0; Theo Calvocoressi 1 0; Ashraf Chaudhry 1 0; Colin Croucher 1 0; Suraj de Silva 1 0; Chandeera Dewayalage 1 0; Sajeevan Dheeraj 1 0; Tom Fordyce 1 0; George Foster Kemp 1 0; Ashutosh Gupta 1 0; Robin Hall 1 0; Alex Hanwell 1 0; K. Heinz 1 0; Peter Lyddon 1 0; Sam Martin 1 0; Henry Mayne 1 0; Elliott O'shea 1 0; Isaac Pottle 1 0; Zach Unknown 1 0; Simon Williams 1 0; Florence York 1 0; Milo Curra 0 1; Ellis Douglas 0 1; Alfie Hinder 0 1; Will Lyddon 0 1; Imogen Mace 0 1; James Mullender 0 1
+2022: Adam Ranson 23 2; Andrew Tanner 11 2; Jake Cheesman 9 0; Ashutosh Gupta 7 1; Adnan Qureshi 7 1; James Maakestad 6 2; Neil Hudson 7 0; Graham Nicholls 6 0; Nicholas Scott 6 0; Henry Smith 6 0; Alex Hanwell 5 1; Harry Scott 5 1; Keith Stone 5 1; James Beeny 5 0; Simon Leegood 5 0; Charlie Scott 5 0; Krishna Pitalla 4 1; John Boyden 4 0; Harri Cobley 4 0; Rory Calvocoressi 3 1; Mike Cooper 3 1; Hugh Freese 3 1; Peter Lyddon 3 1; Theo Rimmer 3 1; Charlie Bayley 2 2; Milly Rowe 2 2; Florence York 1 3; Ashraf Chaudhry 3 0; Shahab Muhammad 3 0; Ben Powell 3 0; Kit Rawlins 3 0; Tyler Weekes 3 0; Raj Gupta 2 1; Alexander O'Shea 2 1; Billail Rasheed 2 1; Maggie York 0 3; Mark Alexander 2 0; Kyle Heins 2 0; James Hilburn 2 0; Mike Houghton 2 0; Will Lyddon 2 0; George Mylod 2 0; Stanley Nicholson 2 0; Alice O'Shea 2 0; David Smith 2 0; Simon Williams 2 0; Chris Young-Wootton 2 0; Colin Croucher 1 1; Martin Semmens 1 1; Thomas Allen 1 0; Alex Banks 1 0; Theo Calvocoressi 1 0; Scott Conway 1 0; Rob Dolby 1 0; Alister Keeler 1 0; Alexander McDonald 1 0; Barney Scott 1 0; Aydin Turner 1 0; A. Waduge 1 0; Ben Watkins 1 0; Tom Westgate 1 0; Charlie Williams 1 0; Horace Zaltzman 1 0; Grace Brincat 0 1; Bibi Calvocoressi 0 1; Daniel Imison 0 1; James Mullender 0 1; Charlie Rowe 0 1; Kobi Smith 0 1
+2021: Adam Ranson 19 2; Jake Cheesman 17 1; James Beeny 11 1; Steven Alexander 7 2; Daniel Imison 6 3; Adnan Qureshi 7 1; Nicholas Scott 7 0; Hugh Freese 6 1; Tim Elliott 4 3; Neil Hudson 4 2; Theo Calvocoressi 3 3; Ashutosh Gupta 3 3; Graham Nicholls 5 0; Mike Cooper 3 2; Thomas Allen 4 0; John Boyden 4 0; Will Lyddon 4 0; Martin Semmens 4 0; Andrew Tanner 4 0; Alex Hanwell 3 1; Tom Scott 3 1; Harry Scott 2 2; Richard Powell 1 3; Scott Conway 3 0; Martin Lear 3 0; Shahab Muhammad 3 0; Ben Powell 3 0; Kit Rawlins 3 0; Sajeevan Dheeraj 2 1; Mark Alexander 2 0; Alex Banks 2 0; James Hilburn 2 0; Faizan Khan 2 0; Simon Leegood 2 0; Raj Mani 2 0; Hinesh Pandya 2 0; Theo Rimmer 2 0; Charlie Williams 2 0; Rory Calvocoressi 1 1; Ollie Marsh 1 1; Chris Young-Wootton 1 1; Keith Stone 0 2; Sean Alexander 1 0; Jon Bellingham 1 0; Kobus Brink 1 0; Rupert Calvocoressi 1 0; Alex Chalke 1 0; Ashraf Chaudhry 1 0; Benjy Dekker 1 0; Alan Douglas 1 0; John Elliott 1 0; Tom Fordyce 1 0; Raj Gupta 1 0; Kyle Heins 1 0; Ronak Joshi 1 0; James Maakestad 1 0; Richard Maltz 1 0; Steve Marsland 1 0; Luke McAvoy 1 0; Joe Mylod 1 0; Dave Norman 1 0; Elliott O'shea 1 0; Will Press 1 0; Billail Rasheed 1 0; Barney Scott 1 0; Matt Sharp 1 0; Kobi Smith 1 0; David Smith 1 0; Jack Stone 1 0; Noah Wheatley 1 0; Hugh Mark 0 1; Alexander O'Shea 0 1; Harshad Shitole 0 1
+2020: James Beeny 15 1; Jake Cheesman 15 0; Steven Alexander 9 1; Tom Fordyce 8 2; Alexander McDonald 9 0; Will Lyddon 7 2; Harry Scott 7 0; Alex Hanwell 6 0; Nicholas Scott 6 0; Adnan Qureshi 4 1; Mike Cooper 4 0; Daniel Imison 4 0; Iain Jones 4 0; Ronak Joshi 4 0; Graham Nicholls 4 0; Hinesh Pandya 4 0; Neil Hudson 3 1; Andrew Tanner 3 1; John Boyden 3 0; Scott Conway 3 0; Hugh Freese 3 0; Simon Leegood 3 0; Peter Lyddon 3 0; Andrew Peto 3 0; David Smith 3 0; Raj Mani 2 1; Adam Snaith 2 1; Mark Alexander 2 0; Alex Chalke 2 0; Ashutosh Gupta 2 0; Kit Rawlins 2 0; Duncan Sinclair 2 0; Charlie Williams 2 0; Chris Young-Wootton 2 0; John Elliott 1 1; Alex Banks 0 2; Thomas Allen 1 0; Jules Bass-Gualbert 1 0; Trev Bayley 1 0; Matthew Berry 1 0; Alan Douglas 1 0; Elodie Harbourne 1 0; Zane Khaleeque 1 0; Martin Lear 1 0; Shahab Muhammad 1 0; James Mullender 1 0; Liam Porritt 1 0; Ben Powell 1 0; Richard Powell 1 0; Barney Scott 1 0; Martin Semmens 1 0; Simon Williams 1 0; Jack Pavey 0 1
+2019: Jake Cheesman 14 5; Steven Alexander 16 0; Graham Nicholls 12 0; Nicholas Scott 12 0; James Beeny 7 4; Simon Williams 7 1; Faizan Khan 6 0; Muhammed Farooqui 5 0; Raj Mani 5 0; Lewis McKissick 5 0; Harry Scott 4 1; Mark Alexander 4 0; John Boyden 4 0; Martin Lear 4 0; Liam Porritt 4 0; Neil Hudson 2 2; Adam Snaith 3 0; Neil Stone 3 0; Chris Bass Gualbert 2 0; Trev Bayley 2 0; Salman Butt 2 0; Mike Cooper 2 0; Colin Croucher 2 0; Iain Jones 2 0; Simon Leegood 2 0; Will Lyddon 2 0; Luke McAvoy 2 0; Adam Pooley 2 0; Ben Powell 2 0; Adnan Qureshi 2 0; Matt Sharp 2 0; John Suart 2 0; Simon Whatling 2 0; Sean Alexander 1 1; Matthew Berry 1 1; John Grice 1 1; James Mullender 1 1; Chantel Alexander 1 0; Ben Allatt 1 0; Jules Bass-Gualbert 1 0; Simon Coop 1 0; Barak Farooqui 1 0; Raj Gupta 1 0; Alex Hanwell 1 0; Elodie Harbourne 1 0; Zane Khaleeque 1 0; Stephen Lowe 1 0; Alexander McDonald 1 0; Hinesh Pandya 1 0; Kit Rawlins 1 0; Charles Walker 1 0; Chris Young-Wootton 0 1
+2018: Simon Williams 15 0; Jake Cheesman 11 0; Muhammed Farooqui 10 0; James Beeny 9 0; Steven Alexander 8 0; Will Lyddon 4 4; Nicholas Scott 7 0; Ben Powell 6 1; Sean Alexander 5 1; Alexander McDonald 4 2; Trev Bayley 5 0; Matthew Berry 4 0; Alex Hanwell 4 0; Adnan Qureshi 4 0; David Smith 4 0; Alan Douglas 3 1; Hinesh Pandya 3 1; Martin Semmens 3 1; Sam Hunt 3 0; Martin Lear 3 0; Peter Lyddon 3 0; Graham Nicholls 3 0; Ben Watkins 3 0; Barney Scott 2 1; Mark Alexander 2 0; Richard Banks 2 0; Alex Banks 2 0; David Crummey 2 0; Joe Moxham 2 0; Adam Pooley 2 0; Charles Walker 2 0; Thomas Allen 1 1; Tom Fordyce 1 1; Iain Jones 1 1; Nigel Keess 1 1; Cosmo Warner 1 1; John Boyden 1 0; Simon Coop 1 0; Neil Hudson 1 0; Rasiah Kangaiveniyan 1 0; Simon Leegood 1 0; Luke McAvoy 1 0; Marcus O'Riordan 1 0; Andrew Peto 1 0; Harry Scott 1 0; Mika Van Zyl 1 0; Simon Whatling 1 0; Josh Wilcox 1 0; Chris Young-Wootton 1 0; Chantel Alexander 0 1; Luke Forbes 0 1
+2017: Nicholas Scott 12 0; Jake Cheesman 7 5; Ben Browning 10 1; Steven Alexander 9 2; Graham Nicholls 10 0; Will Lyddon 4 3; Mark Alexander 6 0; Luke McAvoy 6 0; Hinesh Pandya 6 0; Albert Ray 5 1; Muhammed Farooqui 5 0; Raj Mani 5 0; Iain Jones 4 1; Simon Williams 3 2; Alan Douglas 4 0; Alexander Harbourne 4 0; Peter Lyddon 4 0; Liam Porritt 4 0; Alex Banks 3 1; Rasiah Kangaiveniyan 3 1; Alexander McDonald 3 1; Richard Beyleveld 3 0; John Boyden 3 0; Tim Elliott 3 0; Barney Scott 3 0; Martin Semmens 3 0; David Smith 3 0; Richard Banks 2 0; Matthew Berry 2 0; Simon Coop 2 0; Joshi Johnson 2 0; Stephen Lowe 2 0; Raine Steadman 2 0; Simon Leegood 1 1; Adnan Qureshi 1 1; Geoff Ray 1 1; Hamish Cloke 1 0; Andrew Harbourne 1 0; Elodie Harbourne 1 0; Jim Howie 1 0; Ronak Joshi 1 0; Nigel Keess 1 0; Bilal Khan 1 0; Johnny Meardon 1 0; Andrew Peto 1 0; Ben Powell 1 0; Adam Ranson 1 0; Ben Watkins 1 0; Chris Young-Wootton 1 0; Colin Croucher 0 1; Sam Hume-Kendall 0 1; Charlie Williams 0 1
+2016: Jake Cheesman 18 1; Ben Browning 11 1; David Smith 10 0; Graham Nicholls 9 0; Alexander Harbourne 8 0; Hinesh Pandya 8 0; Iain Jones 6 1; Rasiah Kangaiveniyan 6 1; Nicholas Scott 6 1; Alexander McDonald 5 1; John Boyden 5 0; Luke McAvoy 5 0; Eltheo Vandermeulan 2 3; Richard Banks 4 0; Muhammed Farooqui 4 0; Albert Ray 4 0; Tim Elliott 3 0; Tom Fordyce 3 0; Simon Leegood 3 0; Will Lyddon 3 0; George Moynihan 3 0; Joe Mylod 3 0; Mike Smith 3 0; Peter Lyddon 2 1; Martin Semmens 2 1; Tonvir Ahmed 2 0; Mark Alexander 2 0; Steven Alexander 2 0; Kyle Loring 2 0; Raj Mani 2 0; Andrew Peto 1 1; T. Batson 1 0; Matthew Berry 1 0; Colin Croucher 1 0; Alex Hanwell 1 0; Elodie Harbourne 1 0; Anil Varghese John 1 0; Ronak Joshi 1 0; Nigel Keess 1 0; Ralph Lavercombe 1 0; Johnny Maltz 1 0; Richard Maltz 1 0; Louis Monroe 1 0; Lewis Monrou 1 0; Jason Perry 1 0; Richie Rudden 1 0; Iqbal Sidhu 1 0; Ollie Kirwan 0 1
+2015: Cameron Sturrock 17 1; Iqbal Sidhu 10 0; Jake Cheesman 9 0; Nicholas Scott 9 0; Tom Fordyce 8 1; Rasiah Kangaiveniyan 7 1; Hinesh Pandya 6 1; John Boyden 6 0; Graham Nicholls 4 1; Tim Elliott 4 0; Sam Hunt 4 0; Kyle Loring 4 0; John Suart 4 0; Alexander McDonald 3 0; David Smith 3 0; Ben Browning 2 1; Dominic Barnes 2 0; Miguel Cordosa 2 0; Nick Jesson 2 0; Iain Jones 2 0; Dominic Lanaway 2 0; Peter Lyddon 2 0; Raj Mani 2 0; Geoff Ray 2 0; Jerry Cummins 1 1; Mark Alexander 1 0; Mike Croft 1 0; Chris Hammond 1 0; Will Lyddon 1 0; K. Patel 1 0; Andrew Peto 1 0; Liam Porritt 1 0; Martin Semmens 1 0; Jack Thompson 1 0; Cosmo Warner 1 0; Simon Williams 1 0; Chris Young-Wootton 1 0; Joe Drown 0 1; George Moynihan 0 1
+2014: Ben Browning 14 2; Sam Hunt 9 0; Tim Elliott 8 0; Alexander McDonald 7 0; Graham Nicholls 7 0; Rasiah Kangaiveniyan 6 0; John Boyden 5 1; Mike Croft 4 1; K. Patel 4 1; William Holme 3 2; Sean Axtell 4 0; Joe Drown 4 0; Tom Elliott 4 0; Kyle Loring 4 0; Peter Lyddon 4 0; Dominic Lanaway 3 1; Roy Axtell 3 0; Adam Axtell 3 0; Dominic Barnes 3 0; Colin Croucher 3 0; Nicholas Scott 3 0; Simon Williams 3 0; Jake Cheesman 2 1; Richard Banks 2 0; Jerry Cummins 2 0; Simon Leegood 2 0; Faisal Rafiq 2 0; David Smith 2 0; Chris Young-Wootton 2 0; Alex Banks 1 0; Mick Browning 1 0; Mark Lower 1 0; Will Lyddon 1 0; Liam Porritt 1 0; Geoff Ray 1 0; Albert Ray 1 0; Martin Semmens 1 0; Mike Smith 1 0; John Taylor 1 0
+2013: Michael Koster 12 1; Ben Browning 9 0; Andrew Sharp 7 0; Simon Leegood 6 0; Kyle Loring 6 0; Graham Nicholls 5 0; Nicholas Scott 4 1; Bruce Crombie 4 0; Sam Hunt 4 0; David Smith 4 0; John Taylor 4 0; William Holme 2 2; Ed Hill 3 0; Dominic Lanaway 3 0; Alexander McDonald 3 0; Chris Rowley 3 0; Sean Axtell 2 1; Tim Elliott 2 0; Rasiah Kangaiveniyan 2 0; Will Lyddon 2 0; Faisal Rafiq 2 0; Martin Semmens 2 0; Roy Axtell 1 1; Dan Riley 1 1; Mark Alexander 1 0; Richard Banks 1 0; Colin Croucher 1 0; Mark Lower 1 0; Alex Banks 0 1; John Boyden 0 1; John Mowat 0 1; Simon Williams 0 1
+2012: Kashka Crampton 12 0; Roy Axtell 7 0; John Taylor 6 1; Richie Rudden 6 0; Nicholas Scott 6 0; David Smith 4 1; William Holme 2 3; John Boyden 4 0; Tim Elliott 3 0; Charlie Hill 3 0; Simon Leegood 3 0; Tyrone Rankin 3 0; John Mowat 2 1; Sean Axtell 2 0; Matthew Berry 2 0; Ben Browning 2 0; Ed Hill 2 0; Dan Riley 2 0; Martin Semmens 2 0; Andrew Sharp 2 0; Adam Snaith 2 0; Mark Alexander 1 0; Adam Axtell 1 0; Alex Banks 1 0; Mike Croft 1 0; Joe Drown 1 0; Michael Koster 1 0; Dominic Lanaway 1 0; Julius Marshal 1 0; Daniel McBirnie 1 0; Alexander McDonald 1 0; Nigel Riley 1 0; Jeames Stewart 1 0; Will Street 1 0; Phil Garland 0 1; David Lipsham 0 1; Peter Lyddon 0 1
+2011: Richie Rudden 9 1; Nicholas Scott 8 2; John Boyden 8 1; Roy Axtell 7 0; Dan Riley 6 1; Sam Drown 6 0; George Treadwell 6 0; Martin Semmens 4 1; Tim Elliott 4 0; Ed Hill 4 0; Mark Lower 4 0; Ross McDonald 4 0; Liam Porritt 4 0; Charlie Hill 3 0; Michael Koster 3 0; Kyle Loring 3 0; Graham Nicholls 3 0; Andrew Sharp 3 0; John Taylor 3 0; Chris Young-Wootton 3 0; William Holme 2 1; Alexander McDonald 2 1; Sean Axtell 2 0; Ben Browning 2 0; David Christoff 2 0; Mike Croft 2 0; Sam Hunt 2 0; J. O'Riordan 2 0; Tom Outterside 2 0; Kenneth Sayers 2 0; Jurgen Strubel 2 0; Edmund Thompson 2 0; Kenny Perry 1 1; Adam Axtell 1 0; Joe Drown 1 0; Luke French 1 0; Nigel Keess 1 0; Simon Leegood 1 0; Matthew Leppard 1 0; Richard Maltz 1 0; Oliver McInnis 1 0; Thomas Outerside 1 0; Mark Reay 1 0; Nigel Riley 1 0; David Smith 1 0; M. Leppard 0 1; Scott Lock 0 1; Daniel McBirnie 0 1; Marcus O'Riordan 0 1; Jack Thompson 0 1
+2010: Michael Koster 14 1; John Boyden 10 1; Graham Nicholls 10 0; Matthew Te Water Naude 9 1; Nicholas Scott 9 0; David Smith 7 0; Roy Axtell 6 0; Stuart Coe 6 0; Jack Thompson 6 0; John Mowat 4 1; Simon Leegood 4 0; Mark Lower 4 0; Martin Semmens 4 0; Daniel McBirnie 3 0; Ross McDonald 3 0; Tom Outterside 3 0; Richie Rudden 3 0; William Holme 2 1; Peter Lyddon 2 0; Nick Scott 2 0; Sean Axtell 1 1; Richard Banks 1 1; Alex Banks 1 0; Sampeth Brindna 1 0; B. Carswell 1 0; Tom Critchley 1 0; Mike Croft 1 0; Jerry Cummins 1 0; Sam Drown 1 0; Tim Elliott 1 0; Steve Freeman 1 0; P. Green 1 0; James Heasman 1 0; Kyle Loring 1 0; Johnny Maltz 1 0; M. McMorran 1 0; Tom Membrey 1 0; Liam Porritt 1 0; Andrew Sharp 1 0; Chris Taylor 1 0; George Treadwell 1 0; Alex Richardson 0 1
+2009: Michael Koster 22 1; Craig Dargie 17 1; John Boyden 10 0; Jonty Van Der Meulen 7 1; Nick Jesson 6 0; John Taylor 5 1; John Mowat 5 0; David Smith 5 0; Simon Hockley 4 0; Mark Lower 4 0; Derek Miller 4 0; Faisal Rafiq 3 0; Martin Semmens 3 0; Richard Banks 2 1; William Holme 2 1; Tom Fordyce 2 0; Simon Leegood 2 0; Graham Nicholls 2 0; Mark Alexander 1 0; Mike Croft 1 0; Jerry Cummins 1 0; James Freeman 1 0; George Horobin 1 0; Nigel Keess 1 0; Gary Lehain 1 0; Johnny Maltz 1 0; Geoff Ray 1 0; Richie Rudden 1 0; Nicholas Scott 1 0; Andy Zaltzman 1 0
+2008: Bas Simpson 14 0; Simon Hockley 9 0; John Boyden 7 0; David Smith 6 0; Tom Fordyce 4 0; Michael Koster 4 0; Simon Leegood 4 0; Mark Lower 4 0; Mike Smith 4 0; Dave Charlesworth 3 0; Rex Dinnage 3 0; Gary Lehain 3 0; John Mowat 3 0; James Freeman 2 1; J. Bone 2 0; Pat Brown 2 0; Tim Elliott 2 0; Derek Miller 2 0; Geoff Ray 2 0; Richie Rudden 2 0; George Horobin 1 1; Jerry Cummins 1 0; Oliver Holme 1 0; Sebastian Maltz 1 0; Garry Sturrock 1 0; William Holme 0 1
+2007: Mike Smith 8 0; John Mowat 5 0; David Smith 4 0; D. Freeman 3 0; S. Hockley 3 0; Gary Lehain 3 0; Cliff Mitchell 3 0; Richie Rudden 3 0; Richard Banks 2 0; M. Colgate 2 0; Peter Eames 2 0; J- Harrison 2 0; Adam Maltz 2 0; Geoff Ray 2 0; Dave Charlesworth 1 0; Tom Fordyce 1 0; H. Fredericks 1 0; Steve Freeman 1 0; James Freeman 1 0; William Holme 1 0; George Horobin 1 0; Nick Jesson 1 0; Michael Meade 1 0; Derek Miller 1 0; Richard Watters 1 0
+2006: Banks 2 0; Chris Hammond 2 0; J. Bone 1 0; M. Colgate 1 0; Rex Dinnage 1 0; James Freeman 1 0; William Holme 1 0; Hunter 1 0; Michael Meade 1 0; Cliff Mitchell 1 0; John Mowat 1 0; R. Simmmonds 1 0; Mike Smith 1 0; Richard Watters 1 0; J. Watters 1 0; Webb 1 0
+2005: J. Watters 2 0; John Boyden 1 0; Dave Charlesworth 1 0; Rex Dinnage 1 0; Adam Maltz 1 0; Cliff Mitchell 1 0; Monk 1 0; Smith 1 0
+2004: Ali Fg 2 0; Cheasman 1 0; James Heasman 1 0; Ives 1 0; Colville 0 1
+2003: Richard Watters 3 0; J- Freeman 1 0; Oliver Holme 1 0; Marchant 1 0
+2002: Chris Hammond 1 0; John Lambert 1 0; Cliff Mitchell 1 0
+2001: Rob Hunter 3 0; Paul Brown 2 0; Cliff Mitchell 2 0; I. Mitchell 1 0; Mike Smith 1 0; M. Walker 1 0
+2000: P. Holdaway 1 0; R.M. Little 1 0; T. Seagaller 1 0
+1999: Cliff Mitchell 3 0; Michael Meade 2 0; Amon 1 0; John Boyden 1 0; Henry Cox 1 0; Tim Elliott 1 0; Rob Hunter 1 0; D. Mead 1 0; Derek Miller 1 0; Nyman 1 0; David Smith 1 0; Vaughan 1 0; Witteveen 1 0; Nicholas Witteveen 1 0; Andy Zaltzman 1 0
+1998: Rob Hunter 1 0; Cliff Mitchell 1 0; B. Yarde-Buller 1 0
+1997: J. Fuller-Rowell 1 0; Nigel Keess 1 0; David Meade 1 0; Sean Robertson 1 0; C. Smith 1 0; Ken Watters 1 0
+1996: J. Fuller-Rowell 1 0; Mark Jenner 1 0; Simon Leegood 1 0; D. Mead 1 0; Ian Mitchell 1 0; Geoff Ray 1 0; Nick Ward 1 0; Richard Watters 1 0
+1995: C. Beetham 2 0; Duncan Ives 2 0; Tim May 2 0; Beetham 1 0; Nick Byrne 1 0; J. Fuller-Rowell 1 0; A. Green 1 0; Rob Hunter 1 0; R. Hunter 1 0; D. Ives 1 0; Jim Lambert 1 0; Simon Leegood 1 0; Jim Littlechild 1 0; M. Mounsteuh 1 0; Ncholson 1 0; A. Sambrooke 1 0; Williamson 1 0; Charles Williamson 1 0
+1994: John Lambert 2 0; Michael Meade 2 0; Derek Miller 2 0; Richard Banks 1 0; John Boyden 1 0; Gerard Cornforth 1 0; Mark Jenner 1 0; Ian Mitchell 1 0
+1993: John Hicks 2 1; John Morris 2 0; George Cooper 1 0; Jim Lambert 1 0; I. Seath 1 0; Richard Watters 0 1
+1992: D. Ives 2 0; John Lambert 1 0; Derek Miller 1 0; Seath 1 0
+1991: John Lambert 2 0; Gerard Cornforth 1 0; John Darby 1 0; Jim Littlechild 1 0; Dave Morris 1 0; Richard Pickles 1 0; David Walshe 1 0
+1990: Michael Meade 2 0; A. Robertson 2 0; David Smith 2 0; T. Bones 1 0; G. Cornforth 1 0; John Hicks 1 0; Jim Littlechild 1 0; Manville 1 0; Ian Mitchell 1 0; Richard Pickles 1 0; S. Pickles 1 0; Geoff Ray 1 0; Richard Watters 0 1
+1989: Derek Miller 2 0; Richard Pickles 1 0
+1988: M. Latter 2 0; Davidson 1 0; John Hicks 1 0; John Lambert 1 0; P. Mepham 1 0; Paul Rudden 1 0
+1987: Simon Leegood 2 0; C. Carugati 1 0; John Hyde 1 0; John Lambert 1 0; Paul Rudden 1 0
+1986: Mark Jenner 2 0; Jim Littlechild 2 0; Ken Watters 2 0; John Darby 1 0; John Hyde 1 0; David Meade 1 0; David Williams 1 0; John Hicks 0 1
+1985: Jim Littlechild 17 0; Mark Jenner 9 0; A. Robertson 9 0; N. Fowler 7 0; Derek Miller 6 0; John Lambert 6 0; P. Coleman 5 0; D. Mead 5 0; Alan Robertson 5 0; P. Rudden 5 0; Nick Irens 4 0; Michael Meade 4 0; Tim Smith 4 0; A.E. Robertson 4 0; K. Hemstalk 3 1; John Boyden 3 0; P. Curtis 3 0; John Hicks 3 0; Ken Watters 3 0; Carlton Carugati 2 0; John Darby 2 0; John Hyde 2 0; Tim Marriott 2 0; David Meade 2 0; M. Mimms 2 0; Chris Salkeld 2 0; T. Watters 2 0; Peter Coleman 1 0; Vic Freeman 1 0; Angus Irens 1 0; D. Lock 1 0; F. Manville 1 0; T. Marriott 1 0; Geoff Ray 1 0; M. Smith 1 0
+1984: F. Manville 2 0; Ken Watters 2 0; Neil Fowler 1 0; E. Fowler 1 0; Ken Hyde 1 0; John Hyde 1 0; John Lambert 1 0; Jim Littlechild 1 0; Matthew Mimms 1 0; Prior 1 0; Geoff Ray 1 0; Chris Salkeld 1 0
+1983: J. Jenner 10 0; P. Huxford 9 0; Ken Watters 9 0; Jim Littlechild 8 0; A. Robertson 8 0; C. Salkeld 8 0; J. Lambert 8 0; John Boyden 6 0; Geoff Ray 6 0; C. Robertson 6 0; J. Butcher 4 0; N. Fowler 4 0; John Hicks 4 0; M. Jenner 4 0; John Darby 3 0; K. Hemstalk 3 0; J. Kerby 3 0; P. Rudden 3 0; P. Endean 2 0; Brian Milns 2 0; M. Mimms 2 0; M. Fowler 1 0; Nick Heesom 1 0; K. Hyde 1 0; John Jenner 1 0; Mark Jenner 1 0; D. Lock 1 0; B. Milne 1 0; L. Parker 1 0; Paul Rudden 1 0; Tim Smith 1 0; T. Smith 1 0; J. Wattenbach 1 0; E. Watters 1 0; Richard Watters 0 1
+1982: James Wattenbach 2 0; Peter Endean 1 0; Nick Heesom 1 0; John Kerby 1 0; Brian Milns 1 0; Richard Watters 0 1
+1981: Alan Robertson 9 0; Jim Littlechild 7 0; John Lambert 6 1; Dave Dixon 6 0; Chris Robertson 6 0; Ken Watters 5 1; Ken Hyde 5 0; Brian Milns 5 0; N. Bennett 4 0; John Darby 4 0; Keith Hemstalk 4 0; Nick Irens 4 0; Mark Jenner 4 0; Matthew Mimms 4 0; Ed Watters 4 0; John Kerby 3 0; Geoff Ray 3 0; Phil Hazeldine 2 0; John Hicks 2 0; Michael Meade 2 0; Chris Salkeld 2 0; R. Scott 2 0; Tim Smith 2 0; Leonard Parker 1 1; Paul Bailey 1 0; Matt Brown 1 0; Peter Endean 1 0; John Preston 1 0; James Wattenbach 1 0
+1980: John Lambert 1 0; Alan Robertson 1 0; Richard Watters 0 1
+1979: Brian Kerby 1 0; Michael Morris 1 0; Leonard Parker 1 0; Ken Watters 1 0; Geoff Ray 0 1; Richard Watters 0 1
+1978: Nick Hill 2 0; Richard Watters 2 0; Paul Bailey 1 0; Matt Brown 1 0; Philip Kerby 1 0; Chris Salkeld 1 0
+1977: David Beater 3 0; John Darby 1 0; John Hicks 1 0; Richard Watters 1 0; Tim Smith 0 1
+1976: Dave Dixon 0 2; A. Burrows 1 0; Vic Freeman 1 0; Ken Hyde 1 0; John Lambert 1 0; E. Watters 1 0
+1975: Colin Clarke 1 0; Colin Fry 1 0; Dave Dixon 0 1
+1974: Colin Clarke 1 0; John Hicks 1 0
+1973: John Lambert 1 0
+1971: A. Dixon 1 0; John Hemsley 1 0; D. Hill 1 0; J. Preston 1 0; Ken Watters 1 0
+1970: John Apps 1 0; Richard Carswell 1 0; Alan Hill 1 0; David Lock 1 0; K. Mills 1 0; Keith Mills 1 0; Geoff Ray 1 0
+1969: J. Fordyce 2 0; Alan Hill 2 0; G. Warren 2 0; Daniel Brown 1 0; P. Coulstock 1 0; Valentine Du Buisson 1 0; John Lambert 1 0; J. Littlechild 1 0; Michael Meade 1 0; John Preston 1 0; Geoff Ray 1 0; Ken Watters 1 0; Dave Dixon 0 1
+1968: C. Clarke 2 0; E. Watters 2 0; Eddie Meade 2 0; V. Freeman 1 0; M. Hudson 1 0; K. Mills 1 0; Ken Watters 1 0; John Lambert 0 1
+1967: K. Mills 9 0; J. Carswell 8 0; E. Watters 8 0; Ken Watters 7 0; W. Apps 6 0; J. Lambert 5 0; D. Brown 4 0; C. Clarke 4 0; J. Preston 4 0; P. Raymond 4 0; Richard Carswell 3 0; H. Hunter 3 0; Eddie Meade 3 0; V. Freeman 2 0; P. Headland 2 0; R. Marlow 2 0; G. Apps 1 0; J. Fordyce 1 0; D. Goodwin 1 0; Les Grayland 1 0; A. Hill 1 0; S. Humphrey 1 0; C. Marlow 1 0; Hugh Maude 1 0; R. Watters 1 0; Richard Watters 1 0; Dave Dixon 0 1
+1966: D. Hunter 2 0; D. Goodwin 1 0; J. Lambert 1 0; C. Marlow 1 0; H. Maude 1 0
+1965: K. Mills 12 0; J. Lambert 11 0; Eddie Meade 9 0; C. Clarke 8 0; L. Grayland 8 0; Dave Dixon 6 0; J. Carswell 5 0; J. Fordyce 5 0; H. Hunter 5 0; J. Preston 5 0; R. Watters 5 0; V. Freeman 4 1; J. Apps 4 0; Ken Watters 4 0; J. Littlechild 3 0; G. Apps 2 0; T. Burrows 2 0; Richard Carswell 2 0; D. Goodwin 2 0; A. Hill 2 0; S. Humphrey 2 0; D. Lambert 2 0; C. Marlow 2 0; Vic Freeman 1 0; M. Hemsley 1 0; D. Hunter 1 0; R. Marlow 1 0; Michael Meade 1 0; R. Veitch 1 0; E. Watters 1 0
+1964: H. Hunter 10 0; Ken Watters 10 0; M. Hemsley 7 0; S. Humphrey 6 0; C. Marlow 6 0; H. Maude 6 0; C. Clarke 5 0; J. Lambert 4 1; J. Apps 4 0; J. Carswell 4 0; J. Hemsley 4 0; J. Littlechild 4 0; J. Fordyce 3 0; V. Freeman 3 0; L. Healy 3 0; G. Apps 2 0; V. Du Buisson 2 0; D. Goodwin 2 0; L. Grayland 2 0; Eddie Meade 2 0; John Apps 1 0; C. Bown 1 0; Richard Carswell 1 0; T. Docherty 1 0; D. Lambert 1 0; Jim Littlechild 1 0; R. Marlow 1 0; G. Perkins 1 0; J. Preston 1 0; E. Watters 1 0
+1963: Eddie Meade 1 1; Vic Freeman 1 0; Derek Goodwin 0 1
+1962: D. Goodwin 2 0; G. Apps 1 0; Tony Burrows 1 0; Dave Dixon 1 0; Valentine Du Buisson 1 0; J. Fordyce 1 0; V. Freeman 1 0; Herbert Hunter 1 0; Eddie Meade 1 0; M. Morris 1 0; J. Preston 1 0; Peter Wright 0 1
+1961: V. Du Buisson 1 0; John Hemsley 1 0
+1960: Eddie Meade 2 0; S. Humphrey 1 0; Lambert 1 0; Hugh Maude 1 0
+1959: R. Martin 2 0; E. Beeton 1 0; Frank Coulstock 1 0; D. Goodwin 1 0; Anthony Hazeldine 1 0; J. Hemsley 1 0; S. Humphrey 1 0; William Littler 1 0; Eddie Meade 1 0; Jack Mason 0 1
+1957: Valentine Du Buisson 2 0; Jim Lambert 1 0; Eddie Meade 1 0
+1956: Eddie Meade 3 0; V. Du Buisson 2 0; H. Hunter 2 0; J. Lambert 1 0; Richard Mayes 1 0; William S Merryfield 1 0
+1955: Valentine Du Buisson 2 0; R. Stapley 2 0; G. Butcher 1 0; D. Goodwin 1 0; Alan Hill 1 0; R. Hill 1 0; H. Hunter 1 0; D. Lambert 1 0; H. Maude 1 0; Eddie Meade 1 0; Derek Goodwin 0 1
+1954: Dixon 2 0; Myres 2 0; Herbert Hunter 1 0; Hugh Maude 1 0; G. Seale 1 0
 1953: Eddie Meade 3 0
-1952: D. Goodwin 13 0; D. Lambert 11 0; Eddie Meade 11 0
-1950: Eddie Meade 10 0
-1948: F. Coulstock 3 0; D. Tippitt 3 0
-1947: F. Coulstock 14 0; D. Goodwin 10 0
-1939: Viscount Hardinge 3 0; D.R. Hoblyn 3 0
-1938: A.G. Pawson 12 0; Eddie Meade 11 0
-1937: F. Coulstock 12 0; W.G. Goodwin 12 0
-1936: Eddie Meade 9 1
-1935: W.G. Goodwin 10 0
-1934: H.H. Corley 18 0; W.G. Goodwin 18 0; D. Goodwin 14 0
-1933: W.G. Goodwin 22 0; Will Faircloth 15 0; D. Goodwin 10 0
-1929: W.G. Goodwin 15 0
-1928: C. Harris 8 0
-1926: W.G. Goodwin 8 0
-1925: W.G. Goodwin 15 0
-1924: W.G. Goodwin 12 0
-1922: Hon. A. Hardinge 4 0; A. Minturn 4 0
-1921: W.G. Goodwin 4 0
-1912: J.M. Farrington 6 0; R. Yeoman 6 0
-1907: R. Yeoman 7 0
-1906: A. Izzard 9 0
-1905: J.M. Farrington 8 0
-1904: S. Burchett 5 0
-1902: G. Ashmore 6 0
-1901: J.M. Farrington 15 0; E. Baker 12 0
-1900: A. Izzard 10 0
-1899: E. Baker 7 0
-1898: R. Baggellay 7 0
-1897: E. Baker 7 0
-1896: G. Edwards 6 0; A. Page 6 0; J. Tate 6 0; H. Taylor 6 0
-1895: E. Baker 8 0; A.A. Farrington 8 0
-1894: E. Baker 8 0; J.M. Farrington 8 0
-1893: A. Hayward 7 0
-1892: E. Baker 7 0
-1887: A. Skyes 7 0
-1885: W. Duke 4 0; T. Duke 4 0
-1884: H. Foster 3 2; H. Taylor 5 0
-1883: A. Constable 4 0; J. Sturgess 4 0
-1882: G. Faircloth 3 0
-1881: C. Draper 3 0
-1876: Hon. A. Hardinge 4 0
-1875: E.H. Hills 10 0
-1874: Hon. H. Hardinge 4 0; H. Taylor 4 0; Wickham 4 0; H. Foster 4 0
-1873: E. Ovenden 3 1
-1855: A. Bartholomew 5 0`;
+1952: D. Goodwin 13 0; D. Lambert 11 0; Eddie Meade 11 0; H. Hunter 9 0; R. Martin 9 0; D. Myers 8 0; G. Seale 8 0; W. Apps 5 0; J. Fitzjohn 5 0; R. Dixon 4 0; R. Stapley 4 0; J. Lambert 4 0; D. Kirkwood 3 0; J. Du Buisson 2 0; V. Du Buisson 2 0; W. Fuller 2 0; W.G. Goodwin 2 0; M. Skinner 2 0; D. Abrams 1 0; J. Barr Sim 1 0; F. Coulstock 1 0; R. Faircloth 1 0; G. Fenner 1 0; L. Goater 1 0; L. Hartfield 1 0; A. Hill 1 0; S. Humphrey 1 0; R.M. Little 1 0; D. Towner 1 0; F. Wiles 1 0
+1951: G. Hill 2 0; J. Coulstock 1 0; M.C. Cowdrey 1 0; C.J. Page 1 0; H. Stichman 1 0
+1950: Eddie Meade 10 0; A. Hill 7 0; D. Goodwin 5 0; H. Hunter 5 0; F. Coulstock 4 0; V. Du Buisson 3 0; W. Fuller 3 0; R. Hill 3 0; R. Martin 3 0; R. Stapley 3 0; G. Seale 3 0; R. Buchaman 2 0; W. Dixon 2 0; D. Kirkwood 2 0; H.P. Pawson 2 0; R. Ames 1 0; W. Apps 1 0; P. Du Buisson 1 0; M. Fenner 1 0; R. Fredericks 1 0; W.G. Goodwin 1 0; J. Owen 1 0; H. Stichman 1 0; P. Webb 1 0
+1948: F. Coulstock 3 0; D. Tippitt 3 0; D. Goodwin 3 0; P. Dubison 2 0; W. Fuller 2 0; S. Fredericks 1 0; F. Fredericks 1 0; R. Fredericks 1 0; J. Fuller 1 0; L. Goater 1 0; W.G. Goodwin 1 0; A. Hazeldine 1 0; R. Martin 1 0; R. Stapley 1 0; G. Tippitt 1 0
+1947: F. Coulstock 14 0; D. Goodwin 11 0; R. Martin 10 0; W. Fuller 9 0; Eddie Meade 9 0; A.G. Pawson 6 0; R. Fredericks 4 0; L. Goater 4 0; R.A. Hoblyn 4 0; M. Kemp 4 0; W.G. Goodwin 3 0; D.R. Hoblyn 3 0; P. Wort 3 0; V. Du Buisson 2 0; P. Du Buisson 2 0; A. Hill 2 0; R. Hill 2 0; G. Tippitt 2 0; F. Turnbull 2 0; J. Turnbull 2 0; P. Wart 2 0; N. Butcher 1 0; Dr Dods 1 0; D. Fredericks 1 0; F. Fuller 1 0; J. Fuller 1 0; N. Hardinge 1 0; A. Hazeldine 1 0; P. Hollingworth 1 0; J. Lambert 1 0; J. Latter 1 0; G. Offen 1 0; G. Seale 1 0
+1941: Col Mannering 2 0; W. Fuller 1 0; Latter 1 0; A. Mee 1 0; T. Pawson 1 0; J. Ray 1 0
+1940: Daimond 1 0; G. Diamond 1 0; W. Fuller 1 0; L. Goater 1 0; A.G. Pawson 1 0
+1939: Viscount Caryl Hardinge 3 0; D.R. Hoblyn 3 0; A.G. Pawson 2 0; R. Dannlor 1 0; W.C. Fles 1 0; R. Hawkins 1 0; D.R.A. Hoblyn 1 0; R.M. Little 1 0
+1938: A.G. Pawson 12 0; Eddie Meade 11 0; F. Coulstock 8 0; W.G. Goodwin 8 0; G. Harman 7 0; D. Goodwin 6 0; F. Fenner 5 0; L. Goater 5 0; R.M. Little 5 0; W. Fuller 4 0; D.R. Hoblyn 4 0; H.P. Pawson 4 0; W. Towner 4 0; Captain Hawkins 3 0; D.R.A. Hoblyn 3 0; G. Seale 3 0; M. Blake 3 0; H. Harman 2 0; H. Pawson 2 0; R. Postill 2 0; E. Wood 2 0; C.H. Knott 2 0; E. Bowler 1 0; W. Boyer 1 0; B. Butcher 1 0; R. Butcher 1 0; D. Chandler 1 0; P. Goater 1 0; Viscount Caryl Hardinge 1 0; E. Hills 1 0; R.A. Hoblyn 1 0; H. Jordan 1 0; H. Manwaring 1 0; R. Martin 1 0; G. Pritchard 1 0; F. Tattersall 1 0; A.H. Pawson 0 1
+1937: F. Coulstock 12 0; W.G. Goodwin 12 0; Eddie Meade 9 0; D. Goodwin 9 0; D.R. Hoblyn 7 0; F. Fenner 5 0; A.G. Pawson 5 0; L. Goater 3 0; R. Hawkins 3 0; Captain Hawkins 3 0; R.A. Hoblyn 3 0; H. Manwaring 3 0; G. Manwairing 3 0; A.S. Pawson 3 0; S. Stacey 3 0; J. Fenner 2 0; G. Seale 2 0; Buston 1 0; J. Fitzjohn 1 0; R.G.T. Hawkins 1 0; H. Pawson 1 0; A.H. Pawson 1 0; R. Turnbull 1 0
+1936: Eddie Meade 9 1; D. Goodwin 8 0; L. Goater 7 0; F. Coulstock 6 0; Captain Hawkins 6 0; R. Hawkins 6 0; W.G. Goodwin 5 0; H. Goodwin 5 0; A.S. Pawson 4 0; S. Stacey 4 0; W. Fuller 3 0; D.R. Hoblyn 3 0; J. Lambert 3 0; G. Seale 3 0; F. Fenner 2 1; Benjamin 2 0; K. Harman 2 0; Jdc Hawkins 2 0; R.M. Little 2 0; Viscount Caryl Hardinge 1 1; J. Champion 1 0; Will Faircloth 1 0; P. Goater 1 0; R.G.T. Hawkins 1 0; J.W. Hawkins 1 0; C.S. Hawkins 1 0; W. Holland 1 0; Lord Hyde 1 0; D. Lister 1 0; K. Little 1 0; A.G. Pawson 1 0; V. Standridge 1 0; P. Thompson 1 0
+1935: W.G. Goodwin 11 0; D.R. Hoblyn 7 0; S. Stacey 7 0; E. Wood 6 0; R. Hawkins 6 0; Viscount Caryl Hardinge 6 0; F. Coulstock 5 0; Captain Hawkins 5 0; F. Fenner 4 0; Eddie Meade 4 0; G. Faircloth 3 0; L. Goater 3 0; D. Goodwin 3 0; C. Hake 3 0; H.P. Pawson 3 0; W. Ashley 2 0; H.H. Corley 2 0; K. Harman 2 0; J.W. Hawkins 2 0; J.C. Hawkins 2 0; K.K. Homan 2 0; R.M. Little 2 0; T. Pawson 2 0; C. Theobald 2 0; A.G. Pawson 2 0; K. Calcutt 2 0; G.W.J. De Malter 1 0; W. Faircloth 1 0; C. Harris 1 0; A. Herbert 1 0; Jim Lambert 1 0; K. Little 1 0; G.V. Mainwaring 1 0; S. Maniman 1 0; E. Orpin 1 0
+1934: W.G. Goodwin 19 0; H.H. Corley 18 0; D. Goodwin 14 0; T. Hollington 9 0; S. Stacey 9 0; R.M. Little 8 0; K. Little 8 0; Captain Hawkins 6 0; F. Faircloth 6 0; F. Allister 4 0; W. Ashley 4 0; C. Harris 4 0; G. Beville 3 0; F. Coulstock 3 0; E. Harris 3 0; E. Orpin 3 0; C. Theobald 3 0; E. Andrews 2 0; Burkhead 2 0; R. Claydon 2 0; Eddie Meade 2 0; W. Towner 2 0; P. Winter 2 0; Calcult 1 0; G. Champange 1 0; F. Day 1 0; H. Goodwin 1 0; C. Hake 1 0; K. Harman 1 0; J.W. Hawkins 1 0; H. Office 1 0; P. Wickens 1 0; E. Wood 1 0; G. Wright 1 0
+1933: W.G. Goodwin 24 0; Will Faircloth 15 0; D. Goodwin 10 0; S. Stacey 8 0; Eddie Meade 6 0; N. Butcher 5 0; F. Coulstock 5 0; K. Little 5 0; L. Goater 5 0; H.H. Corley 4 0; C. Harris 4 0; Captain Hawkins 4 0; F. Lambert 4 0; R.M. Little 4 0; Viscount Caryl Hardinge 4 0; C. Wecks 4 0; E. Wood 4 0; T. Hollington 3 0; G. Seale 3 0; H. Stephens 3 0; F. Faircloth 3 0; E. Holmes 2 0; K. Horman 2 0; H. Office 2 0; Bush 1 0; Calcult 1 0; Cowell 1 0; G.W.J. De Malter 1 0; D. Equlin 1 0; G. Faircloth 1 0; H. Faircloth 1 0; F. Fenner 1 0; D.G. Goodwin 1 0; Major Hardinge 1 0; E. Harris 1 0; Hubbard 1 0; J. Lambert 1 0; Lowmen 1 0; R. Phillips 1 0; E. Sall 1 0; Wibley 1 0; W. Wickens 1 0; J. Wood 1 0
+1929: W.G. Goodwin 15 0; E. Jaycock 8 0; C. Harris 7 0; L. Goater 6 0; Viscount Caryl Hardinge 6 0; W. Towner 5 0; C. Chapman 3 0; F. Coulstock 3 0; C. Dawes 3 0; A. Edwards 3 0; E.W. Levin 3 0; S. Wiles 3 0; E. Cole 2 0; N. Edwards 2 0; Captain Hawkins 2 0; J. Mapston 2 0; S. Stacey 2 0; C. Weekes 2 0; W. Wickens 2 0; C.W. Denning 1 0; W. Faircloth 1 0; F. Fenner 1 0; W. Fenner 1 0; T. Jaycock 1 0; Jim Lambert 1 0; T. Simmons 1 0; F. Smith 1 0; J. Stubbings 1 0; C. Theobald 1 0; H. Tompsett 1 0; S. Walker 1 0
+1928: C. Harris 8 0; L. Goater 7 0; Captain Hawkins 7 0; W.G. Goodwin 6 0; J. Pocock 5 0; F. Coulstock 4 0; J. Ray 4 0; F. Walker 4 0; F. Fenner 3 0; E. Jaycock 3 0; S. Walker 2 0; W. Wickens 2 0; W. Ashby 1 0; H. Chapman 1 0; A. Edwards 1 0; T. Simmons 1 0; S. Stacey 1 0; W. Towner 1 0
+1926: W.G. Goodwin 8 0; A. Hartridge 7 0; S. Stacey 7 0; C. Harris 6 0; N. Edwards 5 0; L. Goater 5 0; H. Chapman 4 0; F. Fenner 4 0; F. Wiles 4 0; J. Pocock 3 0; C. Taylor 3 0; R. Chandler 1 0; C. Cole 1 0; A. Edwards 1 0; W. Fenner 1 0; P. Goater 1 0; P. Hollingworth 1 0; Jaycock 1 0; Jim Lambert 1 0; C. Scott 1 0; G. Smith 1 0; H. Tompsett 1 0; W. Towner 1 0; W. Wickens 1 0
+1925: W.G. Goodwin 15 0; H. Chapman 7 0; C. Harris 7 0; F. Fenner 6 0; J. Pocock 6 0; Jim Lambert 5 0; L. Goater 4 0; T. Simmons 4 0; J. Turner 4 0; C. Dawes 3 0; H. Tompsett 3 0; R. Chandler 2 0; C. Chapman 2 0; F. Coulstock 2 0; P. Gaston 2 0; A. Gregsby 2 0; A. Painter 2 0; S. Stacey 2 0; W. Towner 2 0; M. Blake 1 0; E. Coulstock 1 0; S. Stafford 1 0; A. Stone 1 0; S. Stuchland 1 0
+1924: W.G. Goodwin 12 0; C. Harris 7 0; F. Cox 6 0; S. Stacey 6 0; H. Chapman 4 0; F. Fenner 4 0; J. Turner 4 0; F. Vizard 4 0; F. Coulstock 3 0; A. Coulstock 3 0; A. Minturn 3 0; W. Towner 3 0; A. Edwards 2 0; L. Goater 2 0; W. Holland 2 0; J. Pocock 2 0; C. Scott 2 0; F. Turner 2 0; C. Chapman 1 0; Frank Coulstock 1 0; T. Godley 1 0; T. Hartridge 1 0; A. Painter 1 0; Richard Scott 1 0; R. Scott 1 0; W. Skinner 1 0; L. Waddington 1 0; R. Wiles 1 0
+1922: Hon. Arthur Hardinge 4 0; A. Minturn 4 0; F. Wiles 4 0; F. Coulstock 3 0; J. Fenner 3 0; C. Harris 3 0; W. Taylor 3 0; F. Fenner 2 0; L. Goater 2 0; W. Holland 2 0; Major Hume 2 0; S. Merriman 2 0; J. Nash 2 0; C. Baker 1 0; E. Baker 1 0; B. Bamblett 1 0; F. Buden 1 0; C. Chapman 1 0; C. Coleman 1 0; F. Cox 1 0; J. Driver 1 0; N. Edwards 1 0; B. Skinner 1 0; A. Skinner 1 0; W. Stapley 1 0; P. Stapley 1 0; J. Stubbings 1 0; W. Theobald 1 0
+1921: W.G. Goodwin 4 0; F. Coulstock 1 0; D. Goodwin 1 0; J. Lambert 1 0
+1912: J.M. Farrington 6 0; R. Yeoman 6 0; E. Baker 4 0; G. Drummond 4 0; G. Goodwin 4 0; H. Baker 3 0; L. Skinner 3 0; T. Turner 3 0; H. Childs 2 0; W. Crouch 2 0; A. Crouch 2 0; D. Drummond 2 0; W. Everest 2 0; A. Faircloth 2 0; W.G. Goodwin 2 0; H. Izzard 2 0; M. Osbourne 2 0; A. Smallcombe 2 0; H. Towner 2 0; J. Waterman 2 0; M. Penfold 1 1; M. Coomber 1 0; E. Diprose 1 0; W. Edgell 1 0; G. Faircloth 1 0; L. Gregory 1 0; Grubb 1 0; S. Hollingworth 1 0; J. Pocock 1 0; G. Ringham 1 0; G. Sichel 1 0; J.E. Talbot 1 0; C. Taylor 1 0
+1909: G. Drummond 1 0; A. Drummond 1 0; J.M. Farrington 1 0; A. Izzard 1 0; G. Moon 1 0
+1908: S. Burchett 1 0; W. Crouch 1 0; F. Eade 1 0; H. Maddocks 1 0
+1907: R. Yeoman 7 0; W.G. Goodwin 5 0; G. Ringham 5 0; H. Maddocks 4 0; W. Wilkins 4 0; G. Faircloth 3 0; S. Burchett 2 0; J.M. Farrington 2 0; G. Moon 2 0; E. Baker 1 0; H. Baker 1 0; C. Bilton 1 0; W. Chandler 1 0; C. Coleman 1 0; G. Drummond 1 0; A. Drummond 1 0; F. Eade 1 0; W. Hollingworth 1 0; H. Izzard 1 0; F. Martin 1 0
+1906: A. Izzard 9 0; E. Baker 5 0; B. Orram 4 0; W. Wilkins 4 0; G. Drummond 3 0; J.M. Farrington 3 0; H. Maddocks 3 0; G. Moon 3 0; G. Ringham 3 0; F. Batchelor 2 0; D. Caton 2 0; W. Crouch 2 0; W. Everest 2 0; G. Ashmore 1 1; W. Hollingworth 1 1; H. Baker 1 0; C. Coleman 1 0; A. Crouch 1 0; A. Drummond 1 0; C. Eade 1 0; A. Faircloth 1 0; F. Fenner 1 0; H. Izzard 1 0; F. Martin 1 0; J. Pocock 1 0; F. Sturgess 1 0; H. Taylor 1 0; R. Yeoman 1 0
+1905: J.M. Farrington 8 0; G. Moon 6 0; G. Drummond 5 0; A. Drummond 5 0; G. Ringham 5 0; A. Izzard 4 0; H. Taylor 4 0; E. Baker 3 0; W.G. Goodwin 3 0; A. Lindridge 3 0; G. Ashmore 2 0; H. Baker 2 0; A. Cosuurallis 2 0; K. Hutchings 2 0; H. Maddocks 2 0; J. Pocock 2 0; R. Yeoman 2 0; P. Baker 1 0; G. Diamond 1 0; D. Drummond 1 0; A. Duke 1 0; F. Eade 1 0; J.G. Goodwin 1 0; G. Goodwin 1 0; Viscount Caryl Hardinge 1 0; R. Mausen 1 0; C. Nicholl 1 0; J. Penfold 1 0; W. Reed 1 0; C. Seymour 1 0; W. Wilkins 1 0; N. Woolley 1 0
+1904: S. Burchett 5 0; A. Drummond 4 0; J.M. Farrington 4 0; Lord Hardinge 4 0; H. Baker 3 0; G. Moon 3 0; G. Ringham 3 0; E. Baker 2 0; A. Crouch 2 0; J.G. Goodwin 2 0; A. Lindridge 2 0; J. Bartholomew 1 0; F. Butcher 1 0; D. Drummond 1 0; G. Drummond 1 0; F. Eade 1 0; A. Howlett 1 0; C. Stonham 1 0; W. Towner 1 0
+1902: G. Ashmore 6 0; A. Duke 3 0; G. Jarrett 3 0; J.M. Farrington 2 0; R. King 2 0; W. Moon 2 0; J. Pocock 2 0; A. Shacker 2 0; B. White 2 0; E. Baker 1 0; F. Eade 1 0; H. Fletcher 1 0; R. Hamilton 1 0; A. Izzard 1 0; G. Ringham 1 0
+1901: J.M. Farrington 15 0; E. Baker 12 0; A. Izzard 9 0; H. Pinchney 9 0; G. Moon 8 1; G. Drummond 8 0; W. Moon 5 0; J. Pocock 5 0; H. Duke 4 0; G. Page 4 0; H. Willoughly 4 0; H. Taylor 3 0; A. Duke 2 0; H. Fletcher 2 0; H. Maddocks 2 0; G. Mason 2 0; M. White 2 0; G. Ashmore 1 0; A.A. Farrington 1 0; A. Foreman 1 0; W. French 1 0; J. Miller 1 0; G. Ringham 1 0; M.A. Streatfield 1 0
+1900: A. Izzard 10 0; W. Moon 8 0; E. Baker 7 0; H. Pinchney 7 0; G. Moon 6 0; H. Fletcher 5 0; F. Martin 4 0; E.G. Atlec 3 0; J.M. Farrington 3 0; H. Maddocks 3 0; O. Taylor 3 0; A. Crouch 2 0; G. Page 2 0; J. Pocock 2 0; F. Butcher 1 0; D. Cater 1 0; D. Caton 1 0; G. Drummond 1 0; A. Duke 1 0; H. Duke 1 0; F. Eade 1 0; Foreman 1 0; W. French 1 0; C. Galloway 1 0; J. Kersley 1 0; G. Ringham 1 0
+1899: E. Baker 7 0; A. Izzard 6 0; A.A. Farrington 5 0; G. Edwards 4 0; G. Moon 4 0; H. Taylor 4 0; R. Baggellay 2 2; H. Fletcher 3 0; A. Page 3 0; F. Butcher 2 0; L. Wiggens 2 0; D. Cater 1 0; D. Caton 1 0; H. Duke 1 0; J.M. Farrington 1 0; F. Freeman 1 0; C. Galloway 1 0; J. Kersley 1 0; G. Penfold 1 0; A. Seale 1 0; H. Wadd 1 0; G. Mason 0 1
+1898: R. Baggellay 7 0; A. Foreman 5 0; E. Baker 4 0; F. Butcher 3 0; G. Moon 3 0; A.A. Farrington 2 0; H. King 2 0; R. Ashby 1 0; G. Edwards 1 0; N. Gower 1 0; A. Izzard 1 0; J. Kersley 1 0; R. Landridge 1 0; G. Mason 1 0; W. Moon 1 0; O. Page 1 0; W. Towner 1 0; L. Yeoman 1 0
+1897: E. Baker 6 1; H. Taylor 5 0; J.M. Farrington 4 0; G. Moon 3 0; A. Page 3 0; C. Pocock 3 0; C. Broad 2 0; G. Drummond 2 0; A. Foreman 2 0; W. Seale 2 0; G. Snagelle 2 0; A. Stone 2 0; J.D. Broad 1 0; F. Butcher 1 0; D. Connor 1 0; H. Duke 1 0; G. Edwards 1 0; G. Grubb 1 0; W. Izzard 1 0; R. King 1 0; A. Seale 1 0; W. Towner 1 0
+1896: G. Edwards 6 0; A. Page 6 0; J. Tate 6 0; H. Taylor 5 0; E. Baker 4 0; W. Weller 3 1; J.M. Farrington 3 0; H. Parkinson 3 0; G.H. Arundell 2 0; F. Butcher 2 0; O. Page 2 0; J.D. Broad 2 0; J. Atkinson 1 0; R.S.L. Boulten 1 0; E. Butcher 1 0; H. Constable 1 0; H. Duke 1 0; A.A. Farrington 1 0; F. Fergusson 1 0; Hon. Arthur Hardinge 1 0; R. King 1 0; W. Wilkins 1 0
+1895: E. Baker 8 0; A.A. Farrington 8 0; J. Tate 6 0; W. Izzard 5 0; H. Taylor 5 0; A. Foreman 3 0; J.D. Broad 2 0; H. Constable 2 0; J.M. Farrington 2 0; F.R. Lowe 2 0; E. Warner 2 0; H. Duke 1 0; G. Everest 1 0; W. Everest 1 0; H.M. Hanks 1 0; J. Izzard 1 0; C. Pocock 1 0; F. Sturgess 1 0; W. Weller 1 0
+1894: E. Baker 8 0; J.M. Farrington 8 0; J.D. Broad 6 0; E. Coulstock 3 0; W. Izzard 3 0; W. Steadman 3 0; A. Constable 2 0; J. Izzard 2 0; J. Tate 2 0; E. Warner 2 0; H. Constable 1 0; P. Constable 1 0; G. Everest 1 0; H. Farrington 1 0; A. Foreman 1 0; A. Galloway 1 0; R. King 1 0; F.R. Lowe 1 0; J. Mayfoot 1 0; G. Moon 1 0; G. Nye 1 0; F. Sturgess 1 0; H. Taylor 1 0
+1893: A. Hayward 7 0; E. Baker 5 0; A. Foreman 3 0; H. Taylor 3 0; E. Blackburn 2 0; E. Coulstock 2 0; G. Moon 2 0; W. Towner 2 0; L. Blackman 1 0; R. Cator 1 0; A. Constable 1 0; A.A. Farrington 1 0; W. Steadman 1 0; J. Sturgess 1 0; R. Towner 1 0; C. Wheeler 1 0; M. Wheeler 1 0; W. Wilkins 1 0
+1892: E. Baker 7 0; J. Atkinson 4 0; R. Cator 4 0; Hon. G. Hardinge 4 0; G. Moon 3 0; J.M. Farrington 2 0; A. Foreman 2 0; A. Hayward 2 0; R. Moore 2 0; J. Newick 2 0; S.E. Appleton 1 0; D. Cator 1 0; E. Cator 1 0; E. Coulstock 1 0; A.A. Farrington 1 0; A. Galloway 1 0; B. Howard 1 0; A. Izzard 1 0; G. Lambert 1 0; Lee 1 0; W. Playfoot 1 0; C. Wheeler 1 0; W. Wilkins 1 0; G. Nye 0 1
+1891: H. Duke 2 0; A.A. Farrington 2 0; G. Moon 2 0; J. Mylne 2 0; Rev Wild 2 0; Hon. G. Hardinge 2 0; A. Izzard 1 0
+1887: A. Skyes 7 0; J. Sturgess 3 0; W. Duke 2 0; J. Hale 2 0; J.S. Hall 2 0; A. Foreman 1 0; R. Moore 1 0; A. Towner 1 0; W. Towner 1 0
+1886: H. Pocock 2 0; J. Duke 1 0; R. Moore 1 0; H. Taylor 1 0
+1885: W. Duke 4 0; T. Duke 4 0; J. Crowhurst 2 0; W. Draper 2 0; H. Duke 2 0; A. Duke 2 0; H. Faircloth 2 0; J. Hale 2 0; G. Howlett 2 0; J. Sturgess 2 0; W. Ovenden 1 0; R. Overton 1 0; C. Pocock 1 0; M. Streatfield 1 0; H. Taylor 1 0; A. Towner 1 0; Rev Wild 1 0
+1884: H. Taylor 5 0; H. Foster 3 2; T. Duke 3 0; J. Sturgess 3 0; Rev Wild 3 0; H. Day 2 0; W. Duke 2 0; H. Eade 2 0; J. Hale 2 0; G. Handcock 2 0; J.W. Little 2 0; A. Towner 2 0; A. Doubell 1 0; W. Draper 1 0; J. Fleming 1 0; F. Hale 1 0; G. Ingram 1 0; Sid Martin 1 0; S. Martin 1 0; R. Moore 1 0; E. Ovenden 1 0; W. Turner 1 0
+1883: A. Constable 4 0; J. Sturgess 4 0; H. Day 3 0; C. Draper 3 0; J. Crouch 2 0; S. Martin 2 0; H. Taylor 2 0; A. Turner 2 0; J. Crowhurst 1 0; J. Draper 1 0; G. Izzard 1 0; R. Moore 1 0; S. Sherwood 1 0; R. Towner 1 0
+1882: G. Faircloth 3 0; R. Moore 2 0; E. Ashby 1 0; H. Blackwell 1 0; A. Constable 1 0; F. Crouch 1 0; J. Crouch 1 0; H. Faircloth 1 0
+1881: C. Draper 3 0; F. Crouch 2 0; H. Faircloth 2 0; H. Towner 2 0; A. Weight 2 0; G. Avery 1 0; W. Barker 1 0; A. Constable 1 0; W. Edwards 1 0; W. Ingram 1 0; S. Martin 1 0; A. Moore 1 0; T. Parker 1 0; H. Skelches 1 0; F. Tillman 1 0; T. Welfare 1 0
+1876: Hon. Arthur Hardinge 4 0; G. Crouch 3 0; F. Ingram 2 0; R.A. Boissierby 1 0; F. Budger 1 0; A.A. Cocksane 1 0; H. Draper 1 0; T. Duke 1 0; F. Duke 1 0; Faircloth 1 0; Hon. H. Hardinge 1 0; A.F. Hills 1 0; L. Martin 1 0; H. Pocock 1 0; C. Powell 1 0; H. Streatfield 1 0; H. Taylor 1 0; E.H. Hills 0 1
+1875: E.H. Hills 10 0; Hon. Arthur Hardinge 5 0; A.F. Hills 5 0; H. Taylor 5 0; Hon. Charles Hardinge 4 0; H. Draper 3 0; A. Duke 3 0; Hon. H. Hardinge 3 0; A. Ramsdon 3 0; F. Bates 2 0; E. Ovenden 2 0; Hon. H. Sidney 2 0; R.H. Taylor 2 0; G. Crouch 1 1; Barden 1 0; C. Cuicliffe 1 0; W. Draper 1 0; T. Duke 1 0; F.W. Elens 1 0; H. Faircloth 1 0; J. Faircloth 1 0; T. Faircloth 1 0; W. Foster 1 0; F. Ingram 1 0; Eoyan Ovenden 1 0; H. Pocock 1 0; C. Powell 1 0; A. Streatfield 1 0; C.S. Williams 1 0
+1874: Hon. H. Hardinge 4 0; H. Taylor 4 0; Wickham 4 0; H. Foster 3 0; F. Arnold 2 0; T. Faircloth 2 0; Foster 2 0; Hon. Charles Hardinge 2 0; A.F. Hills 2 0; S. Nye 2 0; Ovenden 2 0; Hon. W. Sidney 2 0; R.H. Taylor 2 0; W. Foster 1 0; E.H. Hills 1 0; E. Nye 1 0; Hon. A. Sidney 1 0; T. Williams 1 0
+1873: E. Ovenden 3 1; F. Haslett 3 0; M.H. Taylor 3 0; H. Taylor 3 0; F. Arnold 2 0; W. Chandler 2 0; Hon. H. Hardinge 2 0; A.F. Hills 2 0; E.H. Hills 2 0; Hon. H. Sidney 2 0; Hon. P. Sidney 2 0; G. Wynuham 2 0; A. Streatfield 1 1; T. Faircloth 1 0; Hon. Charles Hardinge 1 0; M. Nye 1 0; T. Perace 1 0; C. Powell 1 0
+1855: A. Bartholomew 5 0; A. Arnold 2 0; W. Luck 2 0; S. Powell 2 0; J. Duke 1 0; G. Martin 1 0; R.J. Streatfield 1 0
+1850: J. Duke 2 0; H. Taylor 2 0; A. Bartholomew 2 0; J. Coppinger 1 0; C. Foster 1 0`;
 
 // Wicket-keeping honours: one line per year, "Name catches stumpings" separated by ";". Total is worked out on the site.
-const KEEPING_RAW=`2026: Alex Banks 8 5
-2025: Alex Banks 14 7; Jules Bass-Gualbert 13 2
-2024: Alex Banks 13 7; Graham Nicholls 9 4
-2023: Alex Banks 14 11
-2022: Alex Banks 19 9; Keith Stone 10 4
-2021: Alex Banks 9 12; Keith Stone 12 9
-2020: Keith Stone 16 5; Alex Banks 6 6
-2019: Keith Stone 7 6
-2018: Sean Alexander 14 3; Alex Banks 5 11
-2017: Alex Banks 9 9
-2016: Eltheo Vandermeulan 8 6
-2015: Peter Lyddon 7 3
-2014: Richard Banks 13 10; Alex Banks 13 10
-2013: Richard Banks 9 4; Joe Drown 12 0
-2012: Graham Nicholls 6 10; Richard Banks 7 8
-2011: Richard Banks 12 3; Joe Drown 12 2; Graham Nicholls 2 8
-2010: Richard Banks 21 8; Joe Drown 11 0
-2009: Richard Banks 19 8; Michael Koster 16 6
-2008: Richard Banks 6 5
-2005: Richard Banks 5 0
+// Every player who kept wicket in a season (club season stats files, Dec 2026). Spell a player's name the same way every season: Club totals add up by name.
+const KEEPING_RAW=`2026: Alex Banks 8 5; Harry Scott 5 1; Neil Hudson 4 2; Tilly Bridger-Wood 2 2; Alexander Irens 2 2; Gaurav Shanker 2 2; James Mullender 3 0; Jules Bass-Gualbert 2 0; Henry Brown 2 0; Theo Rimmer 1 1; Joe Bradley 1 1; Georgia Boutland 1 1; Graham Nicholls 1 1; Charlie Scott 1 0; Peter Lyddon 1 0; Ashraf Chaudhry 1 0; Jonathan Gillespie 1 0; Jemima French 1 0; George Lawrence 1 0; Charlie Smith 1 0
+2025: Alex Banks 14 7; Jules Bass-Gualbert 13 2; Gavin Richardson 5 1; Gaurav Shanker 4 1; Theo Rimmer 3 1; Kit Rawlins 3 0; Ashraf Chaudhry 0 3; Neil Hudson 1 1; Charlie Rowe 1 1; Ashutosh Gupta 0 2; Graham Nicholls 0 2; Jake Cheesman 1 0; Joe Bradley 1 0; Bibi Calvocoressi 1 0; Harry Scott 1 0; Edward Brincat 1 0; Alice Lawrence 1 0; Richard Banks 1 0; Tilly Bridger-Wood 1 0; Ellis Douglas 1 0; Charlie Smith 1 0; James Mullender 0 1; Grace Brincat 0 1; Shivaan De Silva 0 1
+2024: Alex Banks 13 7; Graham Nicholls 9 4; Tilly Bridger-Wood 6 0; Richard Banks 4 2; Ashraf Chaudhry 2 2; Neil Hudson 1 3; Peter Lyddon 1 3; Grace Brincat 1 0; Stanley Nicholson 1 0; Jasper Bridger-Wood 1 0; Charlie Smith 1 0; Dave Martin 1 0; Oliver Nickoll 1 0; George Stenhouse 1 0; Andy Zaltzman 1 0; Ellis Douglas 0 1
+2023: Alex Banks 14 11; Tilly Bridger-Wood 3 2; Horace Zaltzman 3 1; Grace Brincat 3 0; Stanley Nicholson 2 1; Alexander O'Shea 2 1; Theo Rimmer 2 0; Neil Hudson 1 1; Peter Lyddon 1 1; Keith Stone 1 1; Andy Zaltzman 1 1; Graham Nicholls 0 2; Trev Bayley 0 2; Richard Banks 0 2; Rory Calvocoressi 1 0; Zac Howes 1 0; Raj Gupta 1 0; Dhruvin Patel 0 1
+2022: Alex Banks 19 9; Keith Stone 10 4; Graham Nicholls 4 2; Ashraf Chaudhry 1 3; Ollie Horner 2 1; Jake Cheesman 2 0; Tilly Bridger-Wood 1 1; Peter Lyddon 0 2; Florence York 1 0; Alexander O'Shea 1 0; Grace Brincat 1 0; Kobi Smith 1 0; Mike Severn 1 0
+2021: Keith Stone 12 9; Alex Banks 9 12; Barney Scott 3 4; Ashutosh Gupta 4 0; Graham Nicholls 0 4; Jake Cheesman 2 0; Mark Alexander 0 2; Jago Henderson 1 0; Adam Pooley 1 0; Theo Calvocoressi 0 1; Charlie Williams 0 1; Ashraf Chaudhry 0 1; Alexander O'Shea 0 1
+2020: Keith Stone 16 5; Alex Banks 6 6; Steven Alexander 3 1; Jules Bass-Gualbert 2 0; Graham Nicholls 0 2; Charlie Williams 0 2; Jake Cheesman 0 1
+2019: Keith Stone 7 6; Charlie Williams 4 4; Barney Scott 1 4; Jake Cheesman 1 3; Steven Alexander 0 4; Alex Banks 2 1; Alexander McDonald 2 0; Graham Nicholls 1 0; Iain Jones 1 0; Jules Bass-Gualbert 1 0; Thomas Allen 1 0; Clive Croft 0 1
+2018: Sean Alexander 14 3; Alex Banks 5 11; Stephen Lowe 4 3; Graham Nicholls 3 0; Richard Banks 2 1; Dominic Barnes 2 1; Billy Daus 1 2; Alexander McDonald 2 0; Iain Jones 2 0; Barney Scott 0 2; Adam Pooley 1 0; Charlie Williams 0 1
+2017: Alex Banks 9 9; Richard Banks 5 3; Sean Alexander 7 0; Iain Jones 1 5; Dominic Barnes 2 2; Stephen Lowe 0 3; Ben Browning 1 0; Graham Nicholls 1 0; Barney Scott 1 0; Billy Daus 1 0; Steven Alexander 0 1; Peter Lyddon 0 1
+2016: Eltheo Vandermeulan 8 6; Richie Rudden 7 2; Dominic Barnes 6 2; Iain Jones 3 4; Marcus Reedler-Fairclough 4 1; Graham Nicholls 3 2; Ben Browning 1 3; Ollie Kirwan 1 1; Scott Duggan 1 1; Alex Banks 0 1
+2015: Peter Lyddon 7 3; Miguel Cordosa 5 1; Richard Banks 4 1; Dominic Barnes 4 1; Graham Nicholls 2 3; Ben Browning 3 0; Iain Jones 3 0; John Suart 0 1
+2014: Richard Banks 13 10; Alex Banks 7 3; Ben Browning 2 3; Graham Nicholls 3 1; Peter Lyddon 1 1
+2013: Richard Banks 9 4; Joe Drown 12 0; Graham Nicholls 2 0; Alex Banks 1 1; Ben Browning 1 0; Richie Rudden 1 0; Peter Langman 0 1; Alan Parry 0 1
+2012: Graham Nicholls 6 10; Richard Banks 7 8; Joe Drown 4 1; Alex Banks 3 1
+2011: Richard Banks 12 3; Joe Drown 12 2; Graham Nicholls 2 8; Andrew Sharp 2 0; Mike Croft 0 2; Tim Elliott 1 0; Harry Cloke 1 0; Jerry Cummins 1 0; Bob Deller 1 0; Peter Lyddon 1 0; Fred Roberts 1 0
+2010: Richard Banks 21 8; Joe Drown 11 0; Graham Nicholls 3 5; Michael Koster 0 3; Roy Axtell 1 0; Richie Rudden 1 0; Mike Croft 1 0; Harry Cloke 1 0
+2009: Richard Banks 19 8; Michael Koster 16 6; Graham Nicholls 3 0; Will Street 1 1; Simon Hockley 1 0
+2008: Richard Banks 6 5; Richie Rudden 6 0; Pat Brown 2 0; Simon Hockley 0 2; Mike Smith 1 0; Michael Koster 0 1
+2007: David Smith 1 0; Rob Hunter 1 0; S. Hockley 0 1; J. Bone 0 1
+2006: Richie Rudden 1 1; Richard Watters 0 1
+2005: Richard Banks 5 0; Banks 5 0
+2004: Mike Smith 1 0
+1999: R. Hunter 1 0; Jim Littlechild 0 1
+1998: Jack Care 1 0
+1997: R. Good 2 0; Jim Littlechild 1 0; H. Zaltzman 1 0
+1995: I. Seath 2 0; Jim Littlechild 0 1
+1994: Jim Littlechild 2 0; Colin Wicks 1 0; Nick Byrne 0 1
+1993: John Hicks 1 0; Richard Watters 1 0
+1991: Robertson 2 0; Peter Anderson 1 0; Richard Watters 0 1
+1990: Nick Irens 2 0; Martin Fenner 1 0; P. Grayland 1 0
 1989: Richard Watters 3 0
-1988: Jim Littlechild 4 0
-1983: Dave Dixon 5 1
-1981: Richard Watters 1 2
-1967: D. Goodwin 7 0; Richard Watters 5 2
-1965: Dave Dixon 3 9
-1964: D. Goodwin 5 4
-1959: D. Goodwin 1 3
-1952: D. Goodwin 9 5
-1950: A.G. Pawson 4 15
-1947: A.G. Pawson 0 8
-1938: A.S. Pawson 0 11
-1937: A.G. Pawson 4 1
-1936: A.S. Pawson 0 7
-1935: A.G. Pawson 1 7
+1988: Jim Littlechild 4 0; P. Grayland 1 2; Nick Irens 1 1; Anthony Nicholson 0 1
+1987: Jim Littlechild 2 0
+1985: Richard Watters 0 2; Jim Littlechild 1 0; John Hicks 1 0; Alan Robertson 0 1
+1984: John Hicks 2 0; Richard Watters 2 0
+1983: Dave Dixon 5 1; Jim Littlechild 2 1; Peter Huxford 2 0; John Darby 0 2; Richard Watters 1 0; P. Huxford 0 1; A. Robertson 0 1
+1982: Richard Watters 1 0
+1981: Richard Watters 1 2; Jim Littlechild 0 2; Dave Dixon 0 1; John Darby 0 1; Nick Irens 0 1
+1980: David Lock 1 0
+1979: Dave Dixon 1 0
+1978: Dave Dixon 1 1
+1977: Dave Dixon 1 0
+1976: Dave Dixon 2 0
+1975: Dave Dixon 1 0
+1973: Dave Dixon 0 1
+1971: Dave Dixon 1 0
+1970: Richard Watters 0 1
+1969: Dave Dixon 2 0
+1967: D. Goodwin 7 0; Richard Watters 5 2; Dave Dixon 2 4; W. Apps 1 0; R. Watters 1 0; K. Mills 0 1; E. Watters 0 1
+1966: R. Watters 0 1
+1965: Dave Dixon 3 9; D. Goodwin 3 3; Derek Goodwin 1 1; R. Watters 0 2
+1964: Dave Dixon 7 3; D. Goodwin 5 4; C. Clarke 0 1
+1962: Peter Wright 2 0
+1961: D. Goodwin 1 0
+1960: Goodwin 0 2; Dave Dixon 1 0
+1959: D. Goodwin 1 3; Martin Skinner 2 0
+1955: Derek Goodwin 0 1
+1954: Robert Dixon 0 1
+1952: D. Goodwin 9 5; R. Martin 0 3; D. Myers 0 1; W.G. Goodwin 0 1
+1950: A.G. Pawson 4 15; R. Martin 1 3; R. Ames 0 2; D. Goodwin 0 1
+1948: D. Goodwin 0 1; A.G. Pawson 0 1
+1947: A.G. Pawson 0 8; A.S. Pawson 0 6; R. Martin 0 2; D.R. Hoblyn 0 1; P. Wort 0 1; J. Fuller 0 1; Viscount Caryl Hardinge 0 1
+1940: A.G. Pawson 1 0
+1939: A.G. Pawson 0 2
+1938: A.G. Pawson 0 11; R.A. Hoblyn 0 1
+1937: A.S. Pawson 4 1; A.G. Pawson 0 4
+1936: A.S. Pawson 0 7; A.G. Pawson 0 3; H.S. Pawson 1 1; F. Fenner 1 0; Will Faircloth 0 1
+1935: A.G. Pawson 1 7; D.R. Hoblyn 0 4; A.S. Pawson 0 1
 1934: H.H. Corley 0 7
-1933: Will Faircloth 0 5
+1933: Will Faircloth 0 5; Viscount Caryl Hardinge 0 3; H.H. Corley 0 2
+1929: E. Jaycock 0 1; Viscount Caryl Hardinge 0 1
 1925: C. Harris 0 3
+1924: C. Harris 0 1; F. Vizard 0 1; Hon. Arthur Hardinge 0 1
+1907: S. Hitchcock 0 1
+1906: A. Izzard 1 0; H. Izzard 0 1
+1904: A. Howlett 0 1
+1900: H. Fletcher 0 1
 1898: H. Taylor 11 4
-1897: H. Taylor 1 2`;
+1897: H. Taylor 1 2
+1893: A. Hayward 0 1
+1892: Hon. G. Hardinge 0 1
+1884: H. Taylor 0 1; J. Sturgess 0 1; H. Faircloth 0 1
+1882: G. Faircloth 0 1
+1881: C. Draper 0 1
+1876: F. Ingram 0 2
+1875: H. Taylor 0 2; H. Godley 0 1
+1873: Hon. H. Hardinge 0 1`;
 
 // Honours board: presidents, chairs and captains. Batting and bowling honours are built in app.js from the lists above.
 // Names printed or handwritten on old team photographs, so they can be found with "Find a name".

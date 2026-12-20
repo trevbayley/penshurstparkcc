@@ -48,8 +48,8 @@ const HONOURS_BOARD=[
  {title:'Bowling Honours',kind:'performance',grouped:true,metric:'wickets',entries:BOWLING_ENTRIES},
  {title:'Batting - Top Scores',kind:'performance',grouped:true,metric:'score',entries:BATTING_ENTRIES},
  {title:'Batting - Average',kind:'performance',grouped:true,metric:'score',noValue:true,note:'Top batting average of each year.',entries:AVERAGE_ENTRIES},
- {title:'Fielding Honours',kind:'fielding',second:['Run outs','RO','ro'],who:'fielder',entries:FIELDING_ENTRIES},
- {title:'Wicket-Keeping Honours',kind:'fielding',second:['Stumpings','St','st'],who:'wicket-keeper',entries:KEEPING_ENTRIES}
+ {title:'Fielding Honours',kind:'fielding',second:['Run outs','RO','ro'],who:'fielder',min:10,entries:FIELDING_ENTRIES},
+ {title:'Wicket-Keeping Honours',kind:'fielding',second:['Stumpings','St','st'],who:'wicket-keeper',min:5,entries:KEEPING_ENTRIES}
 ];
 const S=CLUB_DATA;
 const $=s=>document.querySelector(s);
@@ -454,50 +454,105 @@ function historyPage(){
    return `<article class="honours-board honours-performance honours-grouped${board.noValue?' honours-no-value':''}"><h2>${esc(board.title)}</h2><div class="honours-board-rule" aria-hidden="true"></div><div class="honours-tools">${board.noValue||query?'':`<button type="button" data-board="${bd}" data-act="all">Expand all</button><button type="button" data-board="${bd}" data-act="none">Collapse all</button>`}<button type="button" data-board="${bd}" data-act="sort" aria-pressed="${st.newest}">Newest first</button></div><p class="honours-count">${query?esc(`${hits.length} ${hits.length===1?'entry':'entries'} for \u201c${queryText}\u201d.`):esc(board.note||'Best of each year shown. Press + for the rest.')}</p><div class="honours-board-head" aria-hidden="true"><span>Year</span>${board.noValue?'':`<span>${esc(board.valueLabel||(batting?'Score':'Figures'))}</span>`}<span>Name</span><span></span></div><div class="honours-scroll" tabindex="0" role="region" aria-label="${esc(board.title)} by year"><ol>${rows}</ol></div></article>`};
   const fieldOrder=(a,b)=>b.total-a.total||(isJunior(a)!==isJunior(b)?(isJunior(a)?1:-1):0)||b.ct-a.ct;
   const surname=e=>e.name.replace(/\(junior\)/i,'').trim().split(/\s+/).pop();
-  const fieldCols=board=>[['year','Year'],['name','Name'],['ct','Catches','Ct'],['x',board.second[0],board.second[1]],['total','Total','Tot']];
+  const baseName=n=>String(n||'').replace(/\s*\(junior\)\s*/i,' ').trim();
+  const PAGE=25,span=(a,b)=>a===b?String(a):`${a}\u2013${b}`;
   const rankMap=board=>{if(!board.ranks){const all=board.entries.slice().sort(fieldOrder),m=new Map();all.forEach((e,i)=>m.set(e,i&&all[i-1].total===e.total?m.get(all[i-1]):i+1));board.ranks=m;board.shared=new Set([...m.values()].filter((r,i,a)=>a.indexOf(r)!==i))}return board.ranks};
-  const fieldingMarkup=board=>{
-   const st=stateOf(board.title),bd=esc(board.title),ranks=rankMap(board),full=true,hits=query?board.entries.filter(matches):board.entries,sortKey=st.sortKey||'total',dir=st.dir||(sortKey==='name'?'asc':'desc'),grouped=sortKey==='year'&&full;
-   const cells=(e,showYear)=>`<span>${showYear?esc(e.year):`<span class="sr-only">${esc(e.year)}</span>`}</span><strong>${esc(e.name)}</strong><span>${e.ct}</span><span>${e.x}</span><span class="honours-total">${e.total}</span>`;
-   const rankCell=e=>{const r=ranks.get(e),eq=board.shared.has(r);return `<span class="honours-rank"${eq?` aria-label="Joint ${r}"`:''}>${eq?'=':''}${r}</span>`};
-   let rows;
-   if(grouped){
-    const map=new Map();hits.forEach(e=>{if(!map.has(e.year))map.set(e.year,[]);map.get(e.year).push(e)});
-    const years=[...map].map(([year,list])=>({year,list:list.slice().sort(fieldOrder)})).sort((a,b)=>(parseInt(a.year,10)-parseInt(b.year,10))*(dir==='asc'?1:-1));
-    rows=years.map(g=>{const best=g.list[0],rest=g.list.slice(1),open=!!query||st.open.has(g.year);
-     const more=rest.length&&!query?`<button type="button" class="honours-more" data-board="${bd}" data-year="${esc(g.year)}" aria-expanded="${open}" aria-label="${moreLabel(g.year,open)}"><span aria-hidden="true">${open?'\u2212':'+'}</span></button>`:'<span></span>';
-     return `<li class="honours-year-best">${cells(best,true)}${more}</li>`+rest.map(e=>`<li class="honours-extra" data-year="${esc(g.year)}"${open?'':' hidden'}>${cells(e,false)}<span></span></li>`).join('')}).join('');
-   }else{
-    const sign=dir==='asc'?1:-1,byRank=(a,b)=>ranks.get(a)-ranks.get(b)||fieldOrder(a,b),list=hits.slice().sort(sortKey==='name'?(a,b)=>sign*(surname(a).localeCompare(surname(b))||a.name.localeCompare(b.name))||parseInt(b.year,10)-parseInt(a.year,10):sortKey==='year'?(a,b)=>sign*(parseInt(a.year,10)-parseInt(b.year,10))||byRank(a,b):sortKey==='total'?(a,b)=>dir==='asc'?byRank(b,a):byRank(a,b):(a,b)=>sign*(a[sortKey]-b[sortKey])||byRank(a,b));
-    rows=list.map(e=>`<li>${rankCell(e)}${cells(e,true)}</li>`).join('');
-   }
-   const head=(grouped?'':'<span class="honours-rank-head" aria-label="Rank">#</span>')+fieldCols(board).map(([key,label,short])=>{const on=key===sortKey,sort=on?(dir==='asc'?'ascending':'descending'):'none';return `<button type="button" class="honours-sort${on?' is-sorted':''}" data-board="${bd}" data-sort="${key}" aria-sort="${sort}" aria-label="Sort by ${label}${on?`, now ${sort}`:''}">${esc(short||label)}${on?`<span aria-hidden="true">${dir==='asc'?'\u25b2':'\u25bc'}</span>`:''}</button>`}).join('');
-   const note=query?`${hits.length} ${hits.length===1?'entry':'entries'} for \u201c${queryText}\u201d. # is the all-time rank.`:grouped?`Best ${board.who} of each season shown. Press + for the rest, or Tot to rank by total.`:`All ${board.entries.length} seasons ranked by total. Press a heading to sort, or Year to group by season.`;
-   const tools=query||!grouped?'':`<div class="honours-tools"><button type="button" data-board="${bd}" data-act="all">Expand all</button><button type="button" data-board="${bd}" data-act="none">Collapse all</button></div>`;
-   return `<article class="honours-board honours-performance honours-grouped honours-fielding${grouped?'':' honours-ranked'}"><h2>${esc(board.title)}</h2><div class="honours-board-rule" aria-hidden="true"></div>${tools}<p class="honours-count">${esc(note)}</p><div class="honours-board-head">${head}${grouped?'<span></span>':''}</div><div class="honours-scroll" tabindex="0" role="region" aria-label="${esc(board.title)}"><ol>${rows}</ol></div></article>`};
+  const playerTotals=board=>{if(!board.players){const m=new Map();board.entries.forEach(e=>{const base=baseName(e.name),k=norm(base);if(!m.has(k))m.set(k,{name:base,juniorOnly:true,years:new Set(),ct:0,x:0,total:0});const p=m.get(k);p.years.add(e.year);p.ct+=e.ct;p.x+=e.x;p.total+=e.total;if(!isJunior(e))p.juniorOnly=false});
+    const list=[...m.values()].map(p=>({name:p.juniorOnly?`${p.name} (Junior)`:p.name,key:norm(p.name),seasons:p.years.size,first:Math.min(...[...p.years].map(y=>parseInt(y,10))),last:Math.max(...[...p.years].map(y=>parseInt(y,10))),ct:p.ct,x:p.x,total:p.total}));
+    const order=(a,b)=>b.total-a.total||b.ct-a.ct||surname(a).localeCompare(surname(b));list.sort(order);const r=new Map();list.forEach((p,i)=>r.set(p,i&&list[i-1].total===p.total?r.get(list[i-1]):i+1));board.players=list;board.playerRanks=r;board.playerShared=new Set([...r.values()].filter((v,i,a)=>a.indexOf(v)!==i));board.playerOrder=order;board.byKey=new Map(list.map(p=>[p.key,p]))}return board.players};
+  const boardYears=board=>board.years||(board.years=[...new Set(board.entries.map(e=>e.year))].sort((a,b)=>parseInt(b,10)-parseInt(a,10)));
+  const rankCell=(r,eq)=>`<span class="honours-rank"${eq?` aria-label="Joint ${r}"`:''}>${eq?'=':''}${r}</span>`;
+  const playerName=(name,extra='')=>`<strong><button type="button" class="honours-player" data-player="${esc(baseName(name))}"><span class="honours-name">${esc(name)}</span>${extra}<span class="sr-only"> (open player record)</span></button></strong>`;
+  const sortHead=(board,cols,key,dir,scope)=>'<span class="honours-rank-head" aria-label="Rank">#</span>'+cols.map(([k,label,short])=>{const on=k===key,sort=on?(dir==='asc'?'ascending':'descending'):'none';return `<button type="button" class="honours-sort${on?' is-sorted':''}" data-board="${esc(board.title)}" data-scope="${scope}" data-sort="${k}" aria-sort="${sort}" aria-label="Sort by ${label}${on?`, now ${sort}`:''}">${esc(short||label)}${on?`<span aria-hidden="true">${dir==='asc'?'\u25b2':'\u25bc'}</span>`:''}</button>`}).join('');
+  const sorter=(key,dir,rankOf,tie)=>{const sign=dir==='asc'?1:-1,byRank=(a,b)=>rankOf(a)-rankOf(b)||tie(a,b);return key==='name'?(a,b)=>sign*(surname(a).localeCompare(surname(b))||a.name.localeCompare(b.name))||byRank(a,b):key==='total'?(a,b)=>dir==='asc'?byRank(b,a):byRank(a,b):key==='year'?(a,b)=>sign*(parseInt(a.year,10)-parseInt(b.year,10))||byRank(a,b):(a,b)=>sign*(a[key]-b[key])||byRank(a,b)};
+  const keyState=(st,scope,def)=>{const k=st[scope+'Key']||def;return [k,st[scope+'Dir']||(k==='name'?'asc':'desc')]};
+  const limitOf=(st,view)=>(st.limits||(st.limits={}))[view]||PAGE;
+  const moreButton=(board,view,shown,total)=>shown<total?`<div class="honours-showmore-wrap"><button type="button" class="honours-showmore" data-board="${esc(board.title)}" data-act="more" data-view="${view}">Show ${Math.min(PAGE,total-shown)} more <span>(${total-shown} not shown)</span></button></div>`:'';
+  const fieldTools=(board,view,st)=>{const bd=esc(board.title),tab=(v,l)=>`<button type="button" data-board="${bd}" data-act="view" data-view="${v}" aria-pressed="${view===v}">${l}</button>`;
+   return `<div class="honours-tools">${tab('totals','Club totals')}${tab('seasons','Best seasons')}<label class="honours-season-pick${view==='year'?' is-on':''}"><span class="sr-only">Show one season</span><select data-board="${bd}" data-act="year">${view==='year'?'':'<option value="" selected>Season\u2026</option>'}${boardYears(board).map(y=>`<option value="${esc(y)}"${view==='year'&&st.year===y?' selected':''}>${esc(y)}</option>`).join('')}</select></label></div>`};
+  const fieldArticle=(board,cls,tools,note,head,body,label)=>`<article class="honours-board honours-performance honours-grouped honours-fielding ${cls}"><h2>${esc(board.title)}</h2><div class="honours-board-rule" aria-hidden="true"></div>${tools}<p class="honours-count">${esc(note)}</p><div class="honours-board-head">${head}</div><div class="honours-scroll" tabindex="0" role="region" aria-label="${esc(label)}">${body}</div></article>`;
+  const totalsMarkup=board=>{
+   const st=stateOf(board.title),all=playerTotals(board),ranks=board.playerRanks,hits=all.filter(matches),[key,dir]=keyState(st,'t','total');
+   const list=hits.slice().sort(sorter(key,dir,p=>ranks.get(p),board.playerOrder)),lim=limitOf(st,'totals'),shown=list.slice(0,lim);
+   const rows=shown.map(p=>{const r=ranks.get(p);return `<li>${rankCell(r,board.playerShared.has(r))}${playerName(p.name,`<small class="honours-title">${esc(span(p.first,p.last))}</small>`)}<span>${p.seasons}</span><span>${p.ct}</span><span>${p.x}</span><span class="honours-total">${p.total}</span></li>`}).join('');
+   const head=sortHead(board,[['name','Name'],['seasons','Seasons','Seas'],['ct','Catches','Ct'],['x',board.second[0],board.second[1]],['total','Total','Tot']],key,dir,'t');
+   const note=query?`${hits.length} ${hits.length===1?'player':'players'} for \u201c${queryText}\u201d.`:`${all.length} players, every season added up. Tap a name for their full record.`;
+   return fieldArticle(board,'honours-totals',fieldTools(board,'totals',st),note,head,`<ol>${rows}</ol>${moreButton(board,'totals',shown.length,list.length)}`,`${board.title} club totals`)};
+  const seasonsMarkup=board=>{
+   const st=stateOf(board.title),ranks=rankMap(board),honour=e=>e.total>=board.min,pool=query?board.entries.filter(matches):st.allSeasons?board.entries:board.entries.filter(honour),[key,dir]=keyState(st,'s','total');
+   const list=pool.slice().sort(sorter(key,dir,e=>ranks.get(e),fieldOrder)),lim=limitOf(st,'seasons'),shown=list.slice(0,lim);
+   const rows=shown.map(e=>{const r=ranks.get(e);return `<li>${rankCell(r,board.shared.has(r))}<span>${esc(e.year)}</span>${playerName(e.name)}<span>${e.ct}</span><span>${e.x}</span><span class="honours-total">${e.total}</span></li>`}).join('');
+   const head=sortHead(board,[['year','Year'],['name','Name'],['ct','Catches','Ct'],['x',board.second[0],board.second[1]],['total','Total','Tot']],key,dir,'s');
+   const note=query?`${list.length} ${list.length===1?'season':'seasons'} for \u201c${queryText}\u201d. # is the all-time rank.`:st.allSeasons?`All ${list.length} seasons, ranked by total.`:`The ${list.length} seasons with ${board.min} or more, ranked by total.`;
+   const tools=fieldTools(board,'seasons',st).replace(/<\/div>$/,query?'</div>':`</div><div class="honours-tools honours-subtools"><button type="button" data-board="${esc(board.title)}" data-act="allseasons" aria-pressed="${!!st.allSeasons}">Include every season</button></div>`);
+   return fieldArticle(board,'honours-ranked',tools,note,head,`<ol>${rows}</ol>${moreButton(board,'seasons',shown.length,list.length)}`,`${board.title} best seasons`)};
+  const yearMarkup=board=>{
+   const st=stateOf(board.title),season=board.entries.filter(e=>e.year===st.year),order=season.slice().sort(fieldOrder),rk=new Map();order.forEach((e,i)=>rk.set(e,i&&order[i-1].total===e.total?rk.get(order[i-1]):i+1));
+   const shared=new Set([...rk.values()].filter((v,i,a)=>a.indexOf(v)!==i)),hits=season.filter(matches),[key,dir]=keyState(st,'y','total'),list=hits.slice().sort(sorter(key,dir,e=>rk.get(e),fieldOrder));
+   const rows=list.map(e=>{const r=rk.get(e);return `<li>${rankCell(r,shared.has(r))}${playerName(e.name)}<span>${e.ct}</span><span>${e.x}</span><span class="honours-total">${e.total}</span></li>`}).join('');
+   const head=sortHead(board,[['name','Name'],['ct','Catches','Ct'],['x',board.second[0],board.second[1]],['total','Total','Tot']],key,dir,'y');
+   const sum=k=>season.reduce((a,e)=>a+e[k],0);
+   const note=query?`${hits.length} of ${season.length} in ${st.year} for \u201c${queryText}\u201d.`:`${st.year}: ${season.length} ${season.length===1?'player':'players'}, ${sum('ct')} ${sum('ct')===1?'catch':'catches'} and ${sum('x')} ${board.second[0].toLowerCase().replace(/s$/,sum('x')===1?'':'s')}.`;
+   return fieldArticle(board,'honours-season',fieldTools(board,'year',st),note,head,list.length?`<ol>${rows}</ol>`:`<p class="honours-empty">No match in ${esc(st.year)}.</p>`,`${board.title} ${st.year}`)};
+  const fieldingMarkup=board=>{const v=stateOf(board.title).view||'totals';return v==='year'&&stateOf(board.title).year?yearMarkup(board):v==='seasons'?seasonsMarkup(board):totalsMarkup(board)};
   const boardMarkup=board=>{if(board.kind==='fielding')return fieldingMarkup(board);if(board.grouped)return groupedMarkup(board);const performance=board.kind==='performance';return `<article class="honours-board${performance?' honours-performance':''}"><h2>${esc(board.title)}</h2><div class="honours-board-rule" aria-hidden="true"></div><div class="honours-board-head" aria-hidden="true">${performance?'<span>Year</span><span>Figures</span><span>Name</span>':'<span>From</span><span>To</span><span>Name</span>'}</div>${board.entries.length?`<ol>${board.entries.filter(matches).map(entry=>performance?`<li><span>${esc(entry.year)}</span><span>${esc(entry.achievement)}</span><strong>${esc(entry.name)}</strong></li>`:`<li><span>${esc(entry.from)}</span><span>${esc(entry.to)}</span><strong><span class="honours-name">${esc(entry.name)}</span>${entry.title?`<small class="honours-title">${esc(entry.title)}</small>`:''}</strong></li>`).join('')}</ol>`:`<p class="honours-empty">Entries to be added</p>`}</article>`};
   honoursPanel.innerHTML=`<div class="honours-search"><div class="honours-search-row"><label for="honoursFilter">Find a name<span class="honours-search-more"> on the honours boards</span></label><div class="honours-search-field"><input id="honoursFilter" type="search" placeholder="Surname, e.g. Duke" autocomplete="off" spellcheck="false" enterkeyhint="search"><button type="button" class="honours-search-clear" aria-label="Clear the name search" hidden>&#10005;</button></div></div><p class="honours-search-result" aria-live="polite"></p></div><section class="honours-carousel" aria-label="Club honours boards"><div class="honours-carousel-bar"><button type="button" class="honours-nav honours-prev" aria-label="Show previous honours boards">&#8592; Previous</button><output class="honours-position" aria-live="polite"></output><button type="button" class="honours-nav honours-next" aria-label="Show next honours boards">Next &#8594;</button></div><div class="honours-board-window"><div class="honours-board-pair"></div></div></section>`;
   const pair=honoursPanel.querySelector('.honours-board-pair'),prev=honoursPanel.querySelector('.honours-prev'),next=honoursPanel.querySelector('.honours-next'),position=honoursPanel.querySelector('.honours-position');
   let first=0;
   const filterBox=honoursPanel.querySelector('#honoursFilter'),clearBtn=honoursPanel.querySelector('.honours-search-clear'),result=honoursPanel.querySelector('.honours-search-result');
-  const visibleCount=()=>window.matchMedia('(max-width:760px)').matches?1:Math.min(2,HONOURS_BOARD.length);
+  const ONE_BOARD='(max-width:1020px)',visibleCount=()=>window.matchMedia(ONE_BOARD).matches?1:Math.min(2,HONOURS_BOARD.length);
   function show(index){const list=boardsShown(),count=Math.min(visibleCount(),Math.max(1,list.length)),max=Math.max(0,list.length-count);first=Math.max(0,Math.min(max,index));pair.innerHTML=list.slice(first,first+count).map(boardMarkup).join('');prev.disabled=first===0;next.disabled=first===max;position.value=list.length?(count===1?`${first+1} of ${list.length}`:`${first+1}-${Math.min(first+count,list.length)} of ${list.length}`):'0 of 0';position.textContent=position.value}
   function describe(){result.textContent=query&&!boardsShown().length?`No honours board entries for \u201c${queryText}\u201d.`:''}
-  function setQuery(text){queryText=String(text||'').trim();query=norm(queryText);clearBtn.hidden=!queryText;describe();show(0)}
+  function setQuery(text){queryText=String(text||'').trim();query=norm(queryText);boardState.forEach(st=>{st.limits={}});clearBtn.hidden=!queryText;describe();show(0)}
   let typing;filterBox.addEventListener('input',()=>{clearTimeout(typing);typing=setTimeout(()=>setQuery(filterBox.value),150)});
   filterBox.addEventListener('keydown',e=>{if(e.key==='Escape'&&filterBox.value){e.preventDefault();filterBox.value='';setQuery('')}});
   clearBtn.addEventListener('click',()=>{filterBox.value='';setQuery('');filterBox.focus()});
   prev.addEventListener('click',()=>show(first-visibleCount()));next.addEventListener('click',()=>show(first+visibleCount()));
-  pair.addEventListener('click',e=>{const b=e.target.closest('button[data-year],button[data-act],button[data-sort]');if(!b)return;
+  pair.addEventListener('click',e=>{const pb=e.target.closest('button[data-player]');if(pb){openPlayer(pb.dataset.player,pb);return}
+   const b=e.target.closest('button[data-year],button[data-act],button[data-sort]');if(!b)return;
    const board=HONOURS_BOARD.find(item=>item.title===b.dataset.board);if(!board)return;const st=stateOf(board.title);
    if(b.dataset.year){const y=b.dataset.year,open=!st.open.has(y);if(open)st.open.add(y);else st.open.delete(y);b.setAttribute('aria-expanded',String(open));b.setAttribute('aria-label',moreLabel(y,open));b.firstElementChild.textContent=open?'\u2212':'+';b.closest('.honours-board').querySelectorAll('li.honours-extra').forEach(li=>{if(li.dataset.year===y)li.hidden=!open});return}
-   if(b.dataset.sort){const k=b.dataset.sort,cur=st.sortKey||(board.kind==='fielding'?'total':'year');if(k===cur)st.dir=(st.dir||(k==='name'?'asc':'desc'))==='asc'?'desc':'asc';else{st.sortKey=k;st.dir=k==='name'?'asc':'desc'}show(first);const again=[...pair.querySelectorAll('button[data-sort]')].find(x=>x.dataset.sort===k&&x.dataset.board===board.title);if(again)again.focus();return}
-   const act=b.dataset.act,tops=[...pair.querySelectorAll('.honours-scroll')].map(box=>box.scrollTop);
-   if(act==='all')board.entries.forEach(en=>st.open.add(en.year));else if(act==='none')st.open.clear();else st.newest=!st.newest;
-   show(first);if(act!=='sort')pair.querySelectorAll('.honours-scroll').forEach((box,i)=>{box.scrollTop=tops[i]||0});
-   const again=[...pair.querySelectorAll('button[data-act]')].find(x=>x.dataset.act===act&&x.dataset.board===board.title);if(again)again.focus()});
-  const mq=window.matchMedia('(max-width:760px)'),onChange=()=>show(first);if(mq.addEventListener)mq.addEventListener('change',onChange);else mq.addListener(onChange);registerRouteCleanup(()=>{if(mq.removeEventListener)mq.removeEventListener('change',onChange);else mq.removeListener(onChange)});show(0);
-  honoursPanel.focusEntry=(title,key,name)=>{if(query){filterBox.value='';setQuery('')}const idx=HONOURS_BOARD.findIndex(b=>b.title===title);if(idx<0)return;const board=HONOURS_BOARD[idx],count=visibleCount();if(board.grouped||board.kind==='fielding')stateOf(title).open.add(key);if(board.kind==='fielding')Object.assign(stateOf(title),{sortKey:'year',dir:'desc'});show(idx-(idx%count));const art=[...pair.querySelectorAll('.honours-board')].find(a=>a.querySelector('h2').textContent===title);if(!art)return;const nameOf=li=>(li.querySelector('.honours-name')||li.querySelector('strong'))?.textContent.trim();const hit=[...art.querySelectorAll('li')].find(li=>nameOf(li)===name&&li.firstElementChild?.textContent.trim()===key);if(!hit)return;setTimeout(()=>{hit.scrollIntoView({block:'center'});hit.classList.add('search-hit');setTimeout(()=>hit.classList.remove('search-hit'),6000)},120)};
+   if(b.dataset.sort){const k=b.dataset.sort,t=b.dataset.scope||'',K=t?t+'Key':'sortKey',D=t?t+'Dir':'dir',cur=st[K]||(board.kind==='fielding'?'total':'year');if(k===cur)st[D]=(st[D]||(k==='name'?'asc':'desc'))==='asc'?'desc':'asc';else{st[K]=k;st[D]=k==='name'?'asc':'desc'}if(st.limits)st.limits={};show(first);const again=[...pair.querySelectorAll('button[data-sort]')].find(x=>x.dataset.sort===k&&x.dataset.board===board.title);if(again)again.focus();return}
+   const act=b.dataset.act,tops=[...pair.querySelectorAll('.honours-scroll')].map(box=>box.scrollTop);let focusRow=-1;
+   if(act==='view'){st.view=b.dataset.view;st.limits={}}
+   else if(act==='more'){const v=b.dataset.view,lim=st.limits||(st.limits={});focusRow=lim[v]||PAGE;lim[v]=(lim[v]||PAGE)+PAGE}
+   else if(act==='allseasons'){st.allSeasons=!st.allSeasons;st.limits={}}
+   else if(act==='all')board.entries.forEach(en=>st.open.add(en.year));else if(act==='none')st.open.clear();else st.newest=!st.newest;
+   show(first);if(act==='more'||act==='all'||act==='none')pair.querySelectorAll('.honours-scroll').forEach((box,i)=>{box.scrollTop=tops[i]||0});
+   const art=[...pair.querySelectorAll('.honours-board')].find(a=>a.querySelector('h2').textContent===board.title);
+   if(act==='more'&&art){const row=art.querySelectorAll('.honours-scroll li')[focusRow],btn=row&&row.querySelector('button[data-player]');if(btn)btn.focus({preventScroll:false});return}
+   const again=[...pair.querySelectorAll('button[data-act]')].find(x=>x.dataset.act===act&&x.dataset.board===board.title&&(x.dataset.view||'')===(b.dataset.view||''));if(again)again.focus()});
+  pair.addEventListener('change',e=>{const sel=e.target.closest('select[data-act="year"]');if(!sel||!sel.value)return;const board=HONOURS_BOARD.find(item=>item.title===sel.dataset.board);if(!board)return;const st=stateOf(board.title);st.view='year';st.year=sel.value;show(first);const again=[...pair.querySelectorAll('select[data-act="year"]')].find(x=>x.dataset.board===board.title);if(again)again.focus()});
+  const playerDialog=document.createElement('dialog');playerDialog.className='player-dialog';playerDialog.setAttribute('aria-labelledby','playerDialogTitle');
+  playerDialog.innerHTML='<div class="pd-head"><h2 id="playerDialogTitle"></h2><button type="button" class="pd-close" aria-label="Close player record">\u00d7</button></div><div class="pd-body" tabindex="0" role="region" aria-label="Player record"></div>';
+  document.body.appendChild(playerDialog);registerRouteCleanup(()=>{if(playerDialog.open)playerDialog.close();playerDialog.remove()});
+  let playerOpener=null;
+  playerDialog.querySelector('.pd-close').addEventListener('click',()=>playerDialog.close());
+  playerDialog.addEventListener('click',e=>{if(e.target===playerDialog)playerDialog.close()});
+  playerDialog.addEventListener('close',()=>{if(playerOpener&&document.contains(playerOpener))playerOpener.focus();playerOpener=null});
+  function openPlayer(name,opener){
+   const key=norm(baseName(name)),same=e=>norm(baseName(e.name))===key,parts=[],summary=[];
+   HONOURS_BOARD.forEach(board=>{
+    const hits=board.entries.filter(same);if(!hits.length)return;
+    if(board.kind==='fielding'){
+     playerTotals(board);const p=board.byKey.get(key),r=p&&board.playerRanks.get(p),rows=hits.slice().sort((a,b)=>parseInt(b.year,10)-parseInt(a.year,10));
+     summary.push(`${board.title.replace(' Honours','')}: ${p.total}`);
+     parts.push(`<section class="pd-section"><h3>${esc(board.title.replace(' Honours',''))}</h3><p class="pd-note">Club total ${p.total} from ${p.seasons} ${p.seasons===1?'season':'seasons'} (${esc(span(p.first,p.last))}). ${board.playerShared.has(r)?'Joint ':''}${r}${r%10===1&&r%100!==11?'st':r%10===2&&r%100!==12?'nd':r%10===3&&r%100!==13?'rd':'th'} of ${board.players.length} at the club.</p><table class="pd-table"><thead><tr><th scope="col">Season</th><th scope="col">Catches</th><th scope="col">${esc(board.second[0])}</th><th scope="col">Total</th></tr></thead><tbody>${rows.map(e=>`<tr><th scope="row">${esc(e.year)}</th><td>${e.ct}</td><td>${e.x}</td><td>${e.total}</td></tr>`).join('')}</tbody><tfoot><tr><th scope="row">All</th><td>${p.ct}</td><td>${p.x}</td><td>${p.total}</td></tr></tfoot></table></section>`);
+    }else if(board.kind==='performance'){
+     const rows=hits.slice().sort((a,b)=>parseInt(b.year,10)-parseInt(a.year,10)),label=board.noValue?'':board.metric==='score'?'Score':'Figures';
+     summary.push(`${board.title}: ${hits.length}`);
+     parts.push(`<section class="pd-section"><h3>${esc(board.title)}</h3><table class="pd-table"><thead><tr><th scope="col">Season</th>${label?`<th scope="col">${label}</th>`:''}</tr></thead><tbody>${rows.map(e=>`<tr><th scope="row">${esc(e.year)}</th>${label?`<td>${esc(e.achievement)}</td>`:''}</tr>`).join('')}</tbody></table></section>`);
+    }else{
+     parts.push(`<section class="pd-section"><h3>${esc(board.title)}</h3><ul class="pd-list">${hits.map(e=>`<li>${esc(e.from)}\u2013${esc(e.to)}${e.title?` \u00b7 ${esc(e.title)}`:''}</li>`).join('')}</ul></section>`);
+    }
+   });
+   playerDialog.querySelector('h2').textContent=baseName(name);
+   playerDialog.querySelector('.pd-body').innerHTML=parts.length?parts.join(''):'<p class="pd-note">No honours board records found.</p>';
+   playerOpener=opener||document.activeElement;if(!playerDialog.open)playerDialog.showModal();playerDialog.querySelector('.pd-body').scrollTop=0;playerDialog.querySelector('.pd-close').focus();
+  }
+  honoursPanel.openPlayer=name=>openPlayer(name,null);
+  const mq=window.matchMedia(ONE_BOARD),onChange=()=>show(first);if(mq.addEventListener)mq.addEventListener('change',onChange);else mq.addListener(onChange);registerRouteCleanup(()=>{if(mq.removeEventListener)mq.removeEventListener('change',onChange);else mq.removeListener(onChange)});show(0);
+  honoursPanel.focusEntry=(title,key,name)=>{if(query){filterBox.value='';setQuery('')}const idx=HONOURS_BOARD.findIndex(b=>b.title===title);if(idx<0)return;const board=HONOURS_BOARD[idx],count=visibleCount();if(board.grouped||board.kind==='fielding')stateOf(title).open.add(key);if(board.kind==='fielding')Object.assign(stateOf(title),{view:'year',year:key});show(idx-(idx%count));const art=[...pair.querySelectorAll('.honours-board')].find(a=>a.querySelector('h2').textContent===title);if(!art)return;const nameOf=li=>(li.querySelector('.honours-name')||li.querySelector('strong'))?.textContent.trim();const hit=[...art.querySelectorAll('li')].find(li=>nameOf(li)===name&&(board.kind==='fielding'||li.firstElementChild?.textContent.trim()===key));if(!hit)return;setTimeout(()=>{hit.scrollIntoView({block:'center'});hit.classList.add('search-hit');setTimeout(()=>hit.classList.remove('search-hit'),6000)},120)};
   historyControls.set(honoursPanel,{length:0,autoAvailable:false,get current(){return 0},select(){},stopAuto(){},startAuto(){},isAutoPlaying(){return false}});
  }
  function renderTeamHistory(){
@@ -600,7 +655,7 @@ function historyPage(){
   const tab=$('#'+({honours:'honoursHistoryTab',club:'clubHistoryTab',team:'teamHistoryTab',events:'eventsHistoryTab'})[j.tab]);
   if(tab){
    selectTab(tab,false);
-   if(j.tab==='honours')honoursPanel.focusEntry?.(j.board,j.key,j.name);
+   if(j.tab==='honours'){if(j.player)honoursPanel.openPlayer?.(j.player);else honoursPanel.focusEntry?.(j.board,j.key,j.name)}
    else{const c=historyControls.get(j.tab==='club'?clubPanel:j.tab==='team'?teamPanel:eventsPanel);if(c){c.stopAuto?.();c.select(j.index,{user:true});if(j.photo)showPrintedMark(j.photo,j.name)}}
    setTimeout(()=>document.querySelector('.history-tabs')?.scrollIntoView({block:'start'}),60);
   }
@@ -689,8 +744,9 @@ if(CFG.sponsors.length){$('#sponsorList').innerHTML=CFG.sponsors.map(x=>`<li><a 
  function buildIndex(){
   const out=[];
   const add=(cat,label,sub,name,text,jump)=>out.push({cat,label,sub,name,text:norm(text||name),jump,f:cat===0?(/^bowling/i.test(label)?'bowling':/^batting/i.test(label)?'batting':/^(fielding|wicket)/i.test(label)?'fielding':'officials'):cat===1?'club':(cat===2||cat===4)?'teams':'other'});
+  HONOURS_BOARD.forEach(board=>{if(board.kind!=='fielding')return;const m=new Map();board.entries.forEach(e=>{const n=e.name.replace(/\s*\(junior\)\s*/i,' ').trim(),k=norm(n);if(!m.has(k))m.set(k,{name:n,years:[],total:0});const p=m.get(k);p.years.push(parseInt(e.year,10));p.total+=e.total});m.forEach(p=>{const a=Math.min(...p.years),b=Math.max(...p.years);add(0,board.title,`club total ${p.total} \u00b7 ${p.years.length} ${p.years.length===1?'season':'seasons'}, ${a===b?a:`${a}\u2013${b}`}`,p.name,p.name,{page:'history',tab:'honours',player:p.name})})});
   HONOURS_BOARD.forEach(board=>board.entries.forEach(e=>{
-   if(board.kind==='fielding'){add(0,board.title,`${e.year} \u2013 ${e.ct} ct, ${e.x} ${board.second[2]} (total ${e.total})`,e.name,e.name,{page:'history',tab:'honours',board:board.title,key:e.year,name:e.name})}
+   if(board.kind==='fielding'){}
    else if(board.kind==='performance'){add(0,board.title,`${e.year}${e.achievement&&!board.noValue?` \u2013 ${e.achievement}`:''}`,e.name,e.name,{page:'history',tab:'honours',board:board.title,key:e.year,name:e.name})}
    else{add(0,board.title,`${e.from}\u2013${e.to}${e.title?`, ${e.title}`:''}`,e.name,`${e.name} ${e.title||''}`,{page:'history',tab:'honours',board:board.title,key:e.from,name:e.name})}
   }));

@@ -2139,3 +2139,7 @@ nav .nav-search:hover{background:var(--yel);color:var(--navy);border-color:var(-
 .honours-board-pair .honours-grouped .honours-scroll{scrollbar-gutter:stable}
 .honours-board-pair .honours-grouped .honours-board-head{overflow:hidden;scrollbar-gutter:stable}
 .honours-board-pair .honours-fielding li>strong{white-space:normal}
+/* Find a name: older iPhones (Safari before 17) collapse a flex:1 list to nothing, so size the results from their content */
+.name-search-dialog .ns-results{flex:1 1 auto}
+/* Phones: keep the panel at the top and above the on-screen keyboard so results stay visible */
+@media(max-width:600px){.name-search-dialog{margin:calc(10px + var(--ns-top,0px)) auto auto;max-height:calc(100vh - 20px);max-height:calc(var(--ns-vh,100vh) - 20px);padding:14px}}

@@ -802,7 +802,9 @@ if(CFG.sponsors.length){$('#sponsorList').innerHTML=CFG.sponsors.map(x=>`<li><a 
   input.addEventListener('input',render);
   dialog.addEventListener('click',e=>{if(e.target===dialog){dialog.close();return}const b=e.target.closest('.ns-result');if(!b)return;const r=results[Number(b.dataset.i)];if(!r)return;pendingJump=r.jump;dialog.close();goTo(r.jump.page)});
  }
- function open(){if(!dialog)build();closeMenu();dialog.showModal();input.select();render()}
+ const vv=window.visualViewport,fitView=()=>{if(!dialog||!vv)return;dialog.style.setProperty('--ns-vh',`${Math.round(vv.height)}px`);dialog.style.setProperty('--ns-top',`${Math.round(vv.offsetTop)}px`)};
+ if(vv){vv.addEventListener('resize',fitView);vv.addEventListener('scroll',fitView)}
+ function open(){if(!dialog)build();closeMenu();dialog.showModal();fitView();input.select();render()}
  document.addEventListener('click',e=>{if(e.target.closest('.nav-search'))open()});
 })();
 syncUrl();{const brand=document.querySelector('a.brand');if(brand)brand.setAttribute('href',urlFor('home'))}route();

@@ -149,7 +149,7 @@ document.addEventListener('click',e=>{
 /* Back/Forward (and old #page links) re-render only when the page actually changes. */
 function syncFromLocation(){if(HASH_MODE&&location.hash&&!legacyHashKey())return;const key=currentKey();const changed=key!==cur;cur=key;syncUrl();closeMenu();if(changed)route()}
 addEventListener('popstate',syncFromLocation);addEventListener('hashchange',syncFromLocation);
-function evLine(e){const photo=e.photo?`<div class="event-media"><img src="${safeAsset(e.photo)}" loading="lazy" decoding="async" alt="${esc(e.title)} event poster"></div>`:'';const linkedPhoto=e.url&&photo?`<a class="event-media-link" href="${safeHref(e.url,['https:','mailto:'])}" target="_blank" rel="noopener noreferrer" title="Open ${esc(e.title)} link">${photo}</a>`:photo;return `<div class="card">${linkedPhoto}<b>${esc(e.title)}</b><br><span class="mut">${fmt(e.date)} ${e.time||''}</span>${e.detail?`<br>${esc(e.detail).replace(/\n/g,'<br>')}`:''}${e.url?`<br><a class="btn" href="${safeHref(e.url,['https:','mailto:'])}" target="_blank" rel="noopener noreferrer" title="${esc(e.action||'Open event link')}">${esc(e.action||'Buy raffle tickets')} ↗</a>`:''}</div>`}
+function evLine(e){const photo=e.photo?`<div class="event-media"><img src="${safeAsset(e.photo)}" loading="lazy" decoding="async" alt="${esc(e.title)} event poster"></div>`:'';const linkedPhoto=e.url&&photo?`<a class="event-media-link" href="${safeHref(e.url,['https:','mailto:'])}" target="_blank" rel="noopener noreferrer" title="Open ${esc(e.title)} link">${photo}</a>`:photo;return `${linkedPhoto}<b>${esc(e.title)}</b><br><span class="mut">${fmt(e.date)} ${e.time||''}</span>${e.detail?`<br>${esc(e.detail).replace(/\n/g,'<br>')}`:''}${e.url?`<br><a class="btn" href="${safeHref(e.url,['https:','mailto:'])}" target="_blank" rel="noopener noreferrer" title="${esc(e.action||'Open event link')}">${esc(e.action||'Buy raffle tickets')} ↗</a>`:''}`}
 function home(){const recentCutoff=recentEventCutoff();const recent=S.ev.filter(e=>e.date<today&&e.date>=recentCutoff).sort((a,b)=>b.date.localeCompare(a.date));
  const upcoming=S.ev.filter(e=>e.date>=today).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,7);
  $('#app').innerHTML=`<section class="hero"><div class="txt"><div class="hero-heading"><h1 class="hero-title">Welcome to Penshurst Park Cricket Club</h1></div><div class="hero-marks"><img src="media/club/club-crest.webp" alt="" width="70" class="hero-logo"></div><img class="hero-ball-grass" src="media/club/red-cricket-ball-grass.webp" alt="Red cricket ball resting on short-cut grass"><img class="hero-ball-grass hero-ball-grass-pink" src="media/club/pink-cricket-ball-grass.webp" alt="Pink cricket ball resting on short-cut grass"></div></section>
@@ -159,20 +159,29 @@ function home(){const recentCutoff=recentEventCutoff();const recent=S.ev.filter(
  
 </section>
  <aside class="home-panel home-upcoming"><h2>Upcoming events</h2><div id="upcomingEventCycle"></div></aside></div>`;initEventCycle('#recentEventCycle',recent,true);initEventCycle('#upcomingEventCycle',upcoming,false);requestAnimationFrame(refreshSeasonalHomeVisuals);}
-function createAutoCycle({length,render,fadeTarget}){
- let current=0,timer=null,fadeTimer=null;
+// Rotates the event boards. The next event, including its picture, is made fully ready before the change starts, so the
+// card never collapses or flashes. The white card stays put; only its contents fade, and its height glides to the new size.
+function createAutoCycle({length,build,card}){
+ let current=0,timer=null,stopped=false;
  const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- function show(index){
-  const next=(index+length)%length;
-  clearTimeout(fadeTimer);
-  if(reduceMotion){current=next;render(current);return}
-  fadeTarget.classList.add('is-fading');
-  fadeTimer=setTimeout(()=>{current=next;render(current);requestAnimationFrame(()=>fadeTarget.classList.remove('is-fading'))},500);
+ const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+ async function show(index){
+  const next=(index+length)%length,body=build(next),img=body.querySelector('img');
+  if(img){img.loading='eager';await Promise.race([img.decode().catch(()=>{}),wait(8000)])}
+  if(stopped)return;
+  const old=card.firstElementChild;
+  old.classList.add('is-fading');await wait(400);
+  if(stopped)return;
+  const from=card.offsetHeight;
+  body.classList.add('is-fading');card.replaceChildren(body);
+  const to=card.offsetHeight;
+  if(from!==to&&card.animate)card.animate([{height:`${from}px`,overflow:'hidden'},{height:`${to}px`,overflow:'hidden'}],{duration:350,easing:'ease'});
+  void body.offsetWidth;body.classList.remove('is-fading');current=next;
  }
- function start(){if(length>1&&!reduceMotion)timer=setInterval(()=>show(current+1),12000)}
- registerRouteCleanup(()=>{clearInterval(timer);clearTimeout(fadeTimer)});
- render(current);
- start();
+ async function run(){await show(current+1);if(!stopped)timer=setTimeout(run,11600)}
+ registerRouteCleanup(()=>{stopped=true;clearTimeout(timer)});
+ card.replaceChildren(build(current));
+ if(length>1&&!reduceMotion)timer=setTimeout(run,11600);
 }
 
 function initEventCycle(selector,events,isRecent){
@@ -180,7 +189,9 @@ function initEventCycle(selector,events,isRecent){
  if(!events.length){host.innerHTML=isRecent?'<div class="photo" aria-hidden="true"></div><p class="mut">No recent events yet.</p>':'<p class="mut">No upcoming events at the moment.</p>';return}
  host.innerHTML='<div class="event-cycle-content"></div>';
  const content=host.querySelector('.event-cycle-content');
- createAutoCycle({length:events.length,fadeTarget:content,render:index=>{content.innerHTML=evLine(events[index])}});
+ content.innerHTML='<div class="card"></div>';
+ const build=index=>{const body=document.createElement('div');body.className='event-cycle-body';body.innerHTML=evLine(events[index]);return body};
+ createAutoCycle({length:events.length,build,card:content.firstElementChild});
 }
 
 function aboutus(){$('#app').innerHTML=`<h1 class="page-title">About us</h1><div class="grid location-grid"><section class="card about-contact" aria-labelledby="club-location-title"><h2 id="club-location-title">Address</h2><address>Penshurst Park Cricket Club<br>Penshurst Place, Penshurst<br>Tonbridge, Kent TN11 8DH</address><div class="about-location-actions"><a class="w3w-link" href="${safeHref(CFG.w3w)}" target="_blank" rel="noopener noreferrer" title="Open ///crisp.dates.daily in what3words"><span class="w3w-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="5"/><path d="M9.1 6.6 6.2 17.4M13.6 6.6l-2.9 10.8M18.1 6.6l-2.9 10.8"/></svg></span><span>///crisp.dates.daily</span></a><a class="btn about-directions" href="${safeHref('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(CFG.mapQ))}" target="_blank" rel="noopener noreferrer">Get directions ↗</a></div><h2>Contact</h2><div class="about-contact-actions"><a class="phone-line phone-link" href="${safeHref('tel:'+CFG.phone.replace(/\s+/g,''),['tel:'])}" title="Call ${esc(CFG.phone)}"><span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.6 3.1 3.5 5 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.3 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.7 21 3 13.3 3 3.7c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.3 1.1l-2.2 2.2Z"/></svg></span><span>${esc(CFG.phone)}</span></a><a class="email-link" href="${safeHref('mailto:'+CFG.email,['mailto:'])}" title="Email ${esc(CFG.email)}"><span class="email-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5h18a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm0 2v.4l9 5.6 9-5.6V7H3Zm18 10V9.8l-8.47 5.27a1 1 0 0 1-1.06 0L3 9.8V17h18Z"/></svg></span><span>${esc(CFG.email)}</span></a></div><p><a class="btn" href="${safeHref('https://penshurstpark.play-cricket.com/Aboutus#collapseTwo')}" target="_blank" rel="noopener noreferrer" title="Open Penshurst Park CC club officials on Play-Cricket">Club officials ↗</a></p></section><iframe class="location-map" referrerpolicy="no-referrer" title="Map showing Penshurst Park Cricket Club at Penshurst Place" loading="lazy" src="https://www.google.com/maps?q=${encodeURIComponent(CFG.mapQ)}&output=embed"></iframe></div>`}

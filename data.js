@@ -71,7 +71,7 @@ history:[
   ['1969 & 1972','Toronto CC toured Penshurst Park in 1969 and 1972. Photograph from the 1969 tour.','media/history/1969-toronto-cc-penshurst-park.webp'],
   ['1974','1974 Kent County v Whitbread Wanderers at Penshurst Park',['media/history/1974-kent-county-whitbread-wanderers-team-photo.webp','media/history/1974-kent-county-whitbread-wanderers-1.webp','media/history/1974-kent-county-whitbread-wanderers-2.webp']],
   ['1984','Penshurst CC and Linton Park CC, September 1984.','media/history/1984-penshurst-linton-park.webp'],
-  ['1992',"Celebrity cricket match in aid of the Royal Marsdens Children's Cancer Fund. Batsman Roger Daltry. Bowler Bill Wyman. 16th August 1992",'media/history/1992-celebrity-cricket-royal-marsden.webp'],
+  ['1992',"Celebrity cricket match in aid of the Royal Marsdens Children's Cancer Fund. Batsman Roger Daltrey. Bowler Bill Wyman. 16th August 1992",'media/history/1992-celebrity-cricket-royal-marsden.webp'],
   ['1993','Penshurst Park XI v The Presidents XI, 19th June 1993.','media/history/1993-penshurst-park-xi-v-presidents-xi.webp'],
   ['1996','Club begins unbroken spell in the top division of the Kent Village Cricket League.','media/history/1996-kent-county-village-league.webp'],
   ['1996 | Division One winners','Penshurst Park CC won Division One of the Kent Village Cricket League in 1996.','media/history/1996-kent-county-village-league-div1-winners.webp'],

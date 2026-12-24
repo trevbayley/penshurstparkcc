@@ -40,11 +40,12 @@ const CFG={w3w:'https://what3words.com/crisp.dates.daily',
 // ===== CLUB DATA: edit these entries in this file, then republish =====
 const CLUB_DATA={
  ev:[
+  {date:'2026-12-25',time:'',title:'Christina Bretel is coming to town.',detail:'We are pleased to announce our female overseas for the 2027 season. Christina is currently playing for Carlton Cricket Club, one of Melbourne’s leading Premier Cricket clubs, where she is a top-order batter and wicketkeeper.\n\nMerry Christmas one and all!',photo:'media/events/christina-bretel-2027.webp'},
   {date:'2026-12-13',time:'18:00',title:'2026 Christmas Raffle Results',detail:'',photo:'media/events/christmas-raffle-results-2026.webp'},
   {date:'2026-12-03',time:'',title:'Batting demonstration Episode 1. Missing the straight ball.',detail:'',photo:'media/events/2026-12-03-batting-demonstration-episode-1-missing-the-straight-ball.webp'},
   {date:'2026-11-14',time:'',title:'Winter training',detail:'',photo:'media/events/winter-training-2026.webp'},
   {date:'2026-10-03',time:'18:00',title:'2026 Club dinner and awards',detail:'Venue: Penshurst Place',photo:'media/events/club-dinner-awards-2026.webp'},
-  {date:'2027-01-07',time:'19:30',title:'2027 Club AGM',detail:'Venue: The Leicester Arms'},
+  {date:'2027-01-07',time:'19:30',title:'2027 Club AGM',detail:'Venue: The Leicester Arms.\nPlease message Jake if coming, so that enough hard copies are available.',photo:'media/events/club-agm-2027.webp'},
   {date:'2027-02-06',time:'18:30',title:'2027 Club quiz',detail:'Venue: Penshurst Village Hall',url:'https://wa.me/447917730761?text=I%20would%20like%20to%20book%20a%20table%20for%20a%20quiz%20team%20on%20the%206th%20Feb.%20Our%20team%20has%206%20members%20and%20our%20Team%20name%20is%3A',action:'Book a quiz table on WhatsApp',photo:'media/events/quiz-night.webp'}
  ],
 history:[

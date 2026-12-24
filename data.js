@@ -40,6 +40,7 @@ const CFG={w3w:'https://what3words.com/crisp.dates.daily',
 // ===== CLUB DATA: edit these entries in this file, then republish =====
 const CLUB_DATA={
  ev:[
+  {date:'2026-12-25',time:'',title:'Merry Christmas from Penshurst Park Cricket Club',detail:'',photo:'media/events/merry-christmas-2026.webp'},
   {date:'2026-12-25',time:'',title:'Christina Bretel is coming to town.',detail:'We are pleased to announce our female overseas for the 2027 season. Christina is currently playing for Carlton Cricket Club, one of Melbourne’s leading Premier Cricket clubs, where she is a top-order batter and wicketkeeper.\n\nMerry Christmas one and all!',photo:'media/events/christina-bretel-2027.webp'},
   {date:'2026-12-13',time:'18:00',title:'2026 Christmas Raffle Results',detail:'',photo:'media/events/christmas-raffle-results-2026.webp'},
   {date:'2026-12-03',time:'',title:'Batting demonstration Episode 1. Missing the straight ball.',detail:'',photo:'media/events/2026-12-03-batting-demonstration-episode-1-missing-the-straight-ball.webp'},
